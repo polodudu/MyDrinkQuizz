@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyDrinkQuizz</title>
+<meta name="claude:search" content="Jeu de quiz de soirée en français, sur un seul téléphone. Chaque joueur se prend en photo et devient un personnage de dessin animé, une roue tire les deux camps, une autre le thème, puis chacun répond à des questions à choix multiples. Classement avec visages, gorgées et gages à donner. Style bande dessinée, rouge grenadine et jaune citron.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
+<style>
+:root{color-scheme:light;--bg:#c71f40;--deep:#8f1230;--ink:#210c14;--lemon:#ffd43a;--paper:#fff8ec;--sea:#0b7f92;--ok:#1c7c3c;--ko:#b3162f}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;color:#fff;font:500 17px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;
+background:radial-gradient(circle,#0000001c 2.2px,transparent 2.6px) 0 0/14px 14px,var(--bg)}
+h1,h2,h3,.f{font-family:"Lilita One",Figtree,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,12vw,52px)}h2{font-size:32px}h3{font-size:21px}p{margin:0}
+#app{max-width:600px;margin:auto;padding:14px 16px 28px}
+button,.btn{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.btn{display:block;width:100%;min-height:54px;padding:12px 18px;border:3px solid var(--ink);border-radius:16px;background:var(--lemon);color:var(--ink);box-shadow:0 5px 0 var(--ink);font:400 21px/1.15 "Lilita One",Figtree,sans-serif;text-align:center}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.w{background:var(--paper)}.btn.s{font-size:17px;min-height:46px;padding:9px 14px}
+.btn[disabled]{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}.card :focus-visible,.sheet :focus-visible{outline-color:var(--sea)}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.stack{display:grid;gap:14px}.c{text-align:center}
+.card{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:20px;padding:16px}
+.link{background:none;border:0;min-height:44px;padding:8px 4px;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;min-height:44px}
+svg.av{display:block;width:100%;height:auto;overflow:visible}
+@keyframes bob{50%{transform:translateY(-4px) rotate(1.5deg)}}
+@keyframes hop{30%{transform:translateY(-22px) rotate(-6deg)}60%{transform:translateY(0)}80%{transform:translateY(-8px) rotate(5deg)}}
+@keyframes sad{20%,60%{transform:translateX(-7px) rotate(-5deg)}40%,80%{transform:translateX(7px) rotate(5deg)}}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.bob{animation:bob 2.4s ease-in-out infinite}.hop{animation:hop .8s}.sad{animation:sad .5s}.pop{animation:pop .35s cubic-bezier(.3,1.6,.6,1)}
+/* menu */
+.bar{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));margin:6px -16px 0;row-gap:12px}
+.seat{border:0;background:none;padding:6px 0 0;display:flex;flex-direction:column;align-items:center}
+.seat .av{width:min(88%,130px)}
+.seat span{display:block;width:100%;background:var(--ink);border-top:6px solid var(--lemon);padding:7px 6px 9px;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:-5px;position:relative}
+.bar i{background:linear-gradient(var(--lemon) 0 6px,var(--ink) 6px);height:37px;align-self:end}
+.step{display:flex;align-items:center;justify-content:center;gap:16px}
+.step b{font:400 34px/1 "Lilita One",Figtree,sans-serif;min-width:44px;text-align:center}
+.rnd{flex:none;width:50px;height:50px;border-radius:50%;border:3px solid var(--ink);background:var(--paper);color:var(--ink);font:400 26px/1 "Lilita One",Figtree,sans-serif;box-shadow:0 3px 0 var(--ink)}
+.rnd[disabled]{opacity:.45}
+.opts{display:grid;gap:10px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}
+.seg{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;color:var(--ink);min-height:44px;padding:6px 12px;font-weight:700;font-size:15px}
+.seg button+button{border-left:2px solid var(--ink)}.seg button[aria-pressed=true]{background:var(--sea);color:#fff}
+.seg button[disabled]{opacity:.35}
+/* sheet */
+#sheet{position:fixed;inset:0;z-index:9;background:#210c14cc;overflow:auto;display:none}#sheet.on{display:block}
+.sheet{background:var(--paper);color:var(--ink);max-width:560px;margin:24px auto;border:3px solid var(--ink);border-radius:22px;padding:18px 16px;width:calc(100% - 20px)}
+input[type=text]{width:100%;min-height:50px;font:700 18px Figtree,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 14px}
+input[type=range]{width:100%;height:44px;accent-color:var(--sea)}
+.crop{position:relative;width:min(100%,230px);margin:auto;border-radius:16px;overflow:hidden;background:#ddd;touch-action:none;cursor:grab}
+.crop canvas{display:block;width:100%}.crop svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sw{display:flex;flex-wrap:wrap;gap:8px}.sw button{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--ink);padding:0}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+.accs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.accs button{border:2px solid #210c1440;border-radius:12px;background:#fff;padding:4px}.accs button[aria-pressed=true]{border:3px solid var(--sea);background:#dff4f6}
+/* roue */
+.wheel{position:relative;width:min(100%,400px);margin:22px auto 14px}
+.wheel>svg{display:block;width:100%;overflow:visible}
+.camps{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.camp{border:3px solid var(--ink);border-radius:18px;background:var(--deep);padding:8px;min-height:112px;text-align:center}
+.camp.b{background:var(--sea)}.camp .m{display:flex;justify-content:center}.camp .m div{flex:0 1 74px}
+.camp small{display:block;font-size:14px;font-weight:700;overflow-wrap:anywhere;line-height:1.2}
+/* duel */
+.pips{display:flex;gap:4px;justify-content:center;margin-top:5px}.pips i{width:15px;height:15px;border-radius:50%;border:2px solid var(--ink);background:#ffffff55}.pips i.y{background:var(--lemon)}.pips i.n{background:var(--ink)}
+.who{display:flex;align-items:end;gap:14px;margin:14px 6px 0}.who>div:first-child{flex:0 0 104px;margin-bottom:-6px}.who>div:last-child{padding-bottom:16px}
+.tm{height:12px;border:2px solid var(--ink);border-radius:9px;background:#fff;overflow:hidden;margin-bottom:12px}.tm i{display:block;height:100%;background:var(--sea);width:100%}
+.q{font:400 24px/1.2 "Lilita One",Figtree,sans-serif;margin-bottom:14px}
+.ans{display:grid;gap:9px}.ans button{display:flex;align-items:center;gap:12px;text-align:left;min-height:54px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);padding:8px 12px;font-weight:700}
+.ans b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--lemon);display:grid;place-items:center;font:400 18px "Lilita One",Figtree,sans-serif}
+.ans .y{background:var(--ok);color:#fff}.ans .n{background:var(--ko);color:#fff}.ans .y b,.ans .n b{background:#fff;color:var(--ink)}.ans .z{opacity:.5}
+/* classement */
+.pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;margin-top:12px}
+.pod>div{text-align:center}.pod .av{width:80%;margin:auto}
+.pod .blk{border:3px solid var(--ink);border-radius:12px 12px 0 0;background:var(--lemon);color:var(--ink);padding:8px 4px;margin-top:-8px;position:relative;border-bottom:0;overflow-wrap:anywhere;font-weight:700;line-height:1.2}
+.pod .blk b{display:block;font:400 28px/1.1 "Lilita One",Figtree,sans-serif}
+.li{display:grid;grid-template-columns:26px 50px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:2px solid #210c1420}.li:first-child{border:0}
+.li .r{font:400 20px "Lilita One",Figtree,sans-serif}.li .p{font:400 24px "Lilita One",Figtree,sans-serif;text-align:right}.li small{font-size:14px;display:block;line-height:1.3}
+.pg{height:9px;border-radius:9px;background:#210c1422;overflow:hidden;margin:4px 0}.pg i{display:block;height:100%;background:var(--bg)}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tg button{border:2px solid var(--ink);border-radius:14px;background:#fff;padding:6px 4px;font-weight:700;font-size:15px;overflow-wrap:anywhere;color:var(--ink)}.tg .av{width:72px;max-width:90%;margin:auto}
+#toast{position:fixed;left:16px;right:16px;bottom:20px;z-index:20;text-align:center;pointer-events:none}#toast span{display:inline-block;background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="hd"><ellipse cx="50" cy="50" rx="29" ry="36.7"/></clipPath></svg>
+<main id="app"><h1>MyDrinkQuizz</h1></main>
+<div id="sheet" role="dialog" aria-modal="true"></div>
+<div id="toast" aria-live="polite"></div>
+
+<script>
+/* QUESTIONS : « question|bonne réponse|faux|faux|faux ». Pour en ajouter, ajoute une ligne dans le thème. */
+const T=[
+{k:'film',n:'Séries et films',c:'#7b2d8e',q:`Qui a réalisé « Titanic » (1997) ?|James Cameron|Steven Spielberg|Ridley Scott|Martin Scorsese
+Dans « Breaking Bad », quelle matière enseigne Walter White ?|La chimie|La physique|Les maths|La biologie
+Qui joue Driss dans « Intouchables » ?|Omar Sy|Jamel Debbouze|Gad Elmaleh|Ramzy Bedia
+Dans « Game of Thrones », quelle est la devise des Stark ?|L'hiver vient|Feu et sang|Nous ne semons pas|Je rugis
+Combien d'Oscars a remportés « Le Retour du roi » ?|11|7|9|14
+Comment s'appelle le café de « Friends » ?|Central Perk|MacLaren's|Monk's Café|Moe's
+Qui incarne Neo dans « Matrix » ?|Keanu Reeves|Brad Pitt|Will Smith|Johnny Depp
+Qui a réalisé « Pulp Fiction » ?|Quentin Tarantino|David Fincher|Joel Coen|Brian De Palma
+Qui joue le roi Arthur dans « Kaamelott » ?|Alexandre Astier|Lionnel Astier|Franck Pitiot|Thomas Cousseau
+Qui joue François Pignon dans le film « Le Dîner de cons » ?|Jacques Villeret|Thierry Lhermitte|Daniel Auteuil|Pierre Richard
+Dans « La Casa de Papel », les braqueurs portent des noms de…|Villes|Planètes|Couleurs|Fruits
+Dans quelle ville est muté le héros de « Bienvenue chez les Ch'tis » ?|Bergues|Lens|Douai|Maubeuge
+Qui joue Forrest Gump ?|Tom Hanks|Kevin Costner|Robin Williams|Bill Murray
+Dans quelle ville se passe « Peaky Blinders » ?|Birmingham|Liverpool|Manchester|Dublin
+Dans quelle ville se déroule « Stranger Things » ?|Hawkins|Riverdale|Sunnydale|Twin Peaks
+Quel est le premier long métrage de Pixar ?|Toy Story|1001 Pattes|Monstres et Cie|Le Monde de Nemo
+Qui joue Vito Corleone dans le premier « Parrain » ?|Marlon Brando|Al Pacino|Robert De Niro|James Caan
+Quelle est la première épreuve de « Squid Game » ?|1, 2, 3, soleil|Le tir à la corde|Les billes|Le pont de verre
+Qui incarne OSS 117 dans « Le Caire, nid d'espions » ?|Jean Dujardin|Pierre Niney|Louis Garrel|Gilles Lellouche
+Dans « Jurassic Park », où trouve-t-on l'ADN des dinosaures ?|Dans des moustiques|Dans des œufs|Dans la glace|Dans des dents
+Dans quelle ville vivent les Simpson ?|Springfield|Quahog|South Park|Shelbyville
+Quel est le totem de Cobb dans « Inception » ?|Une toupie|Un dé pipé|Une pièce d'échecs|Une montre
+Dans quel quartier de Paris vit Amélie Poulain ?|Montmartre|Le Marais|Belleville|Bastille
+Qui a réalisé « La Haine » ?|Mathieu Kassovitz|Luc Besson|Jacques Audiard|Cédric Klapisch
+Qui pilote le Faucon Millenium avec Chewbacca ?|Han Solo|Luke Skywalker|Boba Fett|Obi-Wan Kenobi
+Qui joue Maximus dans « Gladiator » ?|Russell Crowe|Gerard Butler|Mel Gibson|Joaquin Phoenix
+Que vend l'entreprise de « The Office » version américaine ?|Du papier|Des imprimantes|Des assurances|Des meubles
+Qui joue Numérobis dans « Mission Cléopâtre » ?|Jamel Debbouze|Édouard Baer|Gérard Darmon|Dieudonné
+Quelle voiture voyage dans « Retour vers le futur » ?|Une DeLorean|Une Mustang|Une Corvette|Une Cadillac
+Qui incarne le docteur House ?|Hugh Laurie|George Clooney|Patrick Dempsey|Tim Roth`},
+{k:'sport',n:'Sport',c:'#d9530f',q:`Combien de buts Zidane marque-t-il en finale du Mondial 1998 ?|2|1|3|0
+Combien de joueurs une équipe de rugby à XV aligne-t-elle ?|15|13|11|14
+En quelle année la France gagne-t-elle son deuxième Mondial de foot ?|2018|2006|2014|2022
+Quelle est la distance officielle d'un marathon ?|42,195 km|40 km|41,5 km|45 km
+Sur quelle surface se joue Roland-Garros ?|La terre battue|Le gazon|Le dur|La moquette
+Quel pays a remporté le plus de Coupes du monde de foot masculines ?|Le Brésil|L'Allemagne|L'Italie|L'Argentine
+De quelle couleur est le maillot du meilleur grimpeur du Tour de France ?|Blanc à pois rouges|Vert|Jaune|Blanc
+Combien de points vaut un essai au rugby à XV, sans la transformation ?|5|3|4|7
+Quel record du 100 m Usain Bolt établit-il en 2009 ?|9 s 58|9 s 69|9 s 72|9 s 63
+Combien d'anneaux compte le drapeau olympique ?|5|4|6|7
+Dans quel sport s'est illustré Teddy Riner ?|Le judo|La boxe|La lutte|Le karaté
+Combien de joueurs par équipe sont sur un terrain de basket ?|5|6|7|4
+Quel sport pratiquait Tony Parker ?|Le basket|Le handball|Le volley|Le tennis
+Quelle ville a accueilli les Jeux olympiques d'été en 2012 ?|Londres|Pékin|Athènes|Rio de Janeiro
+Combien de trous compte un parcours de golf classique ?|18|9|12|21
+Dans quel sport réalise-t-on un « strike » en faisant tomber dix quilles ?|Le bowling|Le curling|La pétanque|Le croquet
+Quel est le score maximum à trois fléchettes ?|180|150|160|200
+Dans quel sport Michael Phelps a-t-il brillé ?|La natation|L'aviron|L'athlétisme|Le cyclisme
+Combien de temps dure un match de foot hors prolongation ?|90 minutes|80 minutes|100 minutes|60 minutes
+Quel boxeur se faisait surnommer « The Greatest » ?|Mohamed Ali|Mike Tyson|Joe Frazier|George Foreman
+Dans quel stade l'Olympique de Marseille joue-t-il à domicile ?|Le Vélodrome|Geoffroy-Guichard|Le Roazhon Park|La Beaujoire
+Quel pays a inventé le judo ?|Le Japon|La Chine|La Corée du Sud|La Thaïlande
+Combien de disciplines compte le décathlon ?|10|7|5|12
+Dans quel sport utilise-t-on un volant ?|Le badminton|Le squash|Le padel|Le ping-pong
+Combien de sets faut-il gagner pour remporter un match masculin à Roland-Garros ?|3|2|4|5
+Comment s'appelle la danse des All Blacks ?|Le haka|Le hula|Le hopak|Le tamure
+Qui était l'entraîneur des Bleus champions du monde en 1998 ?|Aimé Jacquet|Roger Lemerre|Didier Deschamps|Raymond Domenech
+Combien de joueurs par équipe sont sur un terrain de handball, gardien compris ?|7|6|8|5
+Quelle course à la voile en solitaire part des Sables-d'Olonne ?|Le Vendée Globe|La Route du Rhum|La Solitaire du Figaro|La Transat Jacques-Vabre
+Quel objet lance-t-on au curling ?|Une pierre|Un palet en bois|Un disque en métal|Une boule`},
+{k:'nature',n:'Nature',c:'#2e7d3a',q:`Quel est le plus grand animal de la planète ?|La baleine bleue|L'éléphant d'Afrique|Le requin-baleine|Le cachalot
+Combien de pattes a une araignée ?|8|6|10|12
+Quel est l'animal terrestre le plus rapide ?|Le guépard|Le lion|L'antilope|L'autruche
+Quel gaz les plantes absorbent-elles pour la photosynthèse ?|Le dioxyde de carbone|L'oxygène|L'azote|L'hélium
+Comment s'appelle le petit du sanglier ?|Le marcassin|Le faon|Le levraut|Le chevreau
+Quel arbre donne des glands ?|Le chêne|Le hêtre|Le châtaignier|Le bouleau
+Combien de cœurs a une pieuvre ?|3|1|2|8
+Quel est le seul mammifère capable de voler activement ?|La chauve-souris|L'écureuil volant|Le colugo|Le phalanger volant
+Que mange surtout le panda géant ?|Du bambou|De l'eucalyptus|Des fourmis|Du poisson
+Quel oiseau est le plus grand du monde ?|L'autruche|L'émeu|Le condor|L'albatros
+Que fabriquent les abeilles avec le nectar ?|Du miel|De la cire|Du pollen|De la résine
+Comment appelle-t-on un animal qui ne mange que des végétaux ?|Un herbivore|Un omnivore|Un carnivore|Un insectivore
+De quoi se nourrit presque uniquement le koala ?|D'eucalyptus|De bambou|D'insectes|De noix
+Quel champignon rouge à points blancs est toxique ?|L'amanite tue-mouches|Le cèpe|La girolle|La morille
+Chez les hippocampes, qui porte les petits ?|Le mâle|La femelle|Les deux à tour de rôle|Personne
+Quelle roche se forme quand la lave refroidit ?|Le basalte|Le calcaire|L'ardoise|Le grès
+Comment s'appelle la femelle du cerf ?|La biche|La chevrette|La daine|La laie
+Quel arbre perd ses aiguilles en hiver ?|Le mélèze|Le sapin|L'épicéa|Le pin
+Combien de bosses a un dromadaire ?|1|2|3|0
+Quel animal construit des barrages ?|Le castor|La loutre|Le ragondin|Le blaireau
+Quel insecte devient-on après avoir été chenille ?|Un papillon|Une libellule|Une sauterelle|Une cigale
+Dans quel milieu vivent les manchots empereurs ?|En Antarctique|En Arctique|Au Groenland|En Alaska
+Quel est le plus grand félin sauvage ?|Le tigre|Le lion|Le jaguar|Le léopard
+Quelle partie de la carotte mange-t-on ?|La racine|La tige|Le fruit|La fleur
+Quel phénomène cause surtout les marées ?|L'attraction de la Lune|Le vent|Les séismes|La fonte des glaces
+Comment s'appelle le cri du cerf en automne ?|Le brame|Le barrissement|Le hululement|Le glapissement
+Quel reptile peut changer de couleur ?|Le caméléon|L'iguane|Le crocodile|L'orvet
+Combien de pattes ont les insectes ?|6|8|4|10
+Quel animal dort debout et a un cou d'environ deux mètres ?|La girafe|Le lama|L'autruche|Le chameau
+Quel fruit donne le vin ?|Le raisin|La pomme|La cerise|La prune`},
+{k:'geo',n:'Géographie',c:'#0b6fa4',q:`Quelle est la capitale de l'Australie ?|Canberra|Sydney|Melbourne|Perth
+Quel est le plus grand pays du monde par sa superficie ?|La Russie|Le Canada|La Chine|Les États-Unis
+Quel fleuve traverse Paris ?|La Seine|La Loire|Le Rhône|La Garonne
+Quelle est la capitale du Canada ?|Ottawa|Toronto|Montréal|Vancouver
+Quel est le plus haut sommet du monde ?|L'Everest|Le K2|Le Mont-Blanc|Le Kilimandjaro
+Sur quel continent se trouve l'Égypte, pour sa plus grande partie ?|L'Afrique|L'Asie|L'Europe|L'Océanie
+Quelle est la capitale du Portugal ?|Lisbonne|Porto|Madrid|Faro
+Quel est le plus grand océan ?|Le Pacifique|L'Atlantique|L'océan Indien|L'Arctique
+Quel est le plus petit État du monde ?|Le Vatican|Monaco|Saint-Marin|Malte
+Quelle est la préfecture du Finistère ?|Quimper|Brest|Vannes|Saint-Brieuc
+Dans quel pays se trouve le Machu Picchu ?|Le Pérou|La Bolivie|Le Mexique|Le Chili
+Quelle est la capitale de la Turquie ?|Ankara|Istanbul|Izmir|Antalya
+Quel pays a la forme d'une botte ?|L'Italie|La Grèce|La Croatie|L'Espagne
+Quel est le plus long fleuve de France ?|La Loire|La Seine|Le Rhône|La Dordogne
+Dans quel pays se trouve la ville de Marrakech ?|Le Maroc|La Tunisie|L'Algérie|L'Égypte
+Quelle est la capitale du Brésil ?|Brasilia|Rio de Janeiro|São Paulo|Salvador
+Quelle mer borde Marseille ?|La Méditerranée|La Manche|La mer du Nord|L'Adriatique
+Quelle est la préfecture des Deux-Sèvres ?|Niort|Poitiers|La Rochelle|Bressuire
+Quelle est la capitale de la Suisse, siège du gouvernement ?|Berne|Genève|Zurich|Lausanne
+Dans quel pays se trouve Angkor Vat ?|Le Cambodge|La Thaïlande|Le Viêt Nam|Le Laos
+Quel désert couvre une grande partie du nord de l'Afrique ?|Le Sahara|Le Kalahari|Le Gobi|L'Atacama
+Quelle est la capitale de la Pologne ?|Varsovie|Cracovie|Gdansk|Prague
+Quel détroit sépare l'Espagne du Maroc ?|Gibraltar|Le Bosphore|Le pas de Calais|Béring
+Quelle est la plus grande île de France métropolitaine ?|La Corse|L'île d'Oléron|Belle-Île|L'île de Ré
+Quelle est la capitale de l'Islande ?|Reykjavik|Oslo|Helsinki|Nuuk
+Quel pays compte une feuille d'érable sur son drapeau ?|Le Canada|Le Liban|La Suisse|La Finlande
+Dans quelle ville se trouve la Sagrada Família ?|Barcelone|Madrid|Séville|Valence
+Quelle chaîne de montagnes sépare la France de l'Espagne ?|Les Pyrénées|Les Alpes|Le Jura|Les Vosges
+Quelle est la capitale de la Nouvelle-Zélande ?|Wellington|Auckland|Christchurch|Canberra
+Quel est le plus grand désert froid du monde ?|L'Antarctique|Le Gobi|La Patagonie|Le Sahara`},
+{k:'hist',n:'Histoire',c:'#8a5a12',q:`En quelle année a eu lieu la prise de la Bastille ?|1789|1792|1799|1776
+Qui était le Roi-Soleil ?|Louis XIV|Louis XVI|François Ier|Henri IV
+En quelle année commence la Première Guerre mondiale ?|1914|1912|1916|1918
+Qui est sacré empereur des Français en 1804 ?|Napoléon Bonaparte|Louis XVIII|Charles X|Louis-Philippe
+Quand a lieu le débarquement de Normandie ?|Le 6 juin 1944|Le 8 mai 1945|Le 18 juin 1940|Le 15 août 1944
+En quelle année tombe le mur de Berlin ?|1989|1991|1985|1979
+Quel chef gaulois est vaincu à Alésia ?|Vercingétorix|Ambiorix|Brennus|Clovis
+Qui marche le premier sur la Lune ?|Neil Armstrong|Buzz Aldrin|Youri Gagarine|Michael Collins
+En quelle année Christophe Colomb atteint-il l'Amérique ?|1492|1515|1453|1519
+Quelle bataille François Ier gagne-t-il en 1515 ?|Marignan|Azincourt|Pavie|Bouvines
+Qui a prononcé l'appel du 18 juin 1940 ?|Charles de Gaulle|Philippe Pétain|Jean Moulin|Winston Churchill
+Où Jeanne d'Arc est-elle brûlée ?|À Rouen|À Orléans|À Reims|À Paris
+Qui fut le premier président de la Ve République ?|Charles de Gaulle|Georges Pompidou|René Coty|Vincent Auriol
+Quel peuple a construit les pyramides de Gizeh ?|Les Égyptiens|Les Mayas|Les Romains|Les Perses
+Quel volcan a détruit Pompéi ?|Le Vésuve|L'Etna|Le Stromboli|Le Santorin
+Quelle reine de France était surnommée « l'Autrichienne » ?|Marie-Antoinette|Catherine de Médicis|Anne de Bretagne|Joséphine
+En quelle année les Françaises votent-elles pour la première fois ?|1945|1936|1918|1958
+Quel édit Henri IV signe-t-il en 1598 ?|L'édit de Nantes|L'édit de Milan|L'édit de Villers-Cotterêts|L'édit de Fontainebleau
+Où se déroule l'ultime défaite de Napoléon en 1815 ?|Waterloo|Austerlitz|Trafalgar|Leipzig
+Qui a été le premier homme dans l'espace ?|Youri Gagarine|Alan Shepard|John Glenn|Neil Armstrong
+En quelle année Charlemagne est-il couronné empereur ?|800|732|987|1066
+Quel paquebot coule en avril 1912 ?|Le Titanic|Le Lusitania|Le Britannic|Le Normandie
+Quel ministre a fait voter les lois sur l'école gratuite et obligatoire ?|Jules Ferry|Léon Gambetta|Jean Jaurès|Georges Clemenceau
+Pour quelle exposition la tour Eiffel a-t-elle été construite ?|Celle de 1889|Celle de 1900|Celle de 1878|Celle de 1937
+Quel président américain est assassiné à Dallas en 1963 ?|John F. Kennedy|Abraham Lincoln|Richard Nixon|Lyndon Johnson
+Combien de temps a duré la guerre de Cent Ans ?|116 ans|100 ans|99 ans|87 ans
+Quel conquérant a pris l'Angleterre en 1066 ?|Guillaume de Normandie|Richard Cœur de Lion|Harald Hardrada|Philippe Auguste
+Quel roi de France est guillotiné en 1793 ?|Louis XVI|Louis XV|Louis XVII|Charles IX
+Qui a inventé l'imprimerie à caractères mobiles en Europe ?|Gutenberg|Léonard de Vinci|Galilée|Copernic
+En quelle année les accords d'Évian mettent-ils fin à la guerre d'Algérie ?|1962|1954|1958|1968`},
+{k:'music',n:'Musique',c:'#c2185b',q:`Quel groupe a chanté « Bohemian Rhapsody » ?|Queen|The Beatles|Led Zeppelin|Pink Floyd
+Combien de cordes a une guitare classique ?|6|4|5|7
+Qui chante « La Vie en rose » ?|Édith Piaf|Dalida|Barbara|Juliette Gréco
+De quelle ville viennent les Beatles ?|Liverpool|Londres|Manchester|Birmingham
+Qui était surnommé le « King of Pop » ?|Michael Jackson|Elvis Presley|Prince|Stevie Wonder
+Quel duo français portait des casques de robot ?|Daft Punk|Justice|Air|Cassius
+Qui chante « Papaoutai » ?|Stromae|Maître Gims|Soprano|Orelsan
+Quel compositeur devenu sourd a écrit la 9e symphonie avec l'« Ode à la joie » ?|Beethoven|Mozart|Bach|Chopin
+De quel pays vient ABBA ?|La Suède|La Norvège|Le Danemark|Les Pays-Bas
+Qui chante « Que je t'aime » ?|Johnny Hallyday|Eddy Mitchell|Michel Sardou|Claude François
+De quel groupe Kurt Cobain était-il le chanteur ?|Nirvana|Pearl Jam|Metallica|Oasis
+Qui chante « Djadja » ?|Aya Nakamura|Angèle|Shay|Wejdene
+Qui chante « Rolling in the Deep » ?|Adele|Amy Winehouse|Duffy|Dido
+Qui a composé « Les Quatre Saisons » ?|Vivaldi|Verdi|Ravel|Mozart
+Qui a composé le « Boléro » ?|Maurice Ravel|Claude Debussy|Georges Bizet|Erik Satie
+Quel groupe marseillais a sorti « Je danse le Mia » ?|IAM|NTM|Fonky Family|Psy 4 de la Rime
+Quel chanteur a créé « Comme d'habitude » ?|Claude François|Charles Aznavour|Joe Dassin|Jacques Brel
+Qui chante « Les Champs-Élysées » ?|Joe Dassin|Michel Delpech|Serge Gainsbourg|Yves Montand
+Combien de touches a un piano standard ?|88|76|92|64
+De quel groupe Mick Jagger est-il le chanteur ?|The Rolling Stones|The Who|The Doors|Aerosmith
+Qui chante « Thriller » ?|Michael Jackson|Prince|Lionel Richie|James Brown
+De quel pays est originaire Bob Marley ?|La Jamaïque|Cuba|Haïti|Trinité-et-Tobago
+Qui chante « Foule sentimentale » ?|Alain Souchon|Laurent Voulzy|Francis Cabrel|Jean-Jacques Goldman
+Qui chante « Je l'aime à mourir » ?|Francis Cabrel|Alain Bashung|Julien Clerc|Renaud
+Quel groupe a chanté « Highway to Hell » ?|AC/DC|Guns N' Roses|Kiss|Iron Maiden
+Avec quoi joue-t-on du violon ?|Un archet|Des baguettes|Un médiator|Un embout
+Qui chante « Like a Virgin » ?|Madonna|Cyndi Lauper|Whitney Houston|Kylie Minogue
+Quel rappeur s'appelle Marshall Mathers ?|Eminem|50 Cent|Jay-Z|Snoop Dogg
+Qui chante « Mistral gagnant » ?|Renaud|Maxime Le Forestier|Michel Berger|Bernard Lavilliers
+Qui chante « Shape of You » ?|Ed Sheeran|Sam Smith|Shawn Mendes|Justin Bieber`},
+{k:'auto',n:'Automobile',c:'#37474f',q:`Quel animal figure sur le logo de Ferrari ?|Un cheval|Un taureau|Un lion|Un jaguar
+De quel pays vient Volvo ?|La Suède|L'Allemagne|La Norvège|Le Danemark
+Quel animal est l'emblème de Peugeot ?|Le lion|Le tigre|Le cheval|L'ours
+Quelle course se déroule sur 24 heures dans la Sarthe ?|Les 24 Heures du Mans|Le Grand Prix de Pau|Le Bol d'or|Le rallye du Var
+Combien d'anneaux compte le logo Audi ?|4|3|5|6
+Quelle marque a fabriqué la 2 CV ?|Citroën|Renault|Peugeot|Simca
+Quelle marque fabrique la 911 ?|Porsche|BMW|Ferrari|Lotus
+Dans quelle ville se court le Grand Prix de Monaco ?|Monte-Carlo|Nice|Cannes|Menton
+Que signifie ABS ?|Un système antiblocage des roues|Une aide au stationnement|Un airbag arrière|Une boîte automatique
+Quel pilote allemand a été sept fois champion du monde de F1 ?|Michael Schumacher|Sebastian Vettel|Nico Rosberg|Niki Lauda
+Quel pilote français a été quatre fois champion du monde de F1 ?|Alain Prost|Jean Alesi|Jacques Laffite|Olivier Panis
+De quelle nationalité est la marque Lamborghini à l'origine ?|Italienne|Espagnole|Suisse|Française
+Quel carburant utilise un moteur sans bougies d'allumage ?|Le diesel|L'essence|L'éthanol|Le GPL
+Quelle marque a créé la Golf ?|Volkswagen|Opel|Ford|Seat
+Quel Français a gagné neuf titres mondiaux en rallye ?|Sébastien Loeb|Sébastien Ogier|Didier Auriol|Stéphane Peterhansel
+Quelle marque produit la Mustang ?|Ford|Chevrolet|Dodge|Pontiac
+Que mesure un compte-tours ?|Le régime moteur|La vitesse|La distance|La pression d'huile
+Quelle marque roumaine appartient au groupe Renault ?|Dacia|Skoda|Lada|Seat
+De quel pays vient Toyota ?|Le Japon|La Corée du Sud|La Chine|Les États-Unis
+Quelle marque produit le modèle Model 3 ?|Tesla|Polestar|BYD|Rivian
+Quel fabricant de pneus a Bibendum pour mascotte ?|Michelin|Goodyear|Pirelli|Continental
+Quelle voiture ronde est surnommée « Coccinelle » ?|Une Volkswagen|Une Fiat|Une Citroën|Une Mini
+Que transmet l'embrayage ?|La puissance du moteur à la boîte|L'essence au moteur|L'eau au radiateur|Le courant aux phares
+Quelle est la vitesse maximale sur autoroute en France par temps sec ?|130 km/h|120 km/h|140 km/h|110 km/h
+De quel pays vient la marque Kia ?|La Corée du Sud|Le Japon|La Chine|Taïwan
+Quelle voiture conduit James Bond dans « Goldfinger » ?|Une Aston Martin DB5|Une Lotus Esprit|Une BMW Z3|Une Jaguar Type E
+Quelle marque a pour emblème une étoile à trois branches ?|Mercedes-Benz|Subaru|Mitsubishi|Chrysler
+Dans quel pays se trouve le circuit de Monza ?|L'Italie|L'Espagne|La Belgique|Le Portugal
+Quelle marque a produit la 4L ?|Renault|Citroën|Peugeot|Panhard
+Quel drapeau annonce la fin d'une course de F1 ?|Le drapeau à damier|Le drapeau rouge|Le drapeau bleu|Le drapeau noir`},
+{k:'gen',n:'Culture générale',c:'#0b7f92',q:`Qui a peint « La Joconde » ?|Léonard de Vinci|Michel-Ange|Raphaël|Botticelli
+Combien de côtés a un hexagone ?|6|5|7|8
+Quel est le symbole chimique de l'or ?|Au|Or|Ag|Go
+Qui a écrit « Les Misérables » ?|Victor Hugo|Émile Zola|Honoré de Balzac|Alexandre Dumas
+Combien de secondes y a-t-il dans une heure ?|3 600|3 000|6 000|1 440
+Quelle planète est la plus proche du Soleil ?|Mercure|Vénus|Mars|La Terre
+Qui a peint « Guernica » ?|Pablo Picasso|Salvador Dalí|Joan Miró|Henri Matisse
+À quelle température l'eau bout-elle au niveau de la mer ?|100 °C|90 °C|110 °C|120 °C
+Combien d'os compte environ le squelette d'un adulte ?|206|150|312|98
+Quel est l'ingrédient principal du houmous ?|Le pois chiche|La lentille|L'aubergine|La fève
+Qui a écrit « Le Petit Prince » ?|Antoine de Saint-Exupéry|Jules Verne|Marcel Pagnol|Jean de La Fontaine
+Quelle langue a le plus de locuteurs natifs ?|Le mandarin|L'anglais|L'espagnol|L'hindi
+Combien de cases compte un échiquier ?|64|48|81|100
+Quel savant a énoncé la théorie de la relativité ?|Albert Einstein|Isaac Newton|Galilée|Niels Bohr
+Quel organe pompe le sang ?|Le cœur|Le foie|Les poumons|Les reins
+Quel cocktail associe rhum, menthe, citron vert et eau gazeuse ?|Le mojito|La margarita|Le cosmopolitan|Le spritz
+Que vaut le chiffre romain L ?|50|100|500|10
+Quelle planète est célèbre pour ses anneaux bien visibles ?|Saturne|Jupiter|Mars|Vénus
+Qui a écrit « Roméo et Juliette » ?|William Shakespeare|Molière|Oscar Wilde|Charles Dickens
+Quelle est la monnaie du Japon ?|Le yen|Le yuan|Le won|Le baht
+Quel vaccin Louis Pasteur met-il au point en 1885 ?|Contre la rage|Contre la grippe|Contre la variole|Contre la polio
+Combien de couleurs compte-t-on par tradition dans l'arc-en-ciel ?|7|5|6|8
+Avec quelle céréale fabrique-t-on surtout la bière ?|L'orge|Le maïs|Le seigle|L'avoine
+Quel peintre s'est coupé une partie de l'oreille ?|Vincent van Gogh|Paul Gauguin|Paul Cézanne|Claude Monet
+De quel pays vient la pizza margherita ?|L'Italie|La Grèce|L'Espagne|Les États-Unis
+Combien de joueurs s'affrontent dans une partie d'échecs ?|2|4|3|6
+Qui a sculpté « Le Penseur » ?|Auguste Rodin|Camille Claudel|Michel-Ange|Constantin Brancusi
+Quel gaz compose la plus grande partie de l'air ?|L'azote|L'oxygène|Le dioxyde de carbone|L'argon
+Quel mot désigne la peur des araignées ?|L'arachnophobie|La claustrophobie|L'agoraphobie|L'acrophobie
+Combien font 12 × 12 ?|144|124|132|148`}];
+T.forEach(t=>t.q=t.q.replace(/« /g,'«\u00a0').replace(/ ([»?:!])/g,'\u00a0$1').split('\n').map(l=>l.split('|')));
+const GAGES=["Parle avec un accent choisi par le groupe jusqu'au prochain duel","Danse 20 secondes sans musique","Imite une personne du groupe jusqu'à ce qu'on la reconnaisse","Chante le refrain d'une chanson choisie par le groupe","Fais 10 squats en comptant dans une autre langue","Raconte ta pire honte en une minute","Fais le serveur : ressers les boissons du groupe, eau comprise","Parle de toi à la troisième personne jusqu'au prochain duel","Fais un compliment sincère à chaque joueur","Tiens en équilibre sur un pied jusqu'à la fin du prochain tour de roue","Présente la météo comme à la télé pendant 30 secondes","Imite un animal choisi par ton voisin de gauche","Vends ton objet le plus proche au groupe en 30 secondes","Mime un film jusqu'à ce qu'il soit trouvé","Laisse ton voisin de droite te coiffer","Interdiction de dire oui ou non jusqu'au prochain duel","Fais ton plus beau défilé de mode","Raconte une blague : si personne ne rit, raconte-en une autre","Échange un vêtement ou un accessoire avec quelqu'un","Fais un discours de remerciement comme aux Oscars","Commente les gestes du groupe comme un match de foot pendant 30 secondes","Parle en chuchotant jusqu'au prochain duel","Fais une photo de groupe avec la pose de ton choix","Récite l'alphabet à l'envers le plus loin possible"];
+const MINIS=["Fais une grimace et tiens-la 10 secondes","Dis « les chaussettes de l'archiduchesse » trois fois très vite","Fais un tour sur toi-même en applaudissant","Imite un klaxon","Bois un grand verre d'eau","Fais rire quelqu'un en 15 secondes","Tape dans la main de tout le monde","Imite ton visage de dessin animé","Fais un clin d'œil à chaque joueur","Cite cinq fruits en cinq secondes"];
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),app=$('#app'),sh=$('#sheet');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const COL=['#0b9fb4','#ffb020','#6a3fb5','#2fa24f','#f2681f','#e0559b','#2d62c9','#8bbf26','#a8552f','#17917a','#c23be0','#5b6b78'];
+const KEY='mydrinkquizz1',rnd=n=>Math.floor(Math.random()*n),shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const neu=()=>({v:1,scr:'home',n:4,opt:{alc:1,t:20,snd:1},size:0,used:{},duel:null,
+ pl:COL.map((c,i)=>({id:i,name:'Joueur '+(i+1),img:'',col:c,acc:['none','hat','shades','none','cap','crown'][i%6],sober:0,pts:0,ok:0,played:0,sips:0,gages:0,bonus:[]}))});
+let S=neu(),timer=0,left=0,busy=false;
+const P=()=>S.pl.slice(0,S.n),by=i=>S.pl[i];
+let full=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!full){full=true;toast("La sauvegarde ne marche pas ici : garde la page ouverte")}}}
+function toast(m){$('#toast').innerHTML='<span class="pop">'+esc(m)+'</span>';clearTimeout(toast.t);toast.t=setTimeout(()=>$('#toast').innerHTML='',2800)}
+
+/* sons */
+let ac;function beep(f,d=.08,ty='square',v=.05,at=0){if(!S.opt.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const win=()=>[523,659,784,1047].forEach((f,i)=>beep(f,.18,'triangle',.12,i*.09)),lose=()=>[220,175].forEach((f,i)=>beep(f,.28,'sawtooth',.06,i*.18));
+
+/* personnages */
+const I='#210c14',ACC={none:'',
+hat:`<path d="M33 24 50-10 67 24Q50 16 33 24Z" fill="#ffd43a" stroke="${I}" stroke-width="2.5" stroke-linejoin="round"/><path d="M40 11 59 8M45 0 55-1" stroke="#c71f40" stroke-width="4"/><circle cx="50" cy="-10" r="4.5" fill="#0b9fb4" stroke="${I}" stroke-width="2"/>`,
+crown:`<path d="M29 24 26-1 39 10 50-7 61 10 74-1 71 24Q50 16 29 24Z" fill="#ffc21a" stroke="${I}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="50" cy="11" r="3.5" fill="#c71f40"/>`,
+shades:`<path d="M27 42H48L46 53Q38 58 30 53ZM52 42H73L70 53Q62 58 54 53Z" fill="${I}" stroke="${I}" stroke-width="3" stroke-linejoin="round"/><path d="M46 44H54" stroke="${I}" stroke-width="4"/><path d="M32 45 37 51M57 45 62 51" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`,
+cap:`<path d="M24 26Q26-1 50 0T76 26Q50 14 24 26Z" fill="#c71f40" stroke="${I}" stroke-width="2.5"/><path d="M50 19Q80 14 95 27 78 32 60 25Z" fill="#8f1230" stroke="${I}" stroke-width="2.5" stroke-linejoin="round"/>`,
+stache:`<path d="M50 63Q41 57 34 63 28 68 23 62 26 75 38 73 47 72 50 67 53 72 62 73 74 75 77 62 72 68 66 63 59 57 50 63Z" fill="${I}"/>`};
+const SK=['#f6c9a0','#b9784a','#ffdcc0','#8a5434'],HR=['#4a2416','#201418','#d99a2b','#a13a1c'];
+function face(i){const h=HR[(i*3+1)%4];return`<ellipse cx="50" cy="50" rx="29" ry="36.7" fill="${SK[i%4]}"/><g clip-path="url(#hd)"><path d="${i%2?'M15 5H85V48Q76 30 62 32 40 36 28 28 24 34 22 52L15 60Z':'M15 5H85V60L78 46Q74 28 50 30 28 28 22 46L15 60Z'}" fill="${h}"/></g><g fill="#fff" stroke="${I}" stroke-width="2"><ellipse cx="39" cy="48" rx="7.5" ry="9"/><ellipse cx="61" cy="48" rx="7.5" ry="9"/></g><g fill="${I}"><circle cx="41" cy="49" r="4"/><circle cx="60" cy="49" r="4"/></g><path d="M37 64Q50 80 63 64Z" fill="#8f1230" stroke="${I}" stroke-width="2.2" stroke-linejoin="round"/><path d="M48 55Q50 60 53 57" fill="none" stroke="${I}" stroke-width="2"/>`}
+function av(p,x='',h){return`<svg class="av" viewBox="${h?'14 -16 72 106':'0 -16 100 132'}" ${x} role="img" aria-label="${esc(p.name)}">${h?'':`<path d="M8 116Q10 92 36 87H64Q90 92 92 116Z" fill="${p.col}" stroke="${I}" stroke-width="3"/><path d="M38 87Q50 99 62 87" fill="none" stroke="${I}" stroke-width="3"/>`}${p.img?`<image href="${p.img}" x="21" y="13.3" width="58" height="73.4" preserveAspectRatio="none" clip-path="url(#hd)"/>`:face(p.id)}<ellipse cx="50" cy="50" rx="29" ry="36.7" fill="none" stroke="${I}" stroke-width="3"/>${ACC[p.acc]||''}</svg>`}
+const IC={film:'<path d="M3 9h18v11H3zM3 9l1-4 17-2 .5 4zM8 4.500l2 4M14 4l2 4"/>',sport:'<circle cx="12" cy="12" r="9"/><path d="m12 8 4 3-1.500 4.500h-5L8 11zM12 3v5M16 11l4.500-1.500M14.500 15.500l3 4M9.500 15.500l-3 4M8 11 3.500 9.500"/>',nature:'<path d="M5 19C3 9 10 4 20 4c0 10-5 17-15 15zM4 21 14 10"/>',geo:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c6 6 6 12 0 18M12 3c-6 6-6 12 0 18"/>',hist:'<path d="M3 9 12 3l9 6zM5 9v9M10 9v9M14 9v9M19 9v9M3 20h18"/>',music:'<circle cx="7" cy="18" r="3"/><circle cx="18" cy="15" r="3"/><path d="M10 18V6l11-3v12"/>',auto:'<path d="M3 16v-4l3-1 2-5h8l3 5 2 1v4zM6 11h13"/><circle cx="7.500" cy="17" r="2.200"/><circle cx="16.500" cy="17" r="2.200"/>',gen:'<path d="M9 18c0-3-4-4-4-9a7 7 0 0 1 14 0c0 5-4 6-4 9zM10 21h4"/>'};
+const ico=(k,a)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" ${a}>${IC[k]}</svg>`;
+
+/* ---------- écrans ---------- */
+const go=s=>{S.scr=s;clearInterval(timer);save();draw();scrollTo(0,0)};
+const back=(t='Menu')=>`<div class="top"><button class="link" data-a="home">${t}</button>${S.scr=='rank'?'':'<button class="link" data-a="rank">Classement</button>'}</div>`;
+const seg=(a,v,o)=>`<div class="seg">${o.map(([x,l,d])=>`<button data-a="${a}" data-v="${x}" aria-pressed="${x==v}" ${d?'disabled':''}>${l}</button>`).join('')}</div>`;
+const maxS=()=>S.n>=6?3:S.n>=4?2:1,size=()=>Math.min(S.size||3,maxS());
+const NEXT=ok=>{const b=ok-ok%10,m=ok%10;return m<3?[b,b+3]:m<6?[b+3,b+6]:[b+6,b+10]};
+
+const V={
+home(){const k=S.n<=6&&S.n!=4?3:4,l=P(),fill=(k-l.length%k)%k;
+return`<div class="top"><h1>MyDrinkQuizz</h1></div>
+<div class="stack"><div class="step"><button class="rnd" data-a="n" data-v="-1" aria-label="Un joueur de moins" ${S.n<=2?'disabled':''}>−</button><div class="c"><b>${S.n}</b> <span class="f" style="font-size:22px">joueurs</span></div><button class="rnd" data-a="n" data-v="1" aria-label="Un joueur de plus" ${S.n>=12?'disabled':''}>+</button></div>
+<p class="c" style="font-weight:700">Touche un visage pour prendre la photo</p></div>
+<div class="bar" style="--k:${S.n==2?2:k}">${l.map((p,i)=>`<button class="seat" data-a="edit" data-v="${p.id}"><div class="bob" style="width:100%;display:grid;place-items:center;animation-delay:-${i*.37}s">${av(p)}</div><span>${esc(p.name)}</span></button>`).join('')}${S.n==2?'':'<i></i>'.repeat(fill)}</div>
+<div class="stack" style="margin-top:20px"><button class="btn" style="font-size:30px;min-height:68px" data-a="play">${S.duel&&S.duel.st?'Reprendre le duel':'Jouer'}</button>
+<button class="btn w s" data-a="rank">Classement et bonus</button>
+<div class="card opts"><div class="opt">Boissons ${seg('alc',S.opt.alc,[[1,'Gorgées'],[0,'Sans alcool']])}</div><div class="opt">Chrono ${seg('t',S.opt.t,[[0,'Non'],[15,'15 s'],[20,'20 s'],[30,'30 s']])}</div><div class="opt">Sons ${seg('snd',S.opt.snd,[[1,'Oui'],[0,'Non']])}</div></div>
+<p class="c" style="font-size:15px">${S.opt.alc?"L'alcool est dangereux pour la santé : de l'eau sur la table, et personne ne reprend le volant.":'Mode sans alcool : les gorgées deviennent des mini-gages.'}</p>
+<button class="link" style="justify-self:center" data-a="reset">Nouvelle partie (scores à zéro)</button></div>`},
+
+pick(){const d=S.duel,step=!d.A.length?0:!d.B.length?1:2,z=d.size;
+const nm=['le camp rouge','le camp bleu'];
+return back()+`<h2 class="c">${step<2?'Qui sera dans '+nm[step]+' ?':'Les camps sont prêts !'}</h2>
+${step==0?`<div class="row" style="justify-content:center;margin-top:12px"><div style="flex:none">${seg('size',z,[[1,'1 contre 1'],[2,'2 contre 2',S.n<4],[3,'3 contre 3',S.n<6]])}</div></div>`:''}
+${step<2?wheel(pool().map(p=>({w:p.w,c:p.col,p})),'Lancer'):''}
+<div class="stack" style="margin-top:${step<2?0:18}px">${camps()}
+${step<2?`<p class="c" style="font-size:15px">Plus la part est grande, moins la personne a joué.${z>1?' La roue désigne le capitaine, ses équipiers sont tirés au sort.':''}</p>`:'<button class="btn" data-a="totheme">Tourner la roue des thèmes</button>'}</div>`},
+
+theme(){const d=S.duel;return back()+`<h2 class="c">${d.th==null?'Quel thème ?':esc(T[d.th].n)+' !'}</h2>${wheel(T.map((t,i)=>({w:1,c:t.c,t})),'Lancer',d.th)}
+<div class="stack">${d.th==null?camps():`<div class="card c"><p>5 questions par camp, chacun son tour.</p><h3 style="margin-top:4px">${esc(by(who(0)).name)} commence</h3></div><button class="btn" data-a="begin">C'est parti</button>`}</div>`},
+
+quiz(){const d=S.duel,p=by(who(d.i)),q=T[d.th].q[d.qs[d.i]],o=d.ord[d.i],a=d.ans[d.i],done=a!=null,ok=done&&a===0;
+return back()+camps(1)+`<div class="who"><div class="${done?(ok?'hop':'sad'):'bob'}">${av(p)}</div><div><p style="font-weight:700">${T[d.th].n}, question ${Math.floor(d.i/2)+1} sur 5</p><h2 aria-live="polite">${done?(ok?'Bien joué, ':a===-1?'Trop tard, ':'Raté, ')+esc(p.name)+(ok?' !':'…'):'À toi, '+esc(p.name)}</h2></div></div>
+<div class="card" style="position:relative">${S.opt.t&&!done?'<div class="tm"><i id="tm"></i></div>':''}<p class="q">${esc(q[0])}</p><div class="ans">${o.map((x,i)=>`<button data-a="ans" data-v="${x}" ${done?'disabled':''} class="${done?(x===0?'y':x===a?'n':'z'):''}"><b>${'ABCD'[i]}</b><span>${esc(q[x+1])}${done&&x===0?' (bonne réponse)':''}</span></button>`).join('')}</div></div>
+${done?`<button class="btn pop" style="margin-top:14px" data-a="next">${d.i<9?'Au tour de '+esc(by(who(d.i+1)).name):'Voir le résultat'}</button>`:''}`},
+
+end(){const d=S.duel,[a,b]=score(),w=a==b?null:a>b?d.A:d.B,l=w||[...d.A,...d.B],un=[...d.A,...d.B].map(by).filter(p=>p.bonus.length);
+return back()+`<h2 class="c">${w?(w.length>1?'Victoire du camp '+(a>b?'rouge':'bleu')+' !':esc(by(w[0]).name)+' gagne le duel !'):'Égalité parfaite !'}</h2>
+<div style="display:flex;justify-content:center;margin:16px 0 0">${l.map(i=>`<div class="hop" style="flex:0 1 ${l.length>2?120:170}px">${av(by(i))}</div>`).join('')}</div>
+<div class="card c" style="margin-top:-6px;position:relative"><p class="f" style="font-size:52px"><span style="color:var(--bg)">${a}</span> – <span style="color:var(--sea)">${b}</span></p><p>Chaque bonne réponse vaut 1 point au classement.</p></div>
+<div class="stack" style="margin-top:14px">${un.length?`<div class="card"><h3>Bonus à jouer</h3>${un.map(bon).join('')}</div>`:''}<button class="btn" data-a="rank">Voir le classement</button><button class="btn w" data-a="again">Duel suivant</button></div>`},
+
+rank(){const l=P().sort((x,y)=>y.pts-x.pts||y.ok-x.ok||x.id-y.id),r=p=>1+l.filter(o=>o.pts>p.pts).length,un=l.filter(p=>p.bonus.length),pod=l.length>2?[l[1],l[0],l[2]]:[l[1],l[0]],any=l.some(p=>p.pts);
+return back()+`<h2 class="c">Classement général</h2>${any?`<div class="pod" ${l.length<3?'style="grid-template-columns:1fr 1.15fr 1fr"':''}>${pod.map(p=>`<div>${av(p)}<div class="blk" style="padding-bottom:${[0,44,24,8][Math.min(3,r(p))]}px"><b>${r(p)}${r(p)==1?'er':'e'}</b>${esc(p.name)}<br>${p.pts} pt${p.pts>1?'s':''}</div></div>`).join('')}</div>`:'<p class="c" style="margin:10px 0 14px">Aucun point pour le moment : lancez le premier duel !</p>'}
+<div class="card" style="position:relative">${l.map(p=>{const[x,y]=NEXT(p.ok);return`<div class="li"><span class="r">${r(p)}</span><div>${av(p)}</div><div><b>${esc(p.name)}</b><div class="pg"><i style="width:${(p.ok-x)/(y-x)*100}%"></i></div><small>Bonus dans ${y-p.ok} bonne${y-p.ok>1?'s':''} réponse${y-p.ok>1?'s':''}${p.sips?` · ${p.sips} gorgée${p.sips>1?'s':''}`:''}${p.gages?` · ${p.gages} gage${p.gages>1?'s':''}`:''}</small></div><span class="p">${p.pts}</span></div>`}).join('')}</div>
+<div class="stack" style="margin-top:14px">${un.length?`<div class="card"><h3>Bonus à jouer</h3>${un.map(bon).join('')}</div>`:''}
+<button class="btn" data-a="${S.duel&&S.duel.st&&S.duel.st!='end'?'play':'again'}">${S.duel&&S.duel.st&&S.duel.st!='end'?'Reprendre le duel':'Duel suivant'}</button>
+<div class="card"><h3>Les bonus</h3><p>3 bonnes réponses : ${S.opt.alc?'2 gorgées':'un mini-gage'} à donner. 6 : un gage à donner. 10 : un gros bonus au choix. Puis ça recommence.</p></div></div>`}};
+const BN={1:()=>S.opt.alc?'2 gorgées à donner':'Mini-gage à donner',2:()=>'Gage à donner',3:()=>'Gros bonus'};
+const bon=p=>p.bonus.map((b,i)=>`<div class="li" style="grid-template-columns:46px 1fr auto"><div>${av(p)}</div><div><b>${esc(p.name)}</b><small>${BN[b]()}</small></div><button class="btn s" style="width:auto" data-a="bonus" data-v="${p.id}" data-i="${i}">Jouer</button></div>`).join('');
+
+function camps(q){const d=S.duel,sc=q?i=>`<div class="pips">${[0,1,2,3,4].map(k=>{const a=d.ans[k*2+i];return`<i class="${a==null?'':a===0?'y':'n'}"></i>`}).join('')}</div>`:()=>'';
+const c=(l,k,i)=>`<div class="camp ${k}">${l.length?`<div class="m">${l.map(x=>`<div class="pop" ${q?'style="flex-basis:50px"':''}>${av(by(x))}</div>`).join('')}</div>${q?'':`<small>${l.map(x=>esc(by(x).name)).join(', ')}</small>`}${sc(i)}`:`<p style="padding-top:34px;font-weight:700">Camp ${i?'bleu':'rouge'}</p>`}</div>`;
+return`<div class="camps">${c(d.A,'a',0)}<span class="f" style="font-size:26px;color:var(--lemon)">VS</span>${c(d.B,'b',1)}</div>`}
+const who=i=>{const l=i%2?S.duel.B:S.duel.A;return l[Math.floor(i/2)%l.length]};
+const score=()=>[0,1].map(c=>S.duel.ans.filter((a,i)=>i%2==c&&a===0).length);
+const pool=()=>{const l=P().filter(p=>!S.duel.A.includes(p.id)),m=Math.min(...l.map(p=>p.played));return l.map(p=>({...p,w:1/(1+1.5*(p.played-m))}))};
+
+/* roue */
+let WH=null;
+function wheel(list,label,fix){const tot=list.reduce((s,x)=>s+x.w,0);let a=0;const pt=(d,r)=>[r*Math.sin(d*Math.PI/180),-r*Math.cos(d*Math.PI/180)].map(v=>v.toFixed(2)).join(' ');
+const sec=list.map(x=>{const w=x.w/tot*360,s=a,m=a+w/2;a+=w;x.a0=s;x.aw=w;const z=x.p?Math.max(17,Math.min(54,120*Math.sin(Math.min(90,w/2)*Math.PI/180))):0;
+return(w>359?`<circle r="100" fill="${x.c}"/>`:`<path d="M0 0L${pt(s,100)}A100 100 0 ${w>180?1:0} 1 ${pt(a,100)}Z" fill="${x.c}" stroke="${I}" stroke-width="2.5" stroke-linejoin="round"/>`)+`<g transform="rotate(${m})">${x.p?av(x.p,`x="${-z/2}" y="${-101+(54-z)*.12}" width="${z}" height="${z*1.47}" style="width:${z}px;height:${z*1.47}px"`,1):`<g color="#fff">${ico(x.t.k,'x="-12" y="-95" width="24" height="24"')}</g><text y="-61" text-anchor="middle" fill="#fff" font-family="Lilita One,sans-serif" font-size="8.6">${x.t.n.split(' ').length>1?x.t.n.split(' ').map((s,i)=>s).join(' ').replace(/^(\S+)( et)? (.*)$/,(_,p,e,r)=>`<tspan x="0">${p}</tspan><tspan x="0" dy="9">${e?'et ':''}${r}</tspan>`):x.t.n}</text>`}</g>`}).join('');
+WH=list;let r0=0;if(fix!=null)r0=-(list[fix].a0+list[fix].aw/2);
+return`<div class="wheel"><svg viewBox="-108 -114 216 222"><circle r="106" fill="${I}"/><g id="rot" transform="rotate(${r0})">${sec}</g><circle r="103" fill="none" stroke="#ffd43a" stroke-width="4"/>${[...Array(16)].map((_,i)=>`<circle cx="${(103*Math.sin(i*Math.PI/8)).toFixed(1)}" cy="${(103*Math.cos(i*Math.PI/8)).toFixed(1)}" r="2" fill="#fff8ec"/>`).join('')}<path d="M-11-113H11L0-88Z" fill="#fff8ec" stroke="${I}" stroke-width="3" stroke-linejoin="round"/><circle r="17" fill="#ffd43a" stroke="${I}" stroke-width="3"/></svg></div>${fix==null?`<button class="btn" id="spin" data-a="spin" style="margin-bottom:14px">${label} la roue</button>`:''}`}
+function spin(done){if(busy)return;busy=true;const b=$('#spin');b.disabled=true;b.textContent='Ça tourne…';const l=WH,t=l.reduce((s,x)=>s+x.w,0);let r=Math.random()*t,i=0;while(i<l.length-1&&(r-=l[i].w)>0)i++;
+const x=l[i],to=360*6-(x.a0+x.aw*(.2+.6*Math.random())),D=matchMedia('(prefers-reduced-motion:reduce)').matches?200:4300,g=$('#rot'),t0=performance.now();let last=-1;
+const f=now=>{if(!g.isConnected){busy=false;return}const k=Math.min(1,Math.max(0,(now-t0)/D)),v=to*(1-(1-k)**3.4);g.setAttribute('transform',`rotate(${v})`);const at=((-v%360)+360)%360,c=l.findIndex(s=>at>=s.a0&&at<s.a0+s.aw);if(c!=last){last=c;beep(900,.03)}
+if(k<1)requestAnimationFrame(f);else{win();setTimeout(()=>{busy=false;if(g.isConnected)done(x,i)},650)}};requestAnimationFrame(f)}
+
+/* partie */
+const fresh=()=>{S.duel={st:'pick',size:size(),A:[],B:[],th:null,qs:[],ord:[],ans:[],i:0};go('pick')};
+function mates(cap,rest,z){return[cap,...shuf(rest).sort((a,b)=>by(a).played-by(b).played).slice(0,z-1)]}
+function landed(x){const d=S.duel;
+if(d.st=='theme'){d.th=T.indexOf(x.t);save();draw();return}
+const free=P().map(p=>p.id).filter(i=>!d.A.includes(i)&&i!=x.p.id);
+if(!d.A.length){d.A=mates(x.p.id,free,d.size);const o=P().filter(p=>!d.A.includes(p.id));if(o.length==1)d.B=[o[0].id]}
+else d.B=mates(x.p.id,free,d.size);save();draw()}
+function begin(){const d=S.duel,q=T[d.th].q,k=T[d.th].k;let f=q.map((_,i)=>i).filter(i=>!(S.used[k]||[]).includes(i));if(f.length<10){S.used[k]=[];f=q.map((_,i)=>i)}
+d.qs=shuf(f).slice(0,10);S.used[k]=[...(S.used[k]||[]),...d.qs];d.ord=d.qs.map(()=>shuf([0,1,2,3]));d.ans=[];d.i=0;d.st='quiz';left=S.opt.t;go('quiz')}
+function answer(v){const d=S.duel;if(d.ans[d.i]!=null)return;clearInterval(timer);d.ans[d.i]=v;const p=by(who(d.i));
+if(v===0){p.pts++;p.ok++;const m=p.ok%10,b=m==3?1:m==6?2:m==0?3:0;win();if(b){p.bonus.push(b);toast(p.name+' débloque : '+BN[b]())}}else lose();save();draw()}
+function next(){const d=S.duel;if(d.i<9){d.i++;left=S.opt.t;go('quiz')}else{d.st='end';[...d.A,...d.B].forEach(i=>by(i).played++);go('end')}}
+function clock(){clearInterval(timer);if(S.scr!='quiz'||!S.opt.t||S.duel.ans[S.duel.i]!=null)return;if(!left)left=S.opt.t;let sec=Math.ceil(left);const u=()=>{const e=$('#tm');if(e){e.style.width=left/S.opt.t*100+'%';e.style.background=left<=5?'var(--ko)':''}};u();
+timer=setInterval(()=>{if(document.hidden)return;left-=.1;u();const c=Math.ceil(left);if(c!=sec){sec=c;if(c<=5&&c>0)beep(660,.06)}if(left<=0){left=0;answer(-1)}},100)}
+function draw(){let s=S.scr;if(['pick','theme','quiz','end'].includes(s)&&!S.duel)s=S.scr='home';app.innerHTML=V[s]();clock()}
+
+/* bonus */
+let B=null;
+const open=h=>{sh.innerHTML='<div class="sheet stack pop">'+h+'</div>';sh.classList.add('on');sh.scrollTop=0;document.body.style.overflow='hidden'},close=()=>{sh.classList.remove('on');sh.innerHTML='';document.body.style.overflow=''};
+const targets=()=>`<div class="tg">${P().filter(p=>p.id!=B.p.id).map(p=>`<button data-a="tgt" data-v="${p.id}">${av(p)}${esc(p.name)}${B.got[p.id]?`<br><span style="color:var(--bg)">+${B.got[p.id]}</span>`:p.sober&&S.opt.alc&&B.k=='sip'?'<br><small>ne boit pas</small>':''}</button>`).join('')}</div>`;
+function bsheet(){const n=esc(B.p.name),x='<button class="link" data-a="close">Plus tard</button>';
+if(B.k=='big')return open(`<h2>Gros bonus pour ${n}</h2><p>Choisis ta récompense.</p>${S.opt.alc?'<button class="btn" data-a="big" data-v="sip">5 gorgées à répartir</button>':''}<button class="btn" data-a="big" data-v="gage">2 gages à donner</button><button class="btn" data-a="big" data-v="steal">Voler 2 points à quelqu'un</button>${x}`);
+if(B.k=='sip')open(`<h2>${n}, ${S.opt.alc?`encore ${B.left} gorgée${B.left>1?'s':''} à donner`:'donne un mini-gage'}</h2><p>Touche un visage${S.opt.alc?', une fois par gorgée':''}.</p>${targets()}${B.used?'':x}`);
+if(B.k=='gage')open(`<h2>Gage choisi par ${n}</h2><div class="card" style="background:var(--lemon)"><p class="f" style="font-size:24px">${esc(B.g)}</p></div>${B.re?'<button class="btn w s" data-a="redraw">Changer de gage (une fois)</button>':''}<p>À qui le donnes-tu ?${B.left>1?' Il en restera un autre.':''}</p>${targets()}${B.used?'':x}`);
+if(B.k=='steal')open(`<h2>${n} vole 2 points</h2><p>À qui ?</p>${targets()}`)}
+const ng=()=>GAGES[rnd(GAGES.length)];
+function useB(){if(!B.used){B.used=1;B.p.bonus.splice(B.i,1)}}
+function result(t,m,big){open(`<div style="width:150px;margin:auto" class="hop">${av(t)}</div><h2 class="c">${m}</h2>${big?`<div class="card c" style="background:var(--lemon)"><p class="f" style="font-size:24px">${esc(big)}</p></div>`:''}<button class="btn" data-a="${B.left>0?'more':'close'}">${B.left>0?'Continuer':'C\'est fait'}</button>`);win();save()}
+function tgt(t){useB();
+if(B.k=='steal'){const v=Math.min(2,t.pts);t.pts-=v;B.p.pts+=v;B.left=0;return result(t,v?`${esc(B.p.name)} prend ${v} point${v>1?'s':''} à ${esc(t.name)}`:`${esc(t.name)} n'a aucun point à voler !`)}
+if(B.k=='gage'){const g=B.g;t.gages++;B.left--;B.g=ng();B.re=1;return result(t,'Gage pour '+esc(t.name),g)}
+if(!S.opt.alc||t.sober){t.gages++;B.left=S.opt.alc?B.left-1:0;return result(t,'Mini-gage pour '+esc(t.name),MINIS[rnd(MINIS.length)])}
+t.sips++;B.got[t.id]=(B.got[t.id]||0)+1;B.left--;beep(500,.1,'triangle',.1);save();if(B.left)bsheet();else{const l=Object.entries(B.got).map(([i,n])=>`${esc(by(i).name)} : ${n}`).join(', ');result(t,'À la vôtre !',"Gorgées à prendre. "+l.replace(/&#(\d+);/g,(_,c)=>String.fromCharCode(c)))}}
+
+/* éditeur photo */
+const W=300,H=380;let E=null;
+function edit(id){const p=by(id);E={p,st:'toon',src:null,z:1,x:0,y:0};esheet()}
+const live=()=>window.self===window.top&&!E.nocam&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+function esheet(){const p=E.p;open(`<div class="row"><div style="flex:0 0 112px" id="pv">${av(p)}</div><div class="stack" style="gap:8px"><label for="nm" style="font-weight:700">Prénom</label><input type="text" id="nm" maxlength="14" autocomplete="off" value="${esc(p.name)}"></div></div>
+<div id="ph">${photo()}</div>
+<div><p style="font-weight:700;margin-bottom:6px">Accessoire</p><div class="accs">${Object.keys(ACC).map(k=>`<button data-a="acc" data-v="${k}" aria-pressed="${p.acc==k}" aria-label="${{none:'Aucun',hat:'Chapeau de fête',crown:'Couronne',shades:'Lunettes noires',cap:'Casquette',stache:'Moustache'}[k]}"><svg viewBox="18 -16 80 96" style="width:100%;display:block"><ellipse cx="50" cy="50" rx="29" ry="28" fill="#f6c9a0" stroke="${I}" stroke-width="2.5"/>${ACC[k]}</svg></button>`).join('')}</div></div>
+<div><p style="font-weight:700;margin-bottom:8px">Couleur</p><div class="sw">${COL.map((c,i)=>`<button data-a="col" data-v="${c}" style="background:${c}" aria-label="Couleur ${i+1}" aria-pressed="${p.col==c}"></button>`).join('')}</div></div>
+<div class="opt">Ne boit pas ce soir ${seg('sober',p.sober,[[1,'Oui'],[0,'Non']])}</div>
+<button class="btn" data-a="okedit">C'est bon</button>`);if(E.src)pan()}
+function photo(){if(E.vid)return`<div class="crop"><video id="vid" autoplay playsinline muted style="display:block;width:100%;aspect-ratio:300/380;object-fit:cover;transform:scaleX(-1)"></video>${guide}</div><button class="btn" style="margin-top:12px" data-a="snap">Prendre la photo</button>`;
+if(!E.src)return`<div class="row">${live()?'<button class="btn s" data-a="cam">Selfie</button>':`<label class="btn s" style="background:var(--lemon)">Prendre une photo<input type="file" id="f1" accept="image/*" capture="user" hidden></label>`}<label class="btn w s">Galerie<input type="file" id="f2" accept="image/*" hidden></label></div>${E.p.img?'<button class="link" data-a="nophoto">Enlever la photo</button>':''}`;
+return`<p class="c" style="margin-bottom:8px">Fais glisser la photo : yeux dans les ronds, bouche sur le trait.</p><div class="crop" id="crop"><canvas id="cv" width="${W}" height="${H}"></canvas>${guide}</div><label style="font-weight:700;display:block;margin-top:8px">Zoom<input type="range" id="zm" min="1" max="5" step=".02" value="${E.z}"></label>
+<p style="font-weight:700;margin-bottom:6px">Style</p>${seg('sty',E.st,[['toon','Cartoon'],['bd','BD'],['pop','Pop art']]).replace('class="seg"','class="seg" style="display:grid;grid-template-columns:repeat(3,1fr)"')}<button class="link" data-a="other">Changer de photo</button>`}
+const guide=`<svg viewBox="0 0 300 380"><path fill-rule="evenodd" fill="#210c1499" d="M0 0H300V380H0ZM150 2A148 188 0 1 0 150 378 148 188 0 1 0 150 2Z"/><g fill="none" stroke="#ffd43a" stroke-width="4"><ellipse cx="150" cy="190" rx="148" ry="188"/><circle cx="93" cy="179" r="25" stroke-dasharray="7 6"/><circle cx="207" cy="179" r="25" stroke-dasharray="7 6"/><path d="M112 281H188" stroke-dasharray="7 6"/></g></svg>`;
+function stopCam(){if(E&&E.vid){E.vid.getTracks().forEach(t=>t.stop());E.vid=null}}
+async function cam(){try{E.vid=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280}}});$('#ph').innerHTML=photo();$('#vid').srcObject=E.vid}catch(e){E.vid=null;E.nocam=1;$('#ph').innerHTML=photo();toast("Pas d'accès direct à la caméra : utilise « Prendre une photo »")}}
+function snap(){const v=$('#vid');if(!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;const x=c.getContext('2d');x.translate(c.width,0);x.scale(-1,1);x.drawImage(v,0,0);stopCam();setSrc(c)}
+function setSrc(c){E.src=c;E.z=1;E.x=0;E.y=0;$('#ph').innerHTML=photo();pan();paint()}
+function load(f){if(!f)return;const u=URL.createObjectURL(f),i=new Image;i.onload=()=>{const k=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=i.naturalWidth*k;c.height=i.naturalHeight*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);if(E)setSrc(c)};i.onerror=()=>toast("Cette image ne s'ouvre pas, essaie une autre photo");i.src=u}
+function paint(){const c=$('#cv');if(!c)return;const s=E.src,k=Math.max(W/s.width,H/s.height)*E.z,w=s.width*k,h=s.height*k,mx=Math.max(0,(w-W)/2)+W*.25,my=Math.max(0,(h-H)/2)+H*.25;E.x=Math.max(-mx,Math.min(mx,E.x));E.y=Math.max(-my,Math.min(my,E.y));
+const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle=E.p.col;x.fillRect(0,0,W,H);x.drawImage(s,(W-w)/2+E.x,(H-h)/2+E.y,w,h);clearTimeout(paint.t);paint.t=setTimeout(sty,160)}
+function sty(){const c=$('#cv');if(!c||!E)return;E.p.img=toon(c,E.st,E.p.col);$('#pv').innerHTML=av(E.p);save()}
+function pan(){const el=$('#crop'),pt=new Map();let dist=0;if(!el)return;const D=()=>{const[a,b]=[...pt.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);pt.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pt.size==2)dist=D()};
+el.onpointermove=e=>{const o=pt.get(e.pointerId);if(!o)return;const k=W/el.clientWidth;if(pt.size==1){E.x+=(e.clientX-o.x)*k;E.y+=(e.clientY-o.y)*k}pt.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pt.size==2){const n=D();zoom(E.z*n/dist);dist=n;$('#zm').value=E.z}paint()};
+el.onpointerup=el.onpointercancel=e=>pt.delete(e.pointerId)}
+function zoom(z){z=Math.max(1,Math.min(5,z));E.x*=z/E.z;E.y*=z/E.z;E.z=z}
+
+/* filtre dessin animé, calculé dans le téléphone */
+function toon(cv,style,col){const src=cv.getContext('2d').getImageData(0,0,W,H).data,N=W*H;let ch=[0,1,2].map(()=>new Float32Array(N));
+const eyes=[[.31*W,.47*H],[.69*W,.47*H]],R=.2*W,big=style=='toon'?.58:style=='pop'?.12:.18;
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){let u=x,v=y;const yy=y/H;if(style=='toon'&&yy>.6)u=W/2+(x-W/2)*(1+.3*(yy-.6)/.4);
+for(const[a,b]of eyes){const dx=x-a,dy=y-b,t=Math.hypot(dx,dy)/R;if(t<1){const s=big*(1-t*t)**2;u-=dx*s;v-=dy*s}}
+u=Math.max(0,Math.min(W-1.01,u));v=Math.max(0,Math.min(H-1.01,v));const x0=u|0,y0=v|0,fx=u-x0,fy=v-y0,p=(y0*W+x0)*4,i=y*W+x;
+for(let c=0;c<3;c++)ch[c][i]=((src[p+c]*(1-fx)+src[p+4+c]*fx)*(1-fy)+(src[p+W*4+c]*(1-fx)+src[p+W*4+4+c]*fx)*fy)/255}
+const lum=()=>{const l=new Float32Array(N);for(let i=0;i<N;i++)l[i]=.3*ch[0][i]+.59*ch[1][i]+.11*ch[2][i];return l};
+const inside=(x,y)=>((x-W/2)/(W/2))**2+((y-H/2)/(H/2))**2<.9;
+{const l=lum(),h=new Uint32Array(256);let n=0;for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2)if(inside(x,y)){h[Math.min(255,l[y*W+x]*255|0)]++;n++}let a=0,lo=0,hi=255;for(let i=0;i<256;i++){a+=h[i];if(a<n*.02)lo=i;if(a<n*.97)hi=i}lo/=255;hi=Math.max(lo+.25,hi/255);for(const c of ch)for(let i=0;i<N;i++)c[i]=Math.max(0,Math.min(1,(c[i]-lo)/(hi-lo)))}
+const kuw=r=>{const l=lum(),w=W+1,mk=f=>{const s=new Float64Array(w*(H+1));for(let y=0;y<H;y++){let a=0;for(let x=0;x<W;x++){a+=f(y*W+x);s[(y+1)*w+x+1]=s[y*w+x+1]+a}}return s},Sg=ch.map(c=>mk(i=>c[i])),SL=mk(i=>l[i]),S2=mk(i=>l[i]*l[i]),out=ch.map(()=>new Float32Array(N));
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){let best=9,A,Bb,C,D,n;for(let q=0;q<4;q++){const x0=Math.max(0,q&1?x:x-r),x1=Math.min(W,(q&1?x+r:x)+1),y0=Math.max(0,q&2?y:y-r),y1=Math.min(H,(q&2?y+r:y)+1),a=y0*w+x0,b=y0*w+x1,c=y1*w+x0,d=y1*w+x1,m=(x1-x0)*(y1-y0),me=(SL[d]-SL[b]-SL[c]+SL[a])/m,va=(S2[d]-S2[b]-S2[c]+S2[a])/m-me*me;if(va<best){best=va;A=a;Bb=b;C=c;D=d;n=m}}const i=y*W+x;for(let k=0;k<3;k++)out[k][i]=(Sg[k][D]-Sg[k][Bb]-Sg[k][C]+Sg[k][A])/n}ch=out};
+const gau=(a,s)=>{const r=Math.ceil(s*2.5),k=[];let t=0;for(let i=-r;i<=r;i++){const g=Math.exp(-i*i/2/s/s);k.push(g);t+=g}const pass=(a,h)=>{const o=new Float32Array(N);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let v=0;for(let i=-r;i<=r;i++)v+=k[i+r]*(h?a[y*W+Math.max(0,Math.min(W-1,x+i))]:a[Math.max(0,Math.min(H-1,y+i))*W+x]);o[y*W+x]=v/t}return o};return pass(pass(a,1),0)};
+kuw(3);const L1=lum(),g1=gau(L1,1.3),g2=gau(L1,style=='toon'?2.8:2.4);kuw(4);if(style=='toon')kuw(5);
+const L=gau(lum(),1),out=new ImageData(W,H),o=out.data,lv=style=='bd'?5:6,hex=[1,3,5].map(i=>parseInt(col.slice(i,i+2),16)/255);
+for(let i=0;i<N;i++){const x=i%W,y=i/W|0,l=L[i];let c;const ink=Math.max(0,Math.min(1,(g2[i]-g1[i]-.012)/.028));
+if(style=='pop'){const dx=((x+y)%9)-4,dy=((x-y+900)%9)-4,dot=Math.hypot(dx,dy)<(.86-l)*9;c=l<.26?[.13,.05,.08]:l<.8?(dot?hex:[1,.86,.7]):[1,.95,.84]}
+else{const f=l*lv,b=Math.floor(f),e=f-b,sm=Math.max(0,Math.min(1,(e-.42)/.16)),q=Math.min(1,(b+sm+.18)/lv*1.04+.05),k=q/Math.max(.06,l),sat=style=='bd'?1.75:1.5;c=[0,1,2].map(j=>{const v=ch[j][i],m=l;return Math.max(0,Math.min(1,(m+(v-m)*sat)*k))})}
+for(let j=0;j<3;j++)o[i*4+j]=255*(c[j]*(1-ink)+[.13,.05,.08][j]*ink);o[i*4+3]=255}
+const c2=document.createElement('canvas');c2.width=W;c2.height=H;c2.getContext('2d').putImageData(out,0,0);return c2.toDataURL('image/jpeg',.86)}
+
+/* actions */
+const A={home:()=>go('home'),rank:()=>go('rank'),n(v){S.n=Math.max(2,Math.min(12,S.n+ +v));if(S.duel&&S.duel.st!='quiz')S.duel=null;else if(S.duel&&[...S.duel.A,...S.duel.B].some(i=>i>=S.n))S.duel=null;save();draw()},
+play(){const d=S.duel;d&&d.st&&d.st!='end'?go(d.st):fresh()},again:fresh,
+alc(v){S.opt.alc=+v;save();draw()},t(v){S.opt.t=+v;left=0;save();draw()},snd(v){S.opt.snd=+v;save();draw();beep(700)},
+size(v){if(busy)return;S.size=+v;S.duel.size=+v;save();draw()},spin:()=>spin(landed),totheme(){S.duel.st='theme';go('theme')},begin,ans:v=>answer(+v),next,
+bonus(v,el){B={p:by(v),i:+el.dataset.i,got:{},left:1,used:0};const k=B.p.bonus[B.i];if(k==1){B.k='sip';B.left=S.opt.alc?2:1}if(k==2){B.k='gage';B.g=ng();B.re=1}if(k==3)B.k='big';bsheet()},
+big(v){B.k=v;B.left=v=='sip'?5:v=='gage'?2:1;B.g=ng();B.re=1;bsheet()},redraw(){let g;do g=ng();while(g==B.g);B.g=g;B.re=0;bsheet()},tgt:v=>tgt(by(v)),more:()=>bsheet(),
+close(){close();draw()},edit:v=>edit(+v),okedit(){const v=$('#nm').value.trim();if(v)E.p.name=v;clearTimeout(paint.t);if(E.src)sty();stopCam();E=null;close();save();draw()},
+acc(v,el){E.p.acc=v;press(el);pvw()},col(v,el){E.p.col=v;press(el);E.src?paint():pvw()},sober(v,el){E.p.sober=+v;press(el);save()},sty(v,el){E.st=v;press(el);sty()},
+cam,snap,other(){E.src=null;$('#ph').innerHTML=photo()},nophoto(){E.p.img='';$('#ph').innerHTML=photo();pvw()},
+reset(){open('<h2>Remettre les scores à zéro ?</h2><p>Les joueurs et leurs visages restent. Les points, les bonus et le duel en cours sont effacés.</p><button class="btn" data-a="doreset">Remettre à zéro</button><button class="btn w" data-a="close">Annuler</button>')},
+doreset(){S.pl.forEach(p=>Object.assign(p,{pts:0,ok:0,played:0,sips:0,gages:0,bonus:[]}));S.duel=null;close();go('home')}};
+const press=el=>[...el.parentNode.children].forEach(b=>b.setAttribute('aria-pressed',b==el)),pvw=()=>{$('#pv').innerHTML=av(E.p);save()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&A[b.dataset.a])A[b.dataset.a](b.dataset.v,b)});
+document.addEventListener('change',e=>{if(e.target.type=='file'&&E){load(e.target.files[0])}});
+document.addEventListener('input',e=>{if(e.target.id=='zm'){zoom(+e.target.value);paint()}if(e.target.id=='nm'&&E&&e.target.value.trim()){E.p.name=e.target.value.trim();save()}});
+
+/* démarrage */
+const hot=window.claude&&window.claude.hot;
+const start=d=>{let s=d&&d.pl?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(s&&s.v==1&&Array.isArray(s.pl)&&s.pl.length==12)S={...neu(),...s};draw()};
+if(hot&&hot.snapshot)hot.snapshot(()=>S);
+hot&&hot.ready?hot.ready(start):start(hot&&hot.data);
+}
+</script>
+</body>
+</html>
