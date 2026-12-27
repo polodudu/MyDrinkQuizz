@@ -340,7 +340,98 @@ Téléphone
 Fleur
 Alcool
 Lune
-Liberté`}];
+Liberté`},
+/* ces deux-là : version avec alcool seulement (à la place de langue et chante) */
+{k:'jamais',n:"Je n'ai jamais",c:'#6e5426',q:`envoyé un message à mon ex après minuit
+embrassé quelqu'un dont je ne connaissais pas le prénom
+embrassé quelqu'un dans cette pièce
+fait semblant de dormir pour éviter une conversation
+fouillé dans le téléphone de quelqu'un
+menti sur mon âge
+envoyé une photo sexy à quelqu'un
+envoyé un message à la mauvaise personne, et c'était grave
+eu un crush sur quelqu'un de cette pièce
+eu un crush sur un prof ou un collègue
+quitté une soirée sans dire au revoir
+vomi en soirée
+oublié une partie de la soirée de la veille
+dormi tout habillé, chaussures comprises
+fait un striptease, même raté
+nagé tout nu
+ghosté quelqu'un
+été ghosté comme un malpropre
+stalké l'ex de mon ex
+dit « je t'aime » sans le penser
+dit « je t'aime » beaucoup trop tôt
+fait semblant d'aimer un cadeau devant tout le monde
+pleuré en boîte ou dans un bar
+été viré d'un bar ou d'une boîte
+dansé sur une table ou sur un bar
+fait pipi dans un endroit interdit
+eu un rendez-vous catastrophique au point de fuir
+inventé une urgence pour partir d'un rendez-vous
+utilisé une appli de rencontre
+croisé un collègue sur une appli de rencontre
+porté les mêmes sous-vêtements deux jours de suite
+fait une sieste au travail
+posé un jour de congé pour une gueule de bois
+dit du mal de quelqu'un qui était juste derrière
+été surpris en plein câlin
+eu un surnom de couple vraiment honteux
+couché le premier soir
+eu une aventure de vacances
+fait un tatouage que je regrette
+recouché ou recraqué avec un ex
+mangé un kebab à 5 h du matin
+regardé une vidéo pas très catholique et oublié de couper le son
+ri pendant un moment intime
+fait croire que j'étais célibataire, ou en couple
+rapporté un objet volé d'un bar ou d'une boîte`},
+{k:'drague',n:'Drague impossible',c:'#2f5e3c',q:`Un gendarme qui te contrôle
+Ton banquier pendant que tu es à découvert
+Un videur qui ne veut pas te laisser entrer
+La personne au guichet des impôts
+Ton dentiste, la bouche grande ouverte
+Un kebabier à 5 h du matin
+Un contrôleur de train alors que tu n'as pas de billet
+Ton ex, le jour de son mariage
+Un vampire
+Un fantôme dans un vieux château
+Ton voisin qui vient se plaindre du bruit
+Un prof de sport des années 80
+Un déménageur coincé avec ton canapé
+Un GPS
+L'assistant vocal de ton téléphone
+Un nudiste très sérieux
+Un mime
+Une statue de musée
+Un pilote d'avion en pleine turbulence
+Quelqu'un coincé avec toi dans un ascenseur
+Un vendeur d'aspirateurs
+Le juge de ton propre procès
+Un vigile de supermarché qui t'a vu manger du raisin
+Un pêcheur silencieux
+Un agriculteur qui n'aime que son tracteur
+Un coach de vie insupportable
+Une caissière qui n'a plus de monnaie
+Ton kiné pendant qu'il te fait mal
+Un extraterrestre qui vient d'atterrir
+Un boulanger, uniquement avec des mots de boulangerie
+Un plombier, uniquement avec des mots de plomberie
+Un footballeur, uniquement avec des mots de foot
+Un pompier, uniquement avec des mots de feu
+Un jardinier, uniquement avec des mots de jardin
+Un sommelier très snob
+Un roi ou une reine du Moyen Âge
+Un robot qui ne comprend pas l'amour
+Un magicien qui te coupe en deux
+Un croque-mort au travail
+Le livreur qui a deux heures de retard
+Un moniteur de ski pendant ta chute
+Un clown triste
+Un agent immobilier dans un studio de 9 m²
+Le barman, à la fermeture
+Un influenceur qui se filme sans arrêt`}];
 T.forEach(t=>t.q=t.q.split('\n').map(l=>l.replace(/« /g,'«\u00a0').replace(/ ([»?:!%])/g,'\u00a0$1').split('|')));
 /* GAGES (humour adulte) puis petits gages pour ceux qui ne boivent pas */
 const GAGES=[
