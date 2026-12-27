@@ -8,7 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#131416">
-<meta name="claude:search" content="Jeu de soirée entre amis en français, sur un seul téléphone. La tête de chaque joueur est détourée, chacun joue à son tour et une roue tire une épreuve drôle parmi huit : mime, réponses identiques, mots interdits, mythos, paris. Plateau de jeu en forme de route avec dé, bars, prison et banque, étoiles, boutique de bonus, alliances et roue des gages, gorgées. Style sombre et urbain.">
+<meta name="claude:search" content="Jeu de soirée entre amis en français, sur un seul téléphone. La tête de chaque joueur est détourée, chacun joue à son tour et une roue tire une épreuve drôle parmi huit : mime, réponses identiques, mots interdits, mythos, paris. Grand plateau de ville la nuit avec carrefours, zoom, dés, bars, prison et banque, étoiles, boutique de bonus, alliances et roue des gages, gorgées. Style sombre et urbain.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#131416;--panel:#1f2124;--line:#43474d;--txt:#eeebe4;--mut:#b3b0a9;--acc:#ff5b22;--red:#b3301f;--steel:#2b6480;--ok:#2a7d45;--ko:#a8271b;--t:Anton,Impact,"Arial Narrow",sans-serif}
@@ -92,7 +92,35 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
 .who2{display:flex;gap:8px;overflow-x:auto;margin:14px -16px;padding:2px 16px 8px}.who2 button{flex:0 0 78px;border:1px solid var(--line);border-radius:4px;background:#131416;padding:8px 4px;font-weight:600;font-size:14px;overflow:hidden}.who2 .av{width:46px;margin:0 auto 5px}.who2 button[aria-pressed=true]{background:#34373c;border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .offer{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}.offer:first-child{border:0;padding-top:0}.offer .btn{width:auto;min-width:86px}
 /* plateau */
-.tok{transition:transform .22s ease-out;pointer-events:none}.road{margin:10px -16px 0;background:radial-gradient(circle at 20% 30%,#ff5b2214,#0000 40%),radial-gradient(circle at 85% 65%,#c23be01c,#0000 40%),#101113;border-block:1px solid var(--line)}
+#bd{margin:10px -16px 0;border-block:1px solid var(--line);background:#0c0d10}
+.vue{position:relative;height:min(62vh,640px);min-height:330px;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.monde{position:absolute;left:0;top:0;width:1400px;height:1700px;transform-origin:0 0}.monde.glisse{transition:transform .34s ease-out}.monde img,.monde>svg{position:absolute;inset:0;display:block;pointer-events:none;-webkit-user-drag:none}
+.zz{position:absolute;right:10px;top:10px;display:grid;gap:6px}.zz button{width:44px;height:44px;border-radius:4px;border:1px solid #6b7078;background:#131416e0;color:#fff;font:400 24px/1 var(--t);display:grid;place-items:center;padding:0}
+.monde .av{filter:drop-shadow(0 3px 3px #000b)}.tok{transition:transform .3s ease-in-out}
+.saut,.veh,.part,.cible,.halo,.gyro,.grille,.onde,.tourne,.boule,.arrive,.rebond,.fuit,.barriere,.gonfle,.aspire{transform-box:fill-box;transform-origin:center}
+.tourne,.barriere,.cible,.gyro,.onde,.part,.aspire,.arrive,.fuit,.rebond{transform-box:view-box;transform-origin:0 0}
+@keyframes hop2{50%{transform:translateY(-26px) scale(1.08)}}.hop2{animation:hop2 .3s ease-out}
+@keyframes chute{45%,65%{transform:translateY(18px) scale(.05) rotate(400deg);opacity:.2}80%{transform:translateY(-34px) scale(1.1)}100%{transform:none}}.chute{animation:chute 1.4s ease-in-out}
+@keyframes part{0%{transform:translate(0,0) scale(.2);opacity:0}18%{opacity:1}70%{opacity:1}to{transform:translate(var(--a),var(--b)) rotate(var(--r)) scale(1);opacity:0}}.part{opacity:0;animation:part 1.05s ease-out both}
+@keyframes aspire{0%{transform:translate(var(--a),var(--b)) scale(.6);opacity:0}20%{opacity:1}to{transform:translate(0,0) scale(.3);opacity:0}}.aspire{opacity:0;animation:aspire .9s ease-in both}
+@keyframes cible{50%{transform:scale(1.18)}}.cible{animation:cible 1s ease-in-out infinite}
+@keyframes halo{50%{opacity:.35}}.halo{animation:halo 1.3s infinite}
+@keyframes gyro{0%,49%{opacity:.7}50%,100%{opacity:0}}.gyro{animation:gyro .45s steps(1) infinite}.gyro.b{animation-delay:.225s}
+@keyframes grille{0%{transform:translateY(-190px)}45%{transform:none}55%{transform:translateY(-12px)}65%,100%{transform:none}}.grille{animation:grille .9s ease-in both}
+@keyframes onde{from{transform:scale(.2);opacity:1}to{transform:scale(2.4);opacity:0}}.onde{animation:onde .8s ease-out both}
+@keyframes tourne{to{transform:rotate(300deg)}}.tourne{animation:tourne 2.1s linear}
+@keyframes boule{from{transform:translateY(-120px)}40%{transform:none}}.boule{animation:boule 1.2s ease-out both}
+@keyframes arrive{from{transform:translateX(-420px)}60%{transform:translateX(12px)}to{transform:none}}.arrive{animation:arrive 1s ease-out both}
+@keyframes rebond{0%{transform:translateY(-200px) rotate(-200deg)}50%{transform:none}65%{transform:translateY(-34px) rotate(18deg)}80%,100%{transform:none}}.rebond{animation:rebond 1.1s ease-in both}
+@keyframes fuit{0%{transform:translate(-60px,0)}40%{transform:none}to{transform:translate(420px,-60px)}}.fuit{animation:fuit 1.4s ease-in both}
+@keyframes barriere{from{transform:rotate(-80deg)}60%,100%{transform:none}}.barriere{animation:barriere .9s ease-in both}
+@keyframes gonfle{0%{transform:scale(0)}25%{transform:scale(1.12)}35%,85%{transform:none;opacity:1}to{opacity:0}}.gonfle{animation:gonfle 2.2s both}
+@keyframes flash{to{opacity:0}}.flash{position:absolute;inset:0;pointer-events:none;animation:flash .8s ease-out both}
+.des{display:flex;gap:8px;justify-content:center}.des svg{width:56px;display:block}.dock .row .des{flex:0 0 auto}
+.tst{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-14px -16px 10px;padding:6px 16px;background:#ffc94a;color:#131416;font-weight:600}.tst button{border:0;border-radius:3px;background:#131416;color:#fff;font-weight:600;padding:8px 14px;min-height:44px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}.tabs button{border:1px solid var(--line);border-radius:4px;background:#131416;min-height:46px;font-weight:600;font-size:15px;color:var(--txt);padding:4px}.tabs button[aria-selected=true]{background:var(--txt);color:#131416}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.g3 button{border:1px solid var(--line);border-radius:4px;background:#131416;color:var(--txt);font-weight:600;font-size:14px;padding:8px 2px}.g3 svg{width:44px;display:block;margin:0 auto 4px}
+.crt{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 2px;min-height:44px;font-weight:500;color:var(--txt);overflow-wrap:anywhere}.crt.neuf{color:#ffc94a}
+select,textarea{width:100%;font:600 17px Barlow,sans-serif;color:var(--txt);background:#131416;border:1px solid #8b8e93;border-radius:4px;padding:11px 12px;min-height:50px}textarea{min-height:96px;resize:vertical;font-weight:500}.sheet label{font-weight:600;display:block}.sheet label>*{margin-top:6px}
 .dock{position:sticky;bottom:8px;z-index:3;margin-top:12px;box-shadow:0 6px 24px #000}.dock .row>svg{flex:0 0 62px}
 .sol{display:grid;grid-template-columns:22px 38px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.sol:first-child{border:0}.sol>span:first-child{font:400 18px var(--t);color:var(--mut)}.sol small{display:block;font-size:14px;line-height:1.3;color:var(--mut)}
 /* classement */
@@ -114,6 +142,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
 <div id="sheet" role="dialog" aria-modal="true"></div>
 <div id="toast" aria-live="polite"></div>
 <script src="cartes.js"></script>
+<script src="route.js"></script>
 <script src="plateau.js"></script>
 <script src="decoupe.js"></script>
 <script>
@@ -122,16 +151,28 @@ const $=s=>document.querySelector(s),app=$('#app'),sh=$('#sheet');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const COL=['#a8421c','#2b5876','#5b2f63','#2f5e3c','#6e5426','#872843','#25605f','#54585f','#7a2a20','#3b4a7a','#4f5f2a','#6b4a3a','#99502f','#3a6b86','#70476f','#446b52'],MAX=COL.length;
 const KEY='mydrinkquizz1',rnd=n=>Math.floor(Math.random()*n),shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a};
-const neu=()=>({v:5,turn:0,ally:[],fin:[],scr:'home',n:4,opt:{dr:'biere',t:1,snd:1},size:0,used:{},duel:null,
+const neu=()=>({v:6,turn:0,ally:[],fin:[],scr:'home',n:4,opt:{alc:1,t:1,snd:1},size:0,used:{},duel:null,
  pl:COL.map((c,i)=>blank(i))});
-const blank=i=>({id:i,name:'Joueur '+(i+1),img:'',col:COL[i],sober:0,pts:0,ok:0,played:0,sips:0,gages:0,st:0,bk:0,sh:0,x2:0,pos:0,jail:0});
+const blank=i=>({id:i,name:'Joueur '+(i+1),img:'',col:COL[i],sober:0,pts:0,ok:0,played:0,sips:0,gages:0,st:0,bk:0,sh:0,x2:0,pos:0,jail:0,tr:[]});
 /* gorgées : a = petite tournée, b = grosse tournée */
-const alc=()=>true,dr=()=>({a:2,b:5}),gor=n=>`${n} gorgée${n>1?'s':''}`;
+const alc=()=>!!S.opt.alc,dr=()=>({a:2,b:5}),gor=n=>`${n} gorgée${n>1?'s':''}`,don=n=>alc()?`Donne ${gor(n)} à qui tu veux`:n>3?'Donne 2 gages à qui tu veux':'Donne un gage à qui tu veux';
+/* cartes et cases modifiées dans Edit, gardées à part sur ce téléphone */
+const EK='mydrinkquizz-edit';let ED={cells:{},listes:{}};try{ED={...ED,...JSON.parse(localStorage.getItem(EK)||'{}')}}catch(e){}
+const saveED=()=>{try{localStorage.setItem(EK,JSON.stringify(ED));return 1}catch(e){toast('Mémoire pleine : retire une photo');return 0}};
+const AL=/bière|gorgée|(^|[ «'’])ivre|ivresse|alcool|gueule de bois|cocktail|shot|vodka|rhum|whisky|cognac|bourr[ée]|sobre|barman|boire|bois |boit |bouteille|trinqu|tournée|champagne|(^|\|)vin|bouchon|pastis|apéro|sherry|tequila|chopes|bourbon|foie|verres? (?!d'eau)|(au|un|du) bar( |$)/i;
+const BASE={...Object.fromEntries(T.map(t=>[t.k,t.q.map(x=>x.join('|'))])),gages:GAGES,minis:MINIS,...SOFT},NL={gages:'Gages',minis:'Mini-gages',verite:'Vérités',malaise:'Malaises (et case Ton ex)',choix:'Tu préfères',tel:'Téléphone',duo:'En duo',groupe:'Le groupe'};T.forEach(t=>NL[t.k]=t.n);
+const liste=k=>{const e=ED.listes[k]||{};return[...BASE[k].filter(x=>!(e.del||[]).includes(x)),...(e.add||[])]};
+const pool=k=>{const l=liste(k),f=alc()?l:l.filter(x=>!AL.test(x));return f.length?f:l.length?l:BASE[k]},tire=k=>pick(pool(k));
+const kind=i=>(ED.cells[i]||{}).k||CASES[i].k,infoC=i=>{const e=ED.cells[i]||{},k=kind(i),c=CASE[k];return[e.n||(k=='bar'&&!alc()?'Bar à jus':c[0]),e.t||(k=='bar'&&!alc()?'Jus pressé et petites surprises.':c[1])]};
+const nomR=q=>q=='B'&&!alc()?['La rue des Jus','Courte, animée et piégée']:NOMS[q];
+const dessin=k=>ART[k=='bar'&&!alc()?'jus':k];
 const rich=p=>p.st+p.bk,pay=(p,c)=>{const a=Math.min(p.st,c);p.st-=a;p.bk-=c-a},et=n=>`${n} étoile${n>1?'s':''}`;
 let S=neu(),timer=0,left=0,busy=false;
+const pick=l=>l[rnd(l.length)];
 const P=()=>S.pl.slice(0,S.n),by=i=>S.pl[i];
 let full=false;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!full){full=true;toast("La sauvegarde ne marche pas ici : garde la page ouverte")}}}
+let test=null;
+function save(){if(test)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!full){full=true;toast("La sauvegarde ne marche pas ici : garde la page ouverte")}}}
 function toast(m){$('#toast').innerHTML='<span class="pop">'+esc(m)+'</span>';clearTimeout(toast.t);toast.t=setTimeout(()=>$('#toast').innerHTML='',2800)}
 
 /* sons */
@@ -158,15 +199,15 @@ return`<div class="logo"><svg viewBox="0 0 400 110" preserveAspectRatio="none" a
 <div class="row" style="justify-content:space-between"><h2 style="font-size:24px">${S.n} joueurs</h2><p style="text-align:right;font-size:15px;color:var(--mut)">Touche une tête pour la photo</p></div>
 <div class="bar" style="--k:${k}">${l.map((p,i)=>`<button class="seat" data-a="edit" data-v="${p.id}">${av(p)}<span>${esc(p.name)}</span></button>`).join('')}${S.n<MAX?'<button class="seat add" data-a="add"><div class="plus" aria-hidden="true">+</div><span>Ajouter</span></button>':''}</div>
 <div class="stack" style="margin-top:24px"><button class="btn" style="font-size:28px;min-height:66px" data-a="play">${over()?'Voir le podium':S.duel?'Reprendre la partie':'Jouer'}</button>
-<button class="btn w" data-a="rank">Voir le plateau</button><button class="btn w s" data-a="shop">Boutique</button>
-<div class="card opts"><div class="opt">Chrono ${seg('t',S.opt.t,[[0,'Non'],[1,'Normal'],[1.5,'Long']])}</div><div class="opt">Sons ${seg('snd',S.opt.snd,[[1,'Oui'],[0,'Non']])}</div></div>
-<p class="c nt">L'alcool est dangereux pour la santé : de l'eau sur la table, et personne ne reprend le volant.</p>
+<button class="btn w" data-a="rank">Voir le plateau</button><div class="row"><button class="btn w s" data-a="shop">Boutique</button><button class="btn w s" data-a="edition">Edit</button></div>
+<div class="card opts"><div class="opt">Version ${seg('alc',S.opt.alc,[[1,'Avec alcool'],[0,'Sans alcool']])}</div><div class="opt">Chrono ${seg('t',S.opt.t,[[0,'Non'],[1,'Normal'],[1.5,'Long']])}</div><div class="opt">Sons ${seg('snd',S.opt.snd,[[1,'Oui'],[0,'Non']])}</div></div>
+${alc()?`<p class="c nt">L'alcool est dangereux pour la santé : de l'eau sur la table, et personne ne reprend le volant.</p>`:'<p class="c nt">Sans alcool : les gorgées deviennent des gages, et les cartes qui parlent de boire sont retirées.</p>'}
 <button class="link" style="justify-self:center" data-a="reset">Nouvelle partie (scores à zéro)</button></div>`},
 
 theme(){const d=S.duel,p=cur(),t=T[d.th];if(p.jail)return jailV(p);return back()+strip()+`<div class="turn"><div class="bob">${av(p)}</div><div><h2>Au tour de ${esc(p.name)}</h2><p class="nt">${t?'':'Quel jeu va tomber ?'}</p></div></div>${pact(p)}${wheel(T.map(t=>({w:1,c:t.c,t})),'Lancer',d.th)}
 <div class="stack">${t?`<div class="card c"><h3 style="margin-bottom:6px">${esc(t.n)}</h3><p>${rule(t.k)}</p></div><button class="btn" data-a="begin">C'est parti</button>`:`<button class="link" data-a="skip">Passer le tour de ${esc(p.name)}</button>`}</div>`},
 
-quiz(){const d=S.duel,p=cur(),t=T[d.th],c=t.q[d.c].map(esc),done=d.ph=='done',w=d.res,m=d.mate!=null?by(d.mate):null,n=x=>esc(x.name),sp=(x)=>d.ph==x;
+quiz(){const d=S.duel,p=cur(),t=T[d.th],c=d.c.split('|').map(esc),done=d.ph=='done',w=d.res,m=d.mate!=null?by(d.mate):null,n=x=>esc(x.name),sp=(x)=>d.ph==x;
 const act=d.ph=='w2'?m:p,H=done?(w?(m&&t.k=='mouton'?'Pareil !':'Gagné, '+n(p)+' !'):'Perdu, '+n(p)+'…'):'À toi, '+n(act);
 const J=(a='Gagné',b='Perdu')=>`<div class="row"><button class="btn" data-a="res" data-v="1">${a}</button><button class="btn w" data-a="res" data-v="0">${b}</button></div>`,
 B=(a,v,x)=>`<button class="btn" data-a="${a}" data-v="${v}">${x}</button>`,heads=(a,l)=>`<div class="tg">${l.map(q=>`<button data-a="${a}" data-v="${q.id}">${av(q)}${n(q)}</button>`).join('')}</div>`,
@@ -187,11 +228,13 @@ else if(t.k=='mouton')b=d.ph=='card'?sec('Avec qui es-tu connecté ?')+heads('ma
 return back()+strip()+pact(p)+`<div class="who" style="margin-top:10px"><div class="${done?(w?'hop':'sad'):'bob'}">${av(act)}</div><div><p style="font-weight:600">${esc(t.n)}</p><h2 aria-live="polite">${H}</h2></div></div><div class="card stack">${b}</div>`},
 
 rank(){const d=S.duel,l=ordre(),ph=d&&d.st=='quiz'?d.ph:'',ov=over(),p=d&&cur();
-return back()+(ov?`<h2 class="c">Partie terminée</h2><div class="pod">${[l[1],l[0],l[2]].filter(Boolean).map(q=>`<div>${av(q)}<div class="blk" style="padding-bottom:${[44,24,8][l.indexOf(q)]}px"><b>${l.indexOf(q)?l.indexOf(q)+1+'e':'1er'}</b>${esc(q.name)}</div></div>`).join('')}</div>`:`<h2 class="c">Le plateau</h2>`)+`<p class="c nt" style="margin-top:4px">Touche une case pour savoir ce qu'elle fait</p>
-<div class="road">${plateau(P(),av,d?d.p:-1)}</div>
-<div class="card dock">${ov?'<button class="btn" data-a="doreset">Nouvelle partie</button>':ph=='de'?`<div class="row"><div id="die" style="flex:0 0 62px">${DE(6)}</div><button class="btn" id="rb" data-a="roll">${esc(p.name)} lance le dé</button></div>${p.x2?'<p class="c" style="margin-top:8px;font-weight:600">Dé doublé actif</p>':''}`:ph=='fin'?`<button class="btn" data-a="next">Au tour de ${esc(by(after()).name)}</button>${S.fin.length?'<button class="link" style="display:block;margin:4px auto 0" data-a="stop">Arrêter là et voir le podium</button>':''}`:ph=='ev'?'<button class="btn" data-a="evo">Voir la case</button>':`<button class="btn" data-a="play">${d?'Reprendre la partie':'Jouer'}</button>`}</div>
-<h3 style="margin:22px 0 10px">Classement</h3><div class="card" style="padding-block:6px">${l.map((q,i)=>`<div class="sol"><span>${i+1}</span><div>${av(q)}</div><div><b>${esc(q.name)}</b><small>${q.pos>=END?'Arrivé':q.jail?`En prison, encore ${q.jail} tour${q.jail>1?'s':''}`:`Case ${q.pos} sur ${END}, ${CASE[ROUTE[q.pos]][0]}`}${q.sips?` · ${gor(q.sips)}`:''}${q.sh?' · bouclier':''}${q.x2?' · dé doublé':''}${pal(q)?` · équipe avec ${esc(by(pal(q).id).name)}`:''}</small></div><div style="text-align:right">${star(q.st)}<small>${q.bk?q.bk+' en banque':''}</small></div></div>`).join('')}</div>
+return back()+(ov?`<h2 class="c">Partie terminée</h2><div class="pod">${[l[1],l[0],l[2]].filter(Boolean).map(q=>`<div>${av(q)}<div class="blk" style="padding-bottom:${[44,24,8][l.indexOf(q)]}px"><b>${l.indexOf(q)?l.indexOf(q)+1+'e':'1er'}</b>${esc(q.name)}</div></div>`).join('')}</div>`:`<h2 class="c">Le plateau</h2>`)+`<p class="c nt" style="margin-top:4px">Glisse et zoome avec deux doigts. Touche une case pour voir ce qu'elle fait.</p>
+<div id="bd"></div>
+<div class="card dock" id="dock">${dock()}</div>
+<h3 style="margin:22px 0 10px">Classement</h3><div class="card" style="padding-block:6px">${l.map((q,i)=>`<div class="sol"><span>${i+1}</span><div>${av(q)}</div><div><b>${esc(q.name)}</b><small>${q.pos>=END?'Arrivé':q.jail?`En prison, encore ${q.jail} tour${q.jail>1?'s':''}`:`${infoC(q.pos)[0]}, à ${DIST[q.pos]} case${DIST[q.pos]>1?'s':''} de l'arrivée`}${alc()?(q.sips?` · ${gor(q.sips)}`:''):q.gages?` · ${q.gages} gage${q.gages>1?'s':''}`:''}${q.sh?' · bouclier':''}${q.x2?' · dé doublé':''}${pal(q)?` · équipe avec ${esc(by(pal(q).id).name)}`:''}</small></div><div style="text-align:right">${star(q.st)}<small>${q.bk?q.bk+' en banque':''}</small></div></div>`).join('')}</div>
 <p class="c nt" style="margin-top:12px">Une étoile toutes les ${PAL} victoires, plus celles de la route.</p>`},
+
+edit(){return editV()},
 
 shop(){const p=by(S.who<S.n?S.who:0);
 return back()+`<h2 class="c">Boutique</h2><p class="c nt" style="margin-top:6px">Une étoile toutes les ${PAL} victoires. Qui achète ?</p>
@@ -204,8 +247,8 @@ const rule=k=>{const g='le groupe';return{mime:`Mime sans un mot. Si ${g} trouve
 const cur=()=>by(S.duel.p),mts=()=>P().filter(q=>q!=cur()),after=()=>{for(let k=1;k<=S.n;k++){const i=(S.duel.p+k)%S.n;if(by(i).pos<END)return i}return S.duel.p};
 /* alliances : {a,b,left}, left = jeux restants du duo */
 const pal=p=>{const x=S.ally.find(x=>x.a==p.id||x.b==p.id);return x&&{id:x.a==p.id?x.b:x.a,left:x.left}},free=p=>S.n<3?[]:P().filter(q=>q!=p&&!pal(q)&&q.pos<END);
-const pact=p=>{const x=pal(p);return x?`<p class="pact" style="margin-top:12px">En équipe avec ${esc(by(x.id).name)}, encore ${x.left} jeu${x.left>1?'x':''} : on gagne et on boit ensemble</p>`:''};
-const strip=()=>`<div class="strip">${P().map(p=>`<div class="${p==cur()?'on':''}">${av(p)}${p.pos>=END?'★':p.pos}</div>`).join('')}</div>`;
+const pact=p=>{const x=pal(p);return x?`<p class="pact" style="margin-top:12px">En équipe avec ${esc(by(x.id).name)}, encore ${x.left} jeu${x.left>1?'x':''} : on gagne et on ${alc()?'boit':'perd'} ensemble</p>`:''};
+const strip=()=>`<div class="strip">${P().map(p=>`<div class="${p==cur()?'on':''}">${av(p)}<span class="st">★${rich(p)}</span></div>`).join('')}</div>`;
 
 /* roue */
 let WH=null;
@@ -223,15 +266,15 @@ if(k<1)requestAnimationFrame(f);else{win();setTimeout(()=>{busy=false;if(g.isCon
 const over=()=>S.fin.length>0&&!!S.stop||S.fin.length>0&&P().filter(p=>p.pos<END).length<2;
 const fresh=()=>{if(over()){S.duel=null;return go('rank')}if(!(S.turn<S.n))S.turn=0;for(let k=0;k<S.n&&by(S.turn).pos>=END;k++)S.turn=(S.turn+1)%S.n;S.duel={st:'theme',p:S.turn,th:null};go('theme')};
 function landed(x){S.duel.th=T.indexOf(x.t);save();draw();$('[data-a=begin]').scrollIntoView({block:'end',behavior:'smooth'})}
-function begin(){const d=S.duel,q=T[d.th].q,k=T[d.th].k;let f=q.map((_,i)=>i).filter(i=>!(S.used[k]||[]).includes(i));if(!f.length){S.used[k]=[];f=q.map((_,i)=>i)}
-d.c=f[rnd(f.length)];S.used[k]=[...(S.used[k]||[]),d.c];Object.assign(d,{st:'quiz',res:null,ph:'intro',mate:null,a1:'',a2:'',bet:null,vote:null,vrai:rnd(2),stars:[],won:[],lost:[],gain:0,mini:'',snap:null});left=0;late=0;go('quiz')}
+function begin(){const d=S.duel,k=T[d.th].k;let f=pool(k).filter(x=>!(S.used[k]||[]).includes(x));if(!f.length){S.used[k]=[];f=pool(k)}
+d.c=pick(f);S.used[k]=[...(S.used[k]||[]),d.c];Object.assign(d,{st:'quiz',res:null,ph:'intro',mate:null,a1:'',a2:'',bet:null,vote:null,vrai:rnd(2),stars:[],won:[],lost:[],gain:0,mini:'',snap:null});left=0;late=0;go('quiz')}
 let late=0;
 function phase(v){const d=S.duel;d.ph=v;if(v=='go'){left=0;late=0;beep(880,.12)}save();draw();scrollTo(0,0)}
 const KEEP=['ok','st','sips','gages'];
 function settle(w){const d=S.duel,p=cur();clearInterval(timer);if(d.snap)d.snap.forEach((x,i)=>Object.assign(S.pl[i],x));else d.snap=S.pl.map(q=>Object.fromEntries(KEEP.map(k=>[k,q[k]])));
 d.res=w?1:0;Object.assign(d,{stars:[],won:[],lost:[],mini:'',gain:0});const x=pal(p),duo=[...new Set([p,...(T[d.th].k=='mouton'&&w?[by(d.mate)]:[]),...(x?[by(x.id)]:[])])];
 if(w){d.won=duo.map(q=>q.id);duo.forEach(q=>{const o=Math.floor(q.ok/PAL);q.ok++;const n=Math.floor(q.ok/PAL)-o;if(n){q.st+=n;d.stars.push(q.id)}});win()}
-else{duo.forEach(q=>{if(alc()&&!q.sober){q.sips++;d.lost.push(q.id)}else{q.gages++;d.mini=MINIS[rnd(MINIS.length)];d.soft=q.id}});lose()}
+else{duo.forEach(q=>{if(alc()&&!q.sober){q.sips++;d.lost.push(q.id)}else{q.gages++;d.mini=tire('minis');d.soft=q.id}});lose()}
 d.ph='done';save();draw();scrollTo(0,0)}
 const nrm=s=>s.toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,"' ").replace(/\b(un|une|des|du|de|la|le|les|l'|d'|mon|ma|mes|son|sa|ses)(?= )/g,' ').replace(/[^a-z0-9 ]/g,'').split(/\s+/).filter(Boolean).map(x=>x.length>3?x.replace(/[sx]$/,''):x).join('');
 function lev(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!=b[j-1]));p=c}return p[b.length]}
@@ -243,70 +286,97 @@ function clock(){clearInterval(timer);const d=S.duel,L=d&&S.scr=='quiz'&&d.ph=='
 const u=()=>{const e=$('#tm'),x=$('#tx');if(!e)return;e.style.width=left/L*100+'%';e.style.background=left<=5&&L>10?'#ff3020':'';x.textContent=late?'Temps écoulé !':Math.ceil(left)+' s'};
 if(!left&&!late)left=L;let sec=Math.ceil(left);u();if(late)return;
 timer=setInterval(()=>{if(document.hidden)return;left-=.1;const c=Math.ceil(left);if(c!=sec){sec=c;if(c<=5&&c>0)beep(660,.06)}if(left<=0){left=0;late=1;clearInterval(timer);[0,.18,.36].forEach(a=>beep(180,.16,'sawtooth',.12,a))}u()},100)}
-function draw(){let s=S.scr;if(['theme','quiz'].includes(s)&&!S.duel)s=S.scr='home';app.innerHTML=V[s]();clock();if(s=='rank'&&S.duel&&S.duel.st=='quiz'&&!busy){if(S.duel.ph=='ev')evOpen();else if(S.duel.ph=='de')suivre(S.duel.p)}}
+function draw(){if(S.scr!='rank'||!busy)busy=false;let s=S.scr;if(['theme','quiz'].includes(s)&&!S.duel)s=S.scr='home';app.innerHTML=(test?'<div class="tst">Mode test, rien n\'est compté<button data-a="finTest">Quitter</button></div>':'')+V[s]();clock();if(s=='rank'){poser();const d=S.duel;if(d&&d.st=='quiz'&&!busy){if(d.ph=='ev')evOpen();else if(d.ph=='marche')marcher();else if(d.ph=='de')Plateau.voir(cur().pos)}}if(s=='edit'&&ET=='plateau')poserEdit()}
 
-/* plateau : dé, déplacements et cases */
-const ordre=()=>P().sort((a,b)=>{const x=S.fin.indexOf(a.id),y=S.fin.indexOf(b.id);return x>=0&&y>=0?x-y:x>=0?-1:y>=0?1:b.pos-a.pos||rich(b)-rich(a)||a.id-b.id});
+/* plateau : dés, chemins et déplacements */
+const ordre=()=>P().sort((a,b)=>{const x=S.fin.indexOf(a.id),y=S.fin.indexOf(b.id);return x>=0&&y>=0?x-y:x>=0?-1:y>=0?1:DIST[a.pos]-DIST[b.pos]||rich(b)-rich(a)||a.id-b.id});
 const calme=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-const suivre=id=>setTimeout(()=>{const e=$('#tk'+id);if(e)e.scrollIntoView({block:'center',behavior:calme()?'auto':'smooth'})},60);
-const prochaine=i=>{const l=ROUTE.map((k,j)=>k=='prison'?j:-1).filter(j=>j>=0);return l.reduce((a,b)=>Math.abs(b-i)<Math.abs(a-i)?b:a)};
-function lancer(done){const r=1+rnd(6),e=$('#die');busy=true;let k=calme()?0:11;const t=()=>{if(!e||!e.isConnected){busy=false;return done(r)}if(k--){e.innerHTML=DE(1+rnd(6),`style="display:block;transform:rotate(${rnd(40)-20}deg)"`);beep(300+rnd(300),.03);setTimeout(t,75)}else{e.innerHTML=DE(r,'style="display:block"');beep(880,.15,'triangle',.12);setTimeout(()=>{busy=false;done(r)},calme()?50:600)}};t();return r}
-function marche(l,done){busy=true;const st=l.map(([id,a,b])=>({e:$('#tk'+id),a,b,d:Math.sign(b-a)}));const t=()=>{let m=0;st.forEach(o=>{if(o.a!=o.b&&o.e&&o.e.isConnected){o.a+=o.d;const[x,y]=spot(o.a,0,1);o.e.style.transform=`translate(${x}px,${y}px)`;m=1}});if(m){beep(420,.05,'triangle',.1);const o=st[0];if(o.e&&!calme())o.e.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(t,calme()?10:300)}else{busy=false;done()}};t()}
+const tuile=i=>{const e=ED.cells[i]||{},c=CASES[i],k=kind(i),g=i==END?1.35:1.12;return`<g transform="translate(${c.x} ${c.y})"><ellipse cy="33" rx="36" ry="9" fill="#000" opacity=".45"/><g transform="scale(${g})">${dessin(k)}${e.img?`<rect x="-24" y="-24" width="48" height="48" rx="5" fill="#c9a44a"/><image href="${e.img}" x="-24" y="-30" width="48" height="54" preserveAspectRatio="xMidYMax meet"/>`:''}</g><text y="${i==END?62:51}" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="600" font-size="19" fill="#fff" stroke="#0d0e10" stroke-width="6" paint-order="stroke">${esc(infoC(i)[0])}</text></g>`};
+const poser=()=>{const d=S.duel,h=$('#bd');if(!h)return;Plateau.monter(h,{tuile,tap:i=>{const l=choixDe();if(l&&l.includes(i))return choisir(i);const c=infoC(i);toast(c[0]+' : '+c[1])},centre:d?cur().pos:0});Plateau.tetes(P(),av,d?d.p:-1);if(choixDe())Plateau.fleches(choixDe())};
+/* rues possibles si le joueur est arrêté à un carrefour */
+const choixDe=()=>{const d=S.duel;if(!d||d.ph!='marche'||!d.w||!d.w[0])return null;const w=d.w[0],n=CASES[by(w.id).pos].nx;return w.n>0&&n.length>1&&w.c==null?n:null};
+function dock(){const d=S.duel,ph=d&&d.st=='quiz'?d.ph:'',p=d&&cur(),l=choixDe();
+if(over())return'<button class="btn" data-a="doreset">Nouvelle partie</button>';
+if(l){const w=d.w[0];return`<p class="c" style="font-weight:600;margin-bottom:8px">${esc(by(w.id).name)}, choisis ta route. Encore ${w.n} case${w.n>1?'s':''}.</p><div class="stack" style="gap:8px">${l.map(i=>{const n=nomR(CASES[i].r);return`<button class="btn w s" data-a="choix" data-v="${i}">${n[0]}<span style="display:block;font:500 14px/1.3 Barlow,sans-serif;letter-spacing:0">${n[1]}</span></button>`}).join('')}</div>`}
+if(ph=='de')return`<div class="row"><div id="die" class="des">${DE(6)}${DE(6)}</div><button class="btn" id="rb" data-a="roll">${esc(p.name)} lance</button></div>${p.x2?'<p class="c" style="margin-top:8px;font-weight:600">Lancer doublé</p>':''}`;
+if(ph=='marche'){const w=d.w&&d.w[0];return`<p class="c f" style="font-size:20px">${w&&w.n?`${esc(by(w.id).name)} ${w.n>0?'avance':'recule'} : ${Math.abs(w.n)}`:'…'}</p>`}
+if(ph=='ev')return'<button class="btn" data-a="evo">Voir la case</button>';
+if(ph=='fin')return test?'<button class="btn" data-a="finTest">Fin du test</button>':`<button class="btn" data-a="next">Au tour de ${esc(by(after()).name)}</button>${S.fin.length?'<button class="link" style="display:block;margin:4px auto 0" data-a="stop">Arrêter là et voir le podium</button>':''}`;
+return`<button class="btn" data-a="play">${d?'Reprendre la partie':'Jouer'}</button>`}
+const majDock=()=>{const e=$('#dock');if(e)e.innerHTML=dock()};
+/* un ou deux dés, puis done(total) */
+function lancer(done,nb=1){const l=[...Array(nb)].map(()=>1+rnd(6)),e=$('#die');busy=true;let k=calme()?0:11;const t=()=>{if(!e||!e.isConnected){busy=false;return}if(k--){e.innerHTML=l.map(()=>DE(1+rnd(6),`style="transform:rotate(${rnd(40)-20}deg)"`)).join('');beep(300+rnd(300),.03);setTimeout(t,75)}else{e.innerHTML=l.map(n=>DE(n)).join('');beep(880,.15,'triangle',.12);setTimeout(()=>{busy=false;if(e.isConnected)done(l.reduce((a,b)=>a+b,0))},calme()?20:700)}};t()}
 function roll(){const d=S.duel;if(busy||!d||d.ph!='de')return;$('#rb').disabled=true;lancer(r=>{if(d.ph!='de')return;const p=cur(),n=r*(p.x2?2:1);if(p.x2)toast(`${r} × 2 : ${n} cases !`);p.x2=0;
-const mv=[p,...d.won.map(by).filter(q=>q!=p&&!q.jail&&q.pos<END)].map(q=>{const a=q.pos;q.pos=Math.min(END,a+n);if(q.pos==END&&!S.fin.includes(q.id))S.fin.push(q.id);return[q.id,a,q.pos]});
-d.q=[];if(p.st)for(let i=mv[0][1]+1;i<p.pos;i++)if(ROUTE[i]=='banque'){d.q.push('passage');break}
-d.q.push(ROUTE[p.pos]);d.e=null;d.ph='ev';save();if(S.scr=='rank')marche(mv,draw)})}
+d.w=[{id:p.id,n},...d.won.map(by).filter(q=>q!=p&&!q.jail&&q.pos<END).map(q=>({id:q.id,n}))];d.q=[];d.e=null;d.bq=0;d.aft='ev';d.ph='marche';save();marcher()},2)}
+const choisir=i=>{const d=S.duel,l=choixDe();if(!l||!l.includes(i))return;d.w[0].c=i;save();Plateau.fleches([]);marcher()};
+const vers=(i,ev)=>{const n=CASES[i].nx;return!n.length||ev&&n[0]==END?null:n};
+function marcher(){const d=S.duel;if(busy||!d||d.ph!='marche'||S.scr!='rank')return;const w=d.w[0];
+if(!w||!w.n){if(w)d.w.shift();if(d.w.length)return marcher();if(d.aft=='ev'){d.q.push(kind(cur().pos));d.ph='ev'}else d.ph=d.q.length?'ev':'fin';save();return draw()}
+const q=by(w.id);let to;if(w.n<0){to=(q.tr||[]).pop();if(to==null)to=AVANT[q.pos][0];if(to==null){w.n=0;return marcher()}w.n++}
+else{const n=vers(q.pos,w.ev);if(!n){w.n=0;return marcher()}if(n.length>1&&w.c==null){save();Plateau.tetes(P(),av,w.id);Plateau.fleches(n);majDock();const c=[CASES[q.pos],...n.map(i=>CASES[i])];Plateau.voir(q.pos,Math.min(Plateau.vue(),1));return}
+to=w.c??n[0];w.c=null;(q.tr=q.tr||[]).push(q.pos);if(q.tr.length>45)q.tr.shift();w.n--}
+q.pos=to;if(to==END){if(!S.fin.includes(q.id))S.fin.push(q.id);w.n=0}
+if(q.id==d.p&&w.n>0&&d.aft=='ev'&&kind(to)=='banque'&&q.st&&!d.bq){d.bq=1;d.q.push('passage')}
+save();busy=true;majDock();Plateau.pas(q.id,to,w.v);Plateau.voir(to);beep(w.n<0?260:420,.05,'triangle',.1);setTimeout(()=>{busy=false;if(S.duel==d)marcher()},calme()?0:360)}
+/* déplacements immédiats (boutique, cases mystère) */
+const recule=(t,n)=>{while(n--){const a=(t.tr||[]).pop()??AVANT[t.pos][0];if(a==null)break;t.pos=a}};
+const avance=(t,n)=>{while(n--){const l=vers(t.pos,1);if(!l)break;(t.tr=t.tr||[]).push(t.pos);t.pos=l.reduce((a,b)=>DIST[b]<DIST[a]?b:a)}};
+const auTrou=t=>{const c=CASES[t.pos],l=CASES.map((_,i)=>i).filter(i=>kind(i)=='prison');if(l.length){t.pos=l.reduce((a,b)=>(CASES[b].x-c.x)**2+(CASES[b].y-c.y)**2<(CASES[a].x-c.x)**2+(CASES[a].y-c.y)**2?b:a);t.tr=[]}t.jail=2};
 /* boit(p,n) : gorgées, ou mini-gage pour ceux qui ne boivent pas */
-const boit=(p,n)=>{if(p.sober){p.gages++;return'Mini-gage : '+MINIS[rnd(MINIS.length)]}p.sips+=n;return`Bois ${gor(n)}`};
-const perd=(p,n)=>{const v=Math.min(n,p.st);p.st-=v;return v},pick=l=>l[rnd(l.length)];
-function evMake(k,p){const o=P().filter(q=>q!=p&&q.pos<END),x=k=='passage'?'banque':k,R=(m,big,b,mv)=>({k:x,m,big,b,mv}),q=(l,m)=>{const v=l.length&&P().length>1?pick(l).replace(/\{X\}/g,pick(P().filter(z=>z!=p)).name):'';return R(m,v,[["C'est fait",'evok',''],['Je refuse : je recule de 3','refus','']])};
+const boit=(p,n)=>{if(p.sober||!alc()){p.gages++;return'Mini-gage : '+tire('minis')}p.sips+=n;return`Bois ${gor(n)}`};
+const perd=(p,n)=>{const v=Math.min(n,p.st);p.st-=v;return v};
+function evMake(k,p){const o=P().filter(q=>q!=p&&q.pos<END),x=k=='passage'?'banque':k,R=(m,big,b,mv,v)=>({k:x,m,big,b,mv,v}),q=(l,m)=>{const v=l.length&&P().length>1?pick(l).replace(/\{X\}/g,pick(P().filter(z=>z!=p)).name):'';return R(m,v,[["C'est fait",'evok',''],['Je refuse : je recule de 3','refus','']])};
 switch(x){
-case'bar':return pick([()=>R('Le patron te sert direct.',boit(p,1)+'. Puis choisis qui trinque avec toi.'),()=>{const l=P().filter(q=>!q.sober);l.forEach(q=>q.sips++);return R('Happy hour !',l.length?`Tout le monde boit ${gor(1)}`:"Tout le monde trinque à l'eau")},()=>R("Tu connais le barman, il t'offre la tournée.",`Donne ${gor(2)} à qui tu veux`),()=>R('Tu as oublié de payer ton ardoise.',perd(p,1)?'Tu perds 1 étoile':boit(p,2))])();
+case'bar':return pick(alc()?[()=>R('Le patron te sert direct.',boit(p,1)+'. Puis choisis qui trinque avec toi.'),()=>{const l=P().filter(q=>!q.sober);l.forEach(q=>q.sips++);return R('Happy hour !',l.length?`Tout le monde boit ${gor(1)}`:"Tout le monde trinque à l'eau")},()=>R("Tu connais le barman, il t'offre la tournée.",don(2)),()=>R('Tu as oublié de payer ton ardoise.',perd(p,1)?'Tu perds 1 étoile':boit(p,2))]:[()=>R('Le patron du bar à jus te lance un défi.',boit(p,1)),()=>R("Jus d'ananas offert, tu as la pêche.",don(2)),()=>{p.st++;return R('Tu es le millième client.','+1 étoile')},()=>R('Tu as oublié de payer ton smoothie.',perd(p,1)?'Tu perds 1 étoile':boit(p,1))])();
+case'remi':{const v=perd(p,1+rnd(3));S.remi=(S.remi||0)+v;return R(v?pick(['Rémi a « oublié » sa carte. Encore.','Rémi te facture le parking, le chauffage et la chaise.','Rémi arrondit toujours. Vers lui.']):'Tu n\'as rien en poche. Rémi est vexé, il te fait payer autrement.',v?`Rémi te taxe ${et(v)}`:boit(p,1))}
+case'perso':{const e=ED.cells[p.pos]||{},v=+e.st||0,n=+e.mv||0;if(v>0)p.st+=v;const u=v<0?perd(p,-v):0;return R(e.t||'Une case mystérieusement vide.',[v>0?'+'+et(v):v<0?(u?'Tu perds '+et(u):'Poche vide, rien à perdre'):'',n?`Tu ${n>0?'avances':'recules'} de ${Math.abs(n)} case${Math.abs(n)>1?'s':''}`:''].filter(Boolean).join(' et ')||0,0,n||undefined)}
 case'plus1':p.st++;return R('Une étoile traînait sur la route.','+1 étoile');
 case'plus2':p.st+=2;return R('Jackpot sur le bas-côté.','+2 étoiles');
 case'radar':{const v=perd(p,1);return R('Flashé à 180 en trottinette.',v?'Tu perds 1 étoile':"Poche vide : l'amende est annulée")}
 case'pickpocket':{const v=perd(p,2);return R('Un pickpocket vide ta poche.',v?`Tu perds ${et(v)}`:'Poche vide : il te laisse un ticket de métro')}
 case'kebab':p.st++;return R("Salade, tomate, oignon. L'arrêt qui sauve la soirée.","+1 étoile, et bois un grand verre d'eau");
 case'trou':return R('Nid-de-poule !','Tu recules de 2 cases',0,-2);
-case'taxi':return R('Un taxi libre, ce miracle.','Tu avances de 3 cases',0,3);
-case'depanneuse':return R("Garé n'importe comment : la fourrière t'embarque.",'Tu recules de 4 cases',0,-4);
+case'taxi':return R('Un taxi libre, ce miracle.','Tu avances de 3 cases',0,3,'taxi');
+case'depanneuse':return R("Garé n'importe comment : la fourrière t'embarque.",'Tu recules de 4 cases',0,-4,'depanneuse');
 case'peage':return p.st+p.bk?R('Barrière fermée, le guichetier attend.','1 étoile ou demi-tour',[['Payer 1 ★','paie',''],['Reculer de 3 cases','refus','']]):R('Barrière fermée et poches vides.','Tu recules de 3 cases',0,-3);
-case'gage':p.gages++;return q(GAGES,'À toi de jouer, sans rougir.');
-case'verite':return q(SOFT.verite,'Pas de mensonge, le groupe juge.');
-case'ex':return q(SOFT.malaise,'Tu croises ton ex. Malaise.');
+case'gage':p.gages++;return q(pool('gages'),'À toi de jouer, sans rougir.');
+case'verite':return q(pool('verite'),'Pas de mensonge, le groupe juge.');
+case'ex':return q(pool('malaise'),'Tu croises ton ex. Malaise.');
 case'prison':p.jail=2;return R('Menottes, fourgon, cellule de dégrisement.','Bloqué 2 tours, sauf caution, évasion ou aveux');
 case'boite':return R('Le videur te regarde de haut en bas.','1-2 : refoulé. 3-4 : tu rentres. 5-6 : carré VIP.',[['Tenter ma chance','videur','']]);
 case'casino':return p.st?R(`Pair, tu gagnes ta mise. Impair, tu la perds. Tu as ${et(p.st)} en poche.`,'Faites vos jeux',[['Miser 1 ★','mise','1'],...(p.st>1?[['Miser 2 ★','mise','2']]:[]),...(p.st>2?[['Tapis : '+p.st+' ★','mise',p.st]]:[]),['Passer son chemin','evok','']]):R('Pas une étoile en poche : la sécurité te raccompagne.',boit(p,1));
 case'banque':return p.st?R(`${k=='passage'?'Tu passes devant la banque.':'Le banquier te déroule le tapis.'} Une étoile déposée ne peut plus être perdue sur la route, et tu peux toujours la dépenser en boutique.`,`${et(p.st)} en poche, ${p.bk} en banque`,[[p.st>1?`Tout déposer (${p.st} ★)`:'Déposer mon étoile','depot',p.st],...(p.st>1?[['Déposer 1 ★','depot',1]]:[]),['Tout garder en poche','evok','']]):R(p.bk?'Tes économies vont bien.':"Le banquier rit en voyant ton compte.",p.bk?`${et(p.bk)} en banque`:'Reviens avec des étoiles');
-case'arrivee':{const r=S.fin.indexOf(p.id);return R(r?`Arrivé ${r+1}e, c'est déjà ça.`:'Premier arrivé, la route est à toi !',r?`Donne ${gor(2)}`:`${p.name} gagne la partie ! Donne ${gor(5)} à qui tu veux`)}
-case'mystere':{const L=[()=>{p.st+=2;return R('Un inconnu te glisse une enveloppe.','+2 étoiles')},()=>R('Un raccourci par la ruelle.','Tu avances de 3 cases',0,3),()=>R('Tu as suivi la mauvaise personne.','Tu recules de 3 cases',0,-3),()=>{p.sh=1;return R('Un garde du corps te prend en affection.','Bouclier offert')},()=>{p.x2=1;return R('Tu trouves un dé pipé.','Ton prochain lancer compte double')},()=>{const c=P().filter(q=>q.jail);c.forEach(q=>q.jail=0);if(c.length)return R('Amnistie générale !',`${c.map(q=>q.name).join(', ')} : libre${c.length>1?'s':''}`);p.st++;return R('Tu rends service à un commissaire.','+1 étoile')},()=>{const l=P().filter(q=>!q.sober);l.forEach(q=>q.sips+=1);return R('Le DJ hurle « tournée générale ».',`Tout le monde boit ${gor(1)}`)}];
-if(o.length)L.push(()=>{const t=pick(o),a=p.pos;p.pos=t.pos;t.pos=a;const j=p.jail;p.jail=t.jail;t.jail=j;return R('Vos taxis se sont trompés de client.',`Tu échanges ta place avec ${t.name}`)},()=>{const t=o.reduce((a,b)=>b.pos>a.pos?b:a);if(t.sh){t.sh=0;return R('Descente de police !',`${t.name} perd son bouclier mais reste libre`)}t.pos=prochaine(t.pos);t.jail=2;return R('Descente de police !',`${t.name}, le plus avancé des autres, file en prison`)},()=>{let n=0;o.forEach(q=>n+=perd(q,1));p.st+=n;return R('Tu passes le chapeau après une chanson.',n?`Chacun te donne 1 étoile : +${n}`:'Tout le monde est fauché')},()=>{const t=o.reduce((a,b)=>b.pos<a.pos?b:a);t.pos=Math.min(END-1,t.pos+4);return R("La route a pitié du dernier.",`${t.name} avance de 4 cases`)});return pick(L)()}}
+case'arrivee':{const r=S.fin.indexOf(p.id);return R(r?`Arrivé ${r+1}e, c'est déjà ça.`:'Premier arrivé, la route est à toi !',r?don(2):`${p.name} gagne la partie ! ${don(5)}`)}
+case'mystere':{const L=[()=>{const g=S.remi||0;if(!g){p.st+=2;return R('Un inconnu te glisse une enveloppe.','+2 étoiles')}S.remi=0;p.st+=g;return R('Rémi a fait tomber son portefeuille !',`Tu récupères sa cagnotte : ${et(g)}`)},()=>{p.st+=2;return R('Un inconnu te glisse une enveloppe.','+2 étoiles')},()=>R('Un raccourci par la ruelle.','Tu avances de 3 cases',0,3),()=>R('Tu as suivi la mauvaise personne.','Tu recules de 3 cases',0,-3),()=>{p.sh=1;return R('Un garde du corps te prend en affection.','Bouclier offert')},()=>{p.x2=1;return R('Tu trouves un dé pipé.','Ton prochain lancer compte double')},()=>{const c=P().filter(q=>q.jail);c.forEach(q=>q.jail=0);if(c.length)return R('Amnistie générale !',`${c.map(q=>q.name).join(', ')} : libre${c.length>1?'s':''}`);p.st++;return R('Tu rends service à un commissaire.','+1 étoile')},()=>{const l=P().filter(q=>!q.sober);if(alc())l.forEach(q=>q.sips+=1);return alc()?R('Le DJ hurle « tournée générale ».',`Tout le monde boit ${gor(1)}`):R('Le DJ prend le contrôle.','Tout le monde danse 20 secondes')}];
+if(o.length)L.push(()=>{const t=pick(o),a=p.pos,b=p.tr;p.pos=t.pos;t.pos=a;p.tr=t.tr||[];t.tr=b||[];const j=p.jail;p.jail=t.jail;t.jail=j;return R('Vos taxis se sont trompés de client.',`Tu échanges ta place avec ${t.name}`)},()=>{const t=o.reduce((a,b)=>DIST[b.pos]<DIST[a.pos]?b:a);if(t.sh){t.sh=0;return R('Descente de police !',`${t.name} perd son bouclier mais reste libre`)}auTrou(t);return R('Descente de police !',`${t.name}, le plus avancé des autres, file en prison`)},()=>{let n=0;o.forEach(q=>n+=perd(q,1));p.st+=n;return R('Tu passes le chapeau après une chanson.',n?`Chacun te donne 1 étoile : +${n}`:'Tout le monde est fauché')},()=>{const t=o.reduce((a,b)=>DIST[b.pos]>DIST[a.pos]?b:a);avance(t,4);return R("La route a pitié du dernier.",`${t.name} avance de 4 cases`)});return pick(L)()}}
 return R('Rien à signaler.','La route est calme')}
-function evOpen(){const d=S.duel,p=cur();if(!d||d.ph!='ev'||busy)return;if(!d.e){d.e=evMake(d.q[0],p);save();app.innerHTML=V.rank()}const e=d.e;
-open(`<svg viewBox="-34 -34 68 68" style="width:124px;margin:auto" aria-hidden="true">${ART[e.k]}</svg><h2 class="c">${CASE[e.k][0]}</h2><p class="c">${esc(e.m)}</p>${e.big?`<div class="card hi c"><p class="f" style="font-size:23px">${esc(e.big)}</p></div>`:''}<div id="die" style="width:70px;margin:auto"></div>${(e.b||[["C'est fait",'evok','']]).map(([l,a,v],i)=>`<button class="btn${i?' w':''}" data-a="${a}" data-v="${v}">${esc(l)}</button>`).join('')}`);['plus1','plus2','taxi','kebab','arrivee'].includes(e.k)?win():['trou','radar','pickpocket','prison','depanneuse'].includes(e.k)?lose():0}
-function evok(){const d=S.duel,p=cur();if(busy||d.ph!='ev'||!d.e)return;const e=d.e,a=p.pos;d.q.shift();d.e=null;if(!d.q.length)d.ph='fin';if(e.mv)p.pos=Math.max(0,Math.min(END-1,a+e.mv));save();close();if(e.mv&&p.pos!=a)marche([[p.id,a,p.pos]],draw);else draw()}
-const evSet=o=>{const d=S.duel;d.e={k:d.e.k,...o};save();evOpen()};
-function videur(){const p=cur();if(busy)return;sh.querySelectorAll('.btn').forEach(b=>b.disabled=true);lancer(r=>{if(r<3)return evSet({m:`${r} : « Désolé, soirée privée. »`,big:'Refoulé, tu recules de 2 cases',mv:-2});if(r<5){p.st++;return evSet({m:`${r} : tu rentres !`,big:'Danse 15 secondes sans musique. +1 étoile'})}evSet({m:`${r} : carré VIP !`,big:`Donne ${gor(2)} et avance de 2 cases`,mv:2})})}
+function evOpen(){const d=S.duel,p=cur();if(!d||d.ph!='ev'||busy)return;if(d.e)return evVoir();const k=d.q[0];busy=true;Plateau.voir(p.pos,Math.max(.95,Plateau.vue()));beepFx(k);setTimeout(()=>Plateau.fx(k,p.pos,{alc:alc(),id:p.id,photo:(ED.cells[p.pos]||{}).img},()=>{busy=false;if(S.duel!=d||d.ph!='ev'||S.scr!='rank')return;d.e=evMake(k,p);const c=ED.cells[p.pos]||{};if(c.t&&k!='perso'&&k!='passage')d.e.m=c.t;d.e.i=p.pos;save();app.innerHTML=(test?'<div class="tst">Mode test, rien n\'est compté<button data-a="finTest">Quitter</button></div>':'')+V.rank();poser();evVoir()}),calme()?0:380)}
+const beepFx=k=>['prison','trou','radar','pickpocket','depanneuse','remi'].includes(k)?lose():['plus1','plus2','taxi','kebab','arrivee','banque'].includes(k)?win():beep(520,.15,'triangle',.1);
+function evVoir(){const e=S.duel.e,i=e.i??cur().pos,c=ED.cells[i]||{},m=kind(i)==e.k;
+open(`${m&&c.img?`<img src="${c.img}" alt="" style="height:170px;max-width:80%;object-fit:contain;margin:auto">`:`<svg viewBox="-34 -34 68 68" style="width:124px;margin:auto" aria-hidden="true">${dessin(e.k)}</svg>`}<h2 class="c">${esc(m?infoC(i)[0]:CASE[e.k][0])}</h2><p class="c">${esc(e.m)}</p>${e.big?`<div class="card hi c"><p class="f" style="font-size:23px">${esc(e.big)}</p></div>`:''}<div id="die" class="des"></div>${(e.b||[["C'est fait",'evok','']]).map(([l,a,v],i)=>`<button class="btn${i?' w':''}" data-a="${a}" data-v="${v}">${esc(l)}</button>`).join('')}`)}
+function evok(){const d=S.duel,p=cur();if(busy||d.ph!='ev'||!d.e)return;const e=d.e;d.q.shift();d.e=null;close();if(e.mv){d.w=[{id:p.id,n:e.mv,ev:1,v:e.v}];d.aft='suite';d.ph='marche'}else d.ph=d.q.length?'ev':'fin';save();draw()}
+const evSet=o=>{const d=S.duel;d.e={k:d.e.k,i:d.e.i,...o};save();evVoir()};
+function videur(){const p=cur();if(busy)return;sh.querySelectorAll('.btn').forEach(b=>b.disabled=true);lancer(r=>{if(r<3)return evSet({m:`${r} : « Désolé, soirée privée. »`,big:'Refoulé, tu recules de 2 cases',mv:-2});if(r<5){p.st++;return evSet({m:`${r} : tu rentres !`,big:'Danse 15 secondes sans musique. +1 étoile'})}evSet({m:`${r} : carré VIP !`,big:`${don(2)}, et avance de 2 cases`,mv:2})})}
 function mise(v){const p=cur();v=Math.min(+v,p.st);if(busy||!v)return;sh.querySelectorAll('.btn').forEach(b=>b.disabled=true);lancer(r=>{const g=r%2==0;p.st+=g?v:-v;evSet({m:`Le dé fait ${r}.`,big:g?`Gagné ! +${et(v)}`:`Perdu, -${et(v)}`});g?win():lose()})}
 function depot(v){const p=cur();v=Math.min(+v,p.st);p.st-=v;p.bk+=v;toast(`${et(v)} à l'abri`);evok()}
 /* prison */
-const jailV=p=>back()+strip()+`<div class="turn"><div>${av(p)}</div><div><h2>${esc(p.name)} est en prison</h2><p class="nt">Encore ${p.jail} tour${p.jail>1?'s':''} si rien ne marche</p></div></div>${pact(p)}<div class="card stack" style="margin-top:16px"><svg viewBox="-30 -30 60 60" style="width:120px;margin:auto" aria-hidden="true">${ART.prison}</svg><div id="die" style="width:70px;margin:auto"></div><p class="c">Une seule tentative par tour. Si ça marche, tu joues tout de suite.</p><button class="btn" data-a="caution" ${rich(p)?'':'disabled'}>Payer la caution : 1 ★</button><button class="btn w" data-a="evade">Tenter l'évasion : 5 ou 6 au dé</button><button class="btn w" data-a="aveux">Passer aux aveux devant le groupe</button></div>`;
+const jailV=p=>back()+strip()+`<div class="turn"><div>${av(p)}</div><div><h2>${esc(p.name)} est en prison</h2><p class="nt">Encore ${p.jail} tour${p.jail>1?'s':''} si rien ne marche</p></div></div>${pact(p)}<div class="card stack" style="margin-top:16px"><svg viewBox="-30 -30 60 60" style="width:120px;margin:auto" aria-hidden="true">${ART.prison}</svg><div id="die" class="des"></div><p class="c">Une seule tentative par tour. Si ça marche, tu joues tout de suite.</p><button class="btn" data-a="caution" ${rich(p)?'':'disabled'}>Payer la caution : 1 ★</button><button class="btn w" data-a="evade">Tenter l'évasion : 5 ou 6 au dé</button><button class="btn w" data-a="aveux">Passer aux aveux devant le groupe</button></div>`;
 function libre(ok,m){const p=cur();close();p.jail=ok?0:p.jail-1;toast(m||(ok?p.name+' est libre !':p.jail?'Raté, encore un tour au trou':'Raté, mais libre au prochain tour'));if(ok){win();save();draw()}else{lose();skip()}}
 function evade(){if(busy)return;app.querySelectorAll('.card .btn').forEach(b=>b.disabled=true);lancer(r=>libre(r>4))}
-function aveux(){const p=cur();open(`<h2 class="c">Les aveux de ${esc(p.name)}</h2><div class="card hi c"><p class="f" style="font-size:23px">${esc(pick([...SOFT.verite,...SOFT.malaise]).replace(/\{X\}/g,pick(P().filter(q=>q!=p)).name))}</p></div><p class="c">Le groupe vote : réponse sincère ?</p><button class="btn" data-a="libre" data-v="1">On le libère</button><button class="btn w" data-a="libre" data-v="">Retour en cellule</button>`)}
+function aveux(){const p=cur();open(`<h2 class="c">Les aveux de ${esc(p.name)}</h2><div class="card hi c"><p class="f" style="font-size:23px">${esc(pick([...pool('verite'),...pool('malaise')]).replace(/\{X\}/g,pick(P().filter(q=>q!=p)).name))}</p></div><p class="c">Le groupe vote : réponse sincère ?</p><button class="btn" data-a="libre" data-v="1">On le libère</button><button class="btn w" data-a="libre" data-v="">Retour en cellule</button>`)}
 
 /* achats */
 let B=null;
 const open=h=>{sh.innerHTML='<div class="sheet stack pop">'+h+'</div>';sh.classList.add('on');sh.scrollTop=0;document.body.style.overflow='hidden'},close=()=>{sh.classList.remove('on');sh.innerHTML='';document.body.style.overflow=''};
 const targets=()=>`<div class="tg">${(B.k=='ally'?free(B.p):P().filter(p=>p.id!=B.p.id&&(p.pos<END||B.k!='back'&&B.k!='taule'))).map(p=>`<button data-a="tgt" data-v="${p.id}">${av(p)}${esc(p.name)}${B.got[p.id]?`<br><span style="color:var(--acc)">+${B.got[p.id]}</span>`:p.sober&&alc()&&B.k=='sip'?'<br><small>ne boit pas</small>':''}</button>`).join('')}</div>`;
-const ng=()=>GAGES[rnd(GAGES.length)];
+const ng=()=>tire('gages');
 function buy(id){const p=by(S.who<S.n?S.who:0),o=OFF().find(o=>o.id==id);if(!o||rich(p)<o.p)return;const used=()=>{if(S.duel)S.duel.snap=null};
 if(o.k=='sh'||o.k=='x2'){pay(p,o.p);p[o.k]=1;used();win();toast(o.k=='sh'?'Bouclier activé pour '+p.name:'Dé doublé au prochain lancer');save();return draw()}
 B={p,k:o.k,cost:o.p,got:{},paid:0,re:1,g:ng(),left:id=='big'?dr().b:id=='sip'&&alc()?dr().a:id=='big2'?2:1};bsheet()}
 function bsheet(){const n=esc(B.p.name),x=B.paid?'':'<button class="link" data-a="close">Annuler l\'achat</button>';
 if(B.k=='sip')open(`<h2>${n}, ${alc()?`encore ${gor(B.left)} à donner`:'donne un mini-gage'}</h2><p>Touche un visage${alc()?', une fois par gorgée':''}.</p>${targets()}${x}`);
 if(B.k=='gage')open(`<h2>Gage choisi par ${n}</h2><div class="card hi"><p class="f" style="font-size:24px">${esc(B.g)}</p></div>${B.re?'<button class="btn w s" data-a="redraw">Changer de gage (une fois)</button>':''}<p>À qui le donnes-tu ?${B.left>1?' Il en restera un autre.':''}</p>${targets()}${x}`);
-if(B.k=='ally')open(`<h2>${n} cherche un équipier</h2><p>Pendant 2 jeux, vous gagnez les points ensemble et vous buvez ensemble.</p>${targets()}${x}`);
+if(B.k=='ally')open(`<h2>${n} cherche un équipier</h2><p>Pendant 2 jeux, vous avancez ensemble et vous ${alc()?'buvez':'perdez'} ensemble.</p>${targets()}${x}`);
 if(B.k=='roue')open(`<h2>Qui va tourner la roue ?</h2><p>${n} choisit sa victime.</p>${targets()}${x}`);
 if(B.k=='back')open(`<h2>Croche-pied de ${n}</h2><p>Qui recule de 4 cases ?</p>${targets()}${x}`);
 if(B.k=='taule')open(`<h2>${n} balance quelqu'un</h2><p>Qui part en prison ?</p>${targets()}${x}`)}
@@ -315,17 +385,17 @@ function tgt(t){if(!B.paid){B.paid=1;if(S.duel)S.duel.snap=null;pay(B.p,B.cost)}
 if(B.k=='ally'){S.ally.push({a:B.p.id,b:t.id,left:2});B.left=0;return result(t,`${esc(B.p.name)} et ${esc(t.name)} font équipe`,'Pour les 2 prochains jeux du duo.')}
 if(t.sh){t.sh=0;B.left=0;return result(t,`Bouclier ! Rien pour ${esc(t.name)}`,"L'attaque tombe à l'eau et le bouclier est usé.")}
 if(B.k=='roue'){B.t=t;B.left=0;save();return alc()&&!t.sober?open(`<div style="width:130px;margin:auto">${av(t)}</div><h2 class="c">${esc(t.name)}, tu choisis ta roue</h2><button class="btn" data-a="roue" data-v="1">Je bois</button><button class="btn w" data-a="roue" data-v="0">Je ne bois pas : gages, vérités et malaises</button>`):roue(0)}
-if(B.k=='back'){const a=t.pos;t.pos=Math.max(0,a-4);B.left=0;return result(t,`${esc(t.name)} recule`,`De la case ${a} à la case ${t.pos}.`)}
-if(B.k=='taule'){t.pos=prochaine(t.pos);t.jail=2;B.left=0;return result(t,`${esc(t.name)} part en prison`,'Bloqué 2 tours, sauf caution, évasion ou aveux.')}
+if(B.k=='back'){recule(t,4);B.left=0;return result(t,`${esc(t.name)} recule`,`4 cases en arrière, jusqu'à : ${infoC(t.pos)[0]}.`)}
+if(B.k=='taule'){auTrou(t);B.left=0;return result(t,`${esc(t.name)} part en prison`,'Bloqué 2 tours, sauf caution, évasion ou aveux.')}
 if(B.k=='gage'){const g=B.g;t.gages++;B.left--;B.g=ng();B.re=1;return result(t,'Gage pour '+esc(t.name),g)}
-if(!alc()||t.sober){t.gages++;B.left--;return result(t,'Mini-gage pour '+esc(t.name),MINIS[rnd(MINIS.length)])}
+if(!alc()||t.sober){t.gages++;B.left--;return result(t,'Mini-gage pour '+esc(t.name),tire('minis'))}
 t.sips++;B.got[t.id]=(B.got[t.id]||0)+1;B.left--;beep(500,.1,'triangle',.1);save();if(B.left)bsheet();else result(t,'À la vôtre !',(dr().p?'Petites gorgées':'Gorgées')+' à prendre. '+Object.entries(B.got).map(([i,n])=>by(i).name+' : '+n).join(', '))}
 
 /* roue des gages */
 const RB=()=>{const f=dr().p;return[{k:'g1',n:'1 gorgée',c:'#6e5426',s:1,m:`Bois ${gor(1)}`},{k:'tous',n:'Tout le monde',c:'#2b5876',m:`Tout le monde boit ${gor(1)}`,all:1},{k:'g1',n:'3 gorgées',c:'#a8421c',s:f?2:3,m:`Bois ${gor(f?2:3)}`},{k:'eau',n:"Verre d'eau",c:'#25605f',m:"Bois un grand verre d'eau"},{k:'cul',n:'Cul sec',c:'#872843',s:4,m:'Cul sec ! Finis ton verre. Si c\'est un alcool fort, juste un fond'},{k:'don',n:'Tu distribues',c:'#2f5e3c',m:`Retournement : c'est toi qui donnes ${gor(2)}`},{k:'g1',n:'2 gorgées',c:'#5b2f63',s:f?1:2,m:`Bois ${gor(f?1:2)}`},{k:'rien',n:'Rien du tout',c:'#43474d',m:"Tu t'en sors bien : rien à boire"}].map(x=>f&&x.s?{...x,n:x.k=='cul'?x.n:x.s+(x.s>1?' petites':' petite')}:x)};
 const RS=[{k:'gage',n:'Gage',c:'#a8421c'},{k:'verite',n:'Vérité',c:'#2b5876'},{k:'malaise',n:'Malaise',c:'#872843'},{k:'choix',n:'Tu préfères',c:'#6e5426'},{k:'tel',n:'Téléphone',c:'#25605f'},{k:'duo',n:'En duo',c:'#5b2f63'},{k:'tous',n:'Le groupe',c:'#2f5e3c'},{k:'malaise',n:'Gros malaise',c:'#7a2a20'}];
 function roue(v){B.b=+v;open(`<h2 class="c">${esc(B.t.name)} tourne la roue</h2>${wheel((B.b?RB():RS).map(t=>({w:1,c:t.c,t})),'Lancer',null,'gspin')}`)}
-const carte=k=>{const o=P().filter(q=>q!=B.t),l=k=='gage'?GAGES:SOFT[k=='tous'?'groupe':k];let x;do x=l[rnd(l.length)];while(x==B.c&&l.length>1);B.c=x;return x.replace(/\{X\}/g,o[rnd(o.length)].name)};
+const carte=k=>{const o=P().filter(q=>q!=B.t),l=pool(k=='gage'?'gages':k=='tous'?'groupe':k);let x;do x=l[rnd(l.length)];while(x==B.c&&l.length>1);B.c=x;return x.replace(/\{X\}/g,o[rnd(o.length)].name)};
 function gland(x){const t=B.t,z=x.t;if(B.b){if(z.s)t.sips+=z.s;if(z.all)P().forEach(q=>{if(!q.sober)q.sips++});return result(t,z.n,z.m)}t.gages++;B.z=z;B.re=1;soft()}
 function soft(){save();open(`<div style="width:110px;margin:auto">${av(B.t)}</div><h2 class="c">${esc(B.t.name)} : ${B.z.n}</h2><div class="card hi c"><p class="f" style="font-size:23px">${esc(carte(B.z.k))}</p></div>${B.re?'<button class="btn w s" data-a="autre">Joker : une autre carte</button>':''}<button class="btn" data-a="close">C'est fait</button>`)}
 
@@ -333,7 +403,7 @@ function soft(){save();open(`<div style="width:110px;margin:auto">${av(B.t)}</di
 const W=300,H=380;let E=null;
 function edit(id){E={p:by(id),src:null,st:'',z:1,x:0,y:0};open(`<div id="pv">${av(E.p)}</div><div id="ph" class="stack" style="gap:6px"></div>
 <div><label for="nm" style="font-weight:600;display:block;margin-bottom:6px">Prénom</label><input type="text" id="nm" maxlength="14" autocomplete="off" value="${/^Joueur \d+$/.test(E.p.name)?'':esc(E.p.name)}" placeholder="${esc(E.p.name)}"></div>
-<div class="opt">Ne boit pas ce soir ${seg('sober',E.p.sober,[[1,'Oui'],[0,'Non']])}</div>
+${alc()?`<div class="opt">Ne boit pas ce soir ${seg('sober',E.p.sober,[[1,'Oui'],[0,'Non']])}</div>`:''}
 <button class="btn" data-a="okedit" id="okb">C'est bon</button>${S.n>2?'<button class="link" data-a="del">Retirer ce joueur</button>':''}`);ph();Decoupe.prepare().catch(()=>{})}
 const pic=(t,c,cap)=>`<label class="${c}" style="text-align:center">${t}<input type="file" accept="image/*" ${cap?'capture="environment"':''} hidden></label>`;
 function ph(){const e=$('#ph');if(!e)return;$('#pv').style.display=E.st=='man'?'none':'';
@@ -355,21 +425,70 @@ function zoom(z){z=Math.max(1,Math.min(6,z));E.x*=z/E.z;E.y*=z/E.z;E.z=z}
 const inDuel=()=>S.duel&&S.duel.st=='quiz';
 function del(){const i=E.p.id;if(inDuel())return toast("Finis d'abord le jeu en cours");S.pl.splice(i,1);S.pl.push(blank(MAX-1));S.pl.forEach((p,k)=>{p.id=k;p.col=COL[k];if(/^Joueur \d+$/.test(p.name))p.name='Joueur '+(k+1)});S.n--;S.duel=null;if(S.turn>i)S.turn--;S.turn%=S.n;S.fin=S.fin.filter(x=>x!=i).map(x=>x-(x>i));S.ally=S.ally.filter(x=>x.a!=i&&x.b!=i).map(x=>({...x,a:x.a-(x.a>i),b:x.b-(x.b>i)}));E=null;close();save();draw()}
 
+/* ---------- Edit : tester, cartes, plateau, partager ---------- */
+let ET='tester',EL='gages',CE=null,EC=null;
+function essai(f){if(!test)test=JSON.stringify(S);close();if(S.n<3)S.n=3;S.fin=[];S.stop=0;S.pl.forEach(p=>{if(p.pos>=END)p.pos=0});f()}
+function finTest(){if(!test)return;S=JSON.parse(test);test=null;busy=false;clearInterval(timer);close();go('edit')}
+const duelT=o=>({st:'quiz',p:0,th:0,c:'',res:1,won:[0],lost:[],stars:[],snap:null,w:[],q:[],e:null,...o});
+const essaiCase=i=>essai(()=>{const p=by(0);p.pos=i;p.tr=[];p.jail=0;p.st=Math.max(p.st,3);if(i==END)S.fin=[0];S.duel=duelT({ph:'ev',q:[kind(i)]});go('rank')});
+function editV(){const t=(k,n)=>`<button data-a="et" data-v="${k}" role="tab" aria-selected="${ET==k}">${n}</button>`,mod=Object.keys(ED.cells).length+Object.values(ED.listes).reduce((a,l)=>a+(l.add||[]).length+(l.del||[]).length,0);let b='';
+if(ET=='tester')b=`<div class="card stack"><h3>Tester un jeu</h3><div class="g3">${T.map((q,i)=>`<button data-a="tJeu" data-v="${i}">${ico(q.k,'style="width:32px"')}${q.n}</button>`).join('')}</div></div>
+<div class="card stack" style="margin-top:12px"><h3>Tester une case</h3><p class="nt">Avec son animation. Les joueurs et les scores ne bougent pas.</p><div class="g3">${Object.keys(CASE).filter(k=>k!='depart').map(k=>{const i=CASES.findIndex((_,j)=>kind(j)==k);return i<0?'':`<button data-a="tCase" data-v="${i}"><svg viewBox="-34 -34 68 68" aria-hidden="true">${dessin(k)}</svg>${esc(k=='bar'&&!alc()?'Bar à jus':CASE[k][0])}</button>`}).join('')}</div></div>
+<div class="card stack" style="margin-top:12px"><h3>Tester le reste</h3><button class="btn w s" data-a="tDes">Lancer les dés et choisir une route</button><button class="btn w s" data-a="tPrison">Un tour en prison</button><button class="btn w s" data-a="tRoue">La roue des gages</button><button class="btn w s" data-a="tShop">La boutique avec 20 étoiles</button></div>`;
+if(ET=='cartes'){const l=liste(EL),n=(ED.listes[EL]||{}).add||[];b=`<label for="lk" style="font-weight:600;display:block;margin-bottom:6px">Quelles cartes ?</label><select id="lk">${Object.keys(NL).map(k=>`<option value="${k}" ${k==EL?'selected':''}>${NL[k]} (${liste(k).length})</option>`).join('')}</select>
+<button class="btn" style="margin-top:12px" data-a="carteE" data-v="-1">Ajouter une carte</button><div class="card" style="margin-top:12px;padding-block:4px"><p class="nt" style="padding:10px 2px">Touche une carte pour la modifier ou la supprimer.${n.length?' Les tiennes sont en jaune.':''}</p>${[...l].reverse().map((x,i)=>`<button class="crt${n.includes(x)?' neuf':''}" data-a="carteE" data-v="${l.length-1-i}">${esc(x.replace(/\|/g,', '))}</button>`).join('')}</div>${ED.listes[EL]?'<button class="link" style="display:block;margin:8px auto" data-a="carteRaz">Remettre ces cartes comme au départ</button>':''}`}
+if(ET=='plateau')b=`<p class="c nt">Touche une case pour changer son type, son nom, son texte ou sa photo.</p><div id="bd" style="margin-top:10px"></div>${Object.keys(ED.cells).length?'<button class="link" style="display:block;margin:10px auto" data-a="caseRazT">Remettre tout le plateau comme au départ</button>':''}`;
+if(ET=='partager')b=`<div class="card stack"><h3>Tes modifications</h3><p>${mod?`${mod} modification${mod>1?'s':''} sur ce téléphone.`:"Rien de modifié pour l'instant."} Elles ne sont visibles que chez toi.</p><p class="nt">Copie-les et colle-les à Claude pour les mettre dans le jeu de tout le monde, ou envoie-les à un ami qui les chargera ici. Les photos ne sont pas copiées.</p><textarea id="ex" readonly aria-label="Modifications à copier">${esc(exporte())}</textarea><button class="btn" data-a="copie" ${mod?'':'disabled'}>Copier</button></div>
+<div class="card stack" style="margin-top:12px"><h3>Charger celles d'un ami</h3><textarea id="im" aria-label="Modifications à charger" placeholder="Colle ici le texte reçu"></textarea><button class="btn w" data-a="importe">Charger</button></div>`;
+return`<div class="top"><button class="link" data-a="home">Menu</button></div><h2 class="c">Edit</h2><div class="tabs" role="tablist">${t('tester','Tester')+t('cartes','Cartes')+t('plateau','Plateau')+t('partager','Partager')}</div>${b}`}
+const poserEdit=()=>{Plateau.monter($('#bd'),{tuile,tap:caseE,centre:0});Plateau.tetes([],av,-1)};
+/* cartes */
+function carteE(v){const l=liste(EL);EC=+v<0?null:l[+v];const p=(EC||'').split('|');open(`<h2>${EC?'Modifier':'Ajouter'} : ${NL[EL]}</h2>${EL=='interdit'?`<label>Mot à faire deviner<input type="text" class="ci" maxlength="40" value="${esc(p[0]||'')}"></label>${[1,2,3,4].map(i=>`<label>Mot interdit ${i}<input type="text" class="ci" maxlength="40" value="${esc(p[i]||'')}"></label>`).join('')}`:`<label>Texte de la carte<textarea class="ci" maxlength="240">${esc(EC||'')}</textarea></label>${['malaise','choix','tel','duo','groupe','verite'].includes(EL)?'<p class="nt">Écris {X} pour mettre le prénom d\'un joueur au hasard.</p>':EL=='cinq'?'<p class="nt">Commence par « 3 », par exemple : 3 choses qui brûlent.</p>':''}`}<button class="btn" data-a="carteOk">Enregistrer</button>${EC?'<button class="btn w" data-a="carteX">Supprimer cette carte</button>':''}<button class="link" data-a="close">Annuler</button>`)}
+const retire=x=>{const e=ED.listes[EL]=ED.listes[EL]||{};e.add=e.add||[];e.del=e.del||[];if(e.add.includes(x))e.add=e.add.filter(y=>y!=x);else e.del.push(x);return e};
+function carteOk(){const f=[...sh.querySelectorAll('.ci')].map(e=>e.value.replace(/[|\n]+/g,' ').trim());if(f.some(x=>!x))return toast('Remplis tous les champs');const x=f.join('|');if(x==EC)return A.close();if(liste(EL).includes(x))return toast('Cette carte existe déjà');const e=EC?retire(EC):(ED.listes[EL]=ED.listes[EL]||{});e.add=[...(e.add||[]),x];if(saveED()){close();draw();toast('Carte enregistrée')}}
+/* cases */
+const caseE=i=>{const e=ED.cells[i]||{};CE={i,k:kind(i),n:e.n||'',t:e.t||'',img:e.img||'',st:e.st||0,mv:e.mv||0};caseSheet()};
+const lireCase=()=>{const g=q=>sh.querySelector(q);if(g('#cn'))CE.n=g('#cn').value.trim();if(g('#ct'))CE.t=g('#ct').value.trim();['st','mv'].forEach(k=>{if(g('#c'+k))CE[k]=+g('#c'+k).value})};
+function caseSheet(){const c=CE,fixe=c.i==END||c.i==0,num=(k,a,b,f)=>`<select id="c${k}">${[...Array(b-a+1)].map((_,j)=>j+a).reverse().map(n=>`<option value="${n}" ${n==c[k]?'selected':''}>${f(n)}</option>`).join('')}</select>`;
+open(`<div style="display:flex;gap:14px;align-items:center">${c.img?`<img src="${c.img}" alt="" style="height:96px;max-width:96px;object-fit:contain">`:`<svg viewBox="-34 -34 68 68" style="width:84px;flex:none" aria-hidden="true">${dessin(c.k)}</svg>`}<div><h2>${esc(c.n||CASE[c.k][0])}</h2><p class="nt">${esc(CASE[c.k][1])}</p></div></div>
+${fixe?'':`<label>Type de case<select id="ck">${Object.keys(CASE).filter(k=>k!='depart'&&k!='arrivee').map(k=>`<option value="${k}" ${k==c.k?'selected':''}>${k=='perso'?'Ma case (je choisis tout)':CASE[k][0]}</option>`).join('')}</select></label>`}
+<label>Nom sur le plateau<input type="text" id="cn" maxlength="12" autocomplete="off" value="${esc(c.n)}" placeholder="${esc(CASE[c.k][0])}"></label>
+<label>${c.k=='perso'?'Ce qui se passe':'Texte à afficher (facultatif)'}<textarea id="ct" maxlength="200">${esc(c.t)}</textarea></label>
+${c.k=='perso'?`<div class="g2"><label>Étoiles${num('st',-5,5,n=>n>0?'+'+n+' ★':n+' ★')}</label><label>Déplacement${num('mv',-6,6,n=>n>0?'+'+n+' cases':n+' cases')}</label></div>`:''}
+<label class="btn w s" style="text-align:center">${c.img?'Changer la photo':'Mettre une photo'}<input type="file" accept="image/*" hidden></label>${c.img?'<button class="link" data-a="caseImgX">Enlever la photo</button>':''}<p id="cw" class="c nt" role="status"></p>
+<button class="btn" data-a="caseOk">Enregistrer</button><button class="btn w s" data-a="caseT">Enregistrer et tester</button>${ED.cells[c.i]?'<button class="link" data-a="caseRaz">Remettre la case d\'origine</button>':''}<button class="link" data-a="caseAnn">Annuler</button>`)}
+function photoCase(f){if(!f||!CE)return;lireCase();const me=CE,u=URL.createObjectURL(f),i=new Image,w=$('#cw');if(w)w.textContent='Je découpe la tête, ça peut prendre une minute la première fois…';sh.querySelectorAll('.btn').forEach(b=>b.disabled=true);i.onerror=()=>{toast("Cette image ne s'ouvre pas");if(CE==me)caseSheet()};
+i.onload=async()=>{const k=Math.min(1,1280/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=i.naturalWidth*k;c.height=i.naturalHeight*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);let o=null;try{o=await Promise.race([Decoupe.head(c),new Promise((_,n)=>setTimeout(()=>n(Error('délai')),90000))])}catch(e){}
+if(!o){const s=Math.min(c.width,c.height);o=Decoupe.fin(c,(c.width-s)/2,(c.height-s)/2,s,s);toast('Pas de visage trouvé : je garde la photo entière')}me.img=o;if(CE==me)caseSheet()};i.src=u}
+function caseOk(){lireCase();const{i,...c}=CE,o={};if(c.k!=CASES[i].k)o.k=c.k;if(c.n)o.n=c.n;if(c.t)o.t=c.t;if(c.img)o.img=c.img;if(c.k=='perso'){o.st=c.st;o.mv=c.mv}const av0=ED.cells[i];if(Object.keys(o).length)ED.cells[i]=o;else delete ED.cells[i];if(!saveED()){if(av0)ED.cells[i]=av0;else delete ED.cells[i];return 0}CE=null;close();draw();toast('Case enregistrée');return 1}
+/* partage */
+const exporte=()=>JSON.stringify({jeu:'mydrinkquizz',cells:Object.fromEntries(Object.entries(ED.cells).map(([i,{img,...c}])=>[i,c]).filter(([,c])=>Object.keys(c).length)),listes:ED.listes});
+function importe(){let o;try{o=JSON.parse($('#im').value.trim())}catch(e){}if(!o||o.jeu!='mydrinkquizz')return toast("Ce texte n'est pas une sauvegarde du jeu");const tx=l=>(Array.isArray(l)?l:[]).filter(x=>typeof x=='string').map(x=>x.slice(0,300));
+Object.entries(o.cells||{}).forEach(([i,c])=>{if(!CASES[i]||!c)return;const n={img:(ED.cells[i]||{}).img};if(c.k&&CASE[c.k]&&+i&&+i!=END&&c.k!='arrivee'&&c.k!='depart')n.k=c.k;if(c.n)n.n=String(c.n).slice(0,12);if(c.t)n.t=String(c.t).slice(0,200);['st','mv'].forEach(k=>{if(c[k])n[k]=Math.max(-6,Math.min(6,Math.round(+c[k])||0))});if(!n.img)delete n.img;ED.cells[i]=n});
+Object.entries(o.listes||{}).forEach(([k,l])=>{if(!BASE[k]||!l)return;const e=ED.listes[k]||{};ED.listes[k]={add:[...new Set([...(e.add||[]),...tx(l.add)])].filter(x=>k!='interdit'||x.split('|').length==5),del:[...new Set([...(e.del||[]),...tx(l.del)])]}});if(saveED()){draw();toast('Modifications chargées')}}
+const EA={edition:()=>go('edit'),et(v){ET=v;draw();scrollTo(0,0)},finTest,
+tJeu:v=>essai(()=>{S.duel={st:'theme',p:0,th:+v};by(0).jail=0;begin()}),tCase:v=>essaiCase(+v),tDes:()=>essai(()=>{const p=by(0);p.pos=3;p.tr=[];p.jail=0;S.duel=duelT({ph:'de'});go('rank')}),
+tPrison:()=>essai(()=>{const p=by(0);p.pos=CASES.findIndex((_,i)=>kind(i)=='prison');if(p.pos<0)p.pos=0;p.jail=2;p.st=Math.max(1,p.st);S.duel={st:'theme',p:0,th:null};go('theme')}),
+tRoue:()=>essai(()=>{by(0).st=20;S.who=0;go('shop');buy('roue')}),tShop:()=>essai(()=>{by(0).st=20;S.who=0;go('shop')}),
+carteE,carteOk,carteX(){retire(EC);if(saveED()){close();draw();toast('Carte supprimée')}},carteRaz(){open(`<h2>Remettre les cartes d'origine ?</h2><p>${NL[EL]} : tes ajouts et tes suppressions seront perdus.</p><button class="btn" data-a="carteRazOk">Remettre comme au départ</button><button class="btn w" data-a="close">Annuler</button>`)},carteRazOk(){delete ED.listes[EL];saveED();close();draw()},
+caseOk,caseT(){const i=CE.i;if(caseOk())essaiCase(i)},caseImgX(){lireCase();CE.img='';caseSheet()},caseAnn(){CE=null;close()},caseRaz(){delete ED.cells[CE.i];CE=null;saveED();close();draw()},caseRazT(){open('<h2>Remettre le plateau d\'origine ?</h2><p>Les types, noms, textes et photos des cases seront perdus.</p><button class="btn" data-a="caseRazOk">Remettre comme au départ</button><button class="btn w" data-a="close">Annuler</button>')},caseRazOk(){ED.cells={};saveED();close();draw()},
+copie(){const e=$('#ex');const ok=()=>toast('Copié');const non=()=>{e.focus();e.select();try{document.execCommand('copy')?ok():toast('Sélectionne le texte et copie-le')}catch(x){toast('Sélectionne le texte et copie-le')}};navigator.clipboard?navigator.clipboard.writeText(e.value).then(ok,non):non()},importe};
+
 /* actions */
-const A={home:()=>go('home'),rank:()=>go('rank'),add(){if(S.n>=MAX)return;S.n++;if(S.duel&&!inDuel())S.duel=null;save();draw();edit(S.n-1)},del,oval,
-play(){const d=S.duel;d&&d.p<S.n?go(d.st=='quiz'&&['de','ev','fin'].includes(d.ph)?'rank':d.st):fresh()},stop(){S.stop=1;S.duel=null;win();go('rank')},de(){S.duel.ph='de';S.duel.snap=null;go('rank')},roll,evo:evOpen,evok,refus(){S.duel.e.mv=-3;evok()},paie(){pay(cur(),1);evok()},videur,mise,depot,caution(){const p=cur();if(rich(p)){pay(p,1);libre(1,'Caution payée')}},evade,aveux,libre:v=>libre(!!v),case(v){const c=CASE[ROUTE[v]];toast(c[0]+' : '+c[1])},skip,roue,gspin:()=>spin(gland),autre(){B.re=0;soft()},
+const A={home:()=>test?finTest():go('home'),...EA,rank:()=>go('rank'),add(){if(S.n>=MAX)return;S.n++;if(S.duel&&!inDuel())S.duel=null;save();draw();edit(S.n-1)},del,oval,
+play(){const d=S.duel;d&&d.p<S.n?go(d.st=='quiz'&&['de','ev','fin','marche'].includes(d.ph)?'rank':d.st):fresh()},stop(){S.stop=1;S.duel=null;win();go('rank')},de(){S.duel.ph='de';S.duel.snap=null;go('rank')},roll,evo:evOpen,evok,refus(){S.duel.e.mv=-3;evok()},paie(){pay(cur(),1);evok()},videur,mise,depot,caution(){const p=cur();if(rich(p)){pay(p,1);libre(1,'Caution payée')}},evade,aveux,libre:v=>libre(!!v),alc(v){S.opt.alc=+v;save();draw()},choix(v){choisir(+v)},skip,roue,gspin:()=>spin(gland),autre(){B.re=0;soft()},
 t(v){S.opt.t=+v;left=0;save();draw()},snd(v){S.opt.snd=+v;save();draw();beep(700)},
-spin:()=>spin(landed),begin,next,shop(v){if(v!=null)S.who=+v;S.scr=='shop'?(save(),draw()):go('shop')},buy,ph:phase,res:v=>settle(+v),fix(){settle(!S.duel.res)},word,
+spin:()=>spin(landed),begin,next:()=>test?finTest():next(),shop(v){if(v!=null)S.who=+v;S.scr=='shop'?(save(),draw()):go('shop')},buy,ph:phase,res:v=>settle(+v),fix(){settle(!S.duel.res)},word,
 mv(v){settle(+v!=S.duel.vrai)},bet(v){S.duel.bet=+v;phase('go')},vote(v){S.duel.vote=+v;settle(S.duel.bet==v)},mate(v){S.duel.mate=+v;phase('w1')},
 redraw(){let g;do g=ng();while(g==B.g);B.g=g;B.re=0;bsheet()},tgt:v=>tgt(by(v)),more:()=>bsheet(),
 close(){close();draw()},edit:v=>edit(+v),okedit(){if(E.st=='wait')return toast('Encore un instant, je découpe la tête');const v=$('#nm').value.trim();if(v)E.p.name=v;E=null;close();save();draw()},
 sober(v,el){E.p.sober=+v;press(el);save()},
 reset(){open('<h2>Remettre les scores à zéro ?</h2><p>Les joueurs et leurs visages restent. Le plateau, les étoiles et la partie en cours sont effacés.</p><button class="btn" data-a="doreset">Remettre à zéro</button><button class="btn w" data-a="close">Annuler</button>')},
-doreset(){S.pl.forEach(p=>Object.assign(p,{ok:0,played:0,sips:0,gages:0,st:0,bk:0,sh:0,x2:0,pos:0,jail:0}));S.duel=null;S.turn=0;S.ally=[];S.fin=[];S.stop=0;close();go('home')}};
+doreset(){S.pl.forEach(p=>Object.assign(p,{ok:0,played:0,sips:0,gages:0,st:0,bk:0,sh:0,x2:0,pos:0,jail:0,tr:[]}));S.remi=0;S.duel=null;S.turn=0;S.ally=[];S.fin=[];S.stop=0;close();go('home')}};
 const press=el=>[...el.parentNode.children].forEach(b=>b.setAttribute('aria-pressed',b==el));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&A[b.dataset.a])A[b.dataset.a](b.dataset.v,b)});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='mm')word()});
-document.addEventListener('change',e=>{if(e.target.type=='file'&&E){load(e.target.files[0]);e.target.value=''}});
+document.addEventListener('change',e=>{if(e.target.type=='file'&&CE){photoCase(e.target.files[0]);e.target.value='';return}if(e.target.id=='lk'){EL=e.target.value;draw()}if(e.target.id=='ck'){CE.k=e.target.value;lireCase();caseSheet()}if(e.target.type=='file'&&E){load(e.target.files[0]);e.target.value=''}});
 document.addEventListener('input',e=>{if(e.target.id=='zm'){zoom(+e.target.value);paint()}if(e.target.id=='nm'&&E&&e.target.value.trim()){E.p.name=e.target.value.trim();save()}});
 
 /* démarrage */
@@ -377,8 +496,9 @@ const hot=window.claude&&window.claude.hot;
 const start=d=>{let s=d&&d.pl?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(s&&Array.isArray(s.pl)&&s.opt){if(s.v==1){s.opt={dr:s.opt.alc?'biere':'sans',t:s.opt.t,snd:s.opt.snd};s.pl.forEach(p=>{p.img='';delete p.acc});s.v=2}
 if(s.v==2){s.pl.forEach(p=>{p.st=Math.floor((p.ok||0)/PAL);p.sh=p.x2=0;delete p.bonus});s.opt.t=s.opt.t?1:0;s.duel=null;s.used={};s.v=3}
 if(s.v==3){s.duel=null;s.scr='home';s.turn=0;s.ally=[];s.v=4}
-if(s.v==4){s.pl.forEach(p=>{p.pos=Math.min(END-2,p.pts||0);p.bk=p.jail=0});s.duel=null;s.scr='home';s.fin=[];s.v=5}
-if(s.v==5){while(s.pl.length<MAX)s.pl.push(blank(s.pl.length));s.pl.length=MAX;s.pl.forEach((p,i)=>p.col=COL[i]);S={...neu(),...s}}}draw()};
+if(s.v==4){s.pl.forEach(p=>{p.pos=0;p.bk=p.jail=0});s.duel=null;s.scr='home';s.fin=[];s.v=5}
+if(s.v==5){s.opt={alc:1,t:s.opt.t,snd:s.opt.snd};s.pl.forEach(p=>{p.pos=0;p.jail=0;p.tr=[]});s.duel=null;s.scr='home';s.fin=[];s.stop=0;s.used={};s.v=6}
+if(s.v==6){while(s.pl.length<MAX)s.pl.push(blank(s.pl.length));s.pl.length=MAX;s.pl.forEach((p,i)=>p.col=COL[i]);S={...neu(),...s}}}draw()};
 if(hot&&hot.snapshot)hot.snapshot(()=>S);
 hot&&hot.ready?hot.ready(start):start(hot&&hot.data);
 }
