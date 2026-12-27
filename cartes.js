@@ -342,8 +342,64 @@ Alcool
 Lune
 Liberté`}];
 T.forEach(t=>t.q=t.q.split('\n').map(l=>l.replace(/« /g,'«\u00a0').replace(/ ([»?:!%])/g,'\u00a0$1').split('|')));
-const GAGES=["Parle avec un accent choisi par le groupe jusqu'au prochain duel","Danse 20 secondes sans musique","Imite une personne du groupe jusqu'à ce qu'on la reconnaisse","Chante le refrain d'une chanson choisie par le groupe","Fais 10 squats en comptant dans une autre langue","Raconte ta pire honte en une minute","Fais le serveur : ressers les boissons du groupe, eau comprise","Parle de toi à la troisième personne jusqu'au prochain duel","Fais un compliment sincère à chaque joueur","Tiens en équilibre sur un pied jusqu'à la fin du prochain tour de roue","Présente la météo comme à la télé pendant 30 secondes","Imite un animal choisi par ton voisin de gauche","Vends ton objet le plus proche au groupe en 30 secondes","Mime un film jusqu'à ce qu'il soit trouvé","Laisse ton voisin de droite te coiffer","Interdiction de dire oui ou non jusqu'au prochain duel","Fais ton plus beau défilé de mode","Raconte une blague : si personne ne rit, raconte-en une autre","Échange un vêtement ou un accessoire avec quelqu'un","Fais un discours de remerciement comme aux Oscars","Commente les gestes du groupe comme un match de foot pendant 30 secondes","Parle en chuchotant jusqu'au prochain duel","Fais une photo de groupe avec la pose de ton choix","Récite l'alphabet à l'envers le plus loin possible"];
-const MINIS=["Fais une grimace et tiens-la 10 secondes","Dis « les chaussettes de l'archiduchesse » trois fois très vite","Fais un tour sur toi-même en applaudissant","Imite un klaxon","Bois un grand verre d'eau","Fais rire quelqu'un en 15 secondes","Tape dans la main de tout le monde","Imite ton visage de dessin animé","Fais un clin d'œil à chaque joueur","Cite cinq fruits en cinq secondes"];
+/* GAGES (humour adulte) puis petits gages pour ceux qui ne boivent pas */
+const GAGES=[
+"Lis le menu d'un kebab avec ta voix la plus sensuelle",
+"Fais un striptease : une chaussette, pas plus, mais avec du talent",
+"Écris et lis ta bio Tinder 100 % honnête",
+"Drague une chaise comme si c'était l'amour de ta vie",
+"Simule une scène de ménage avec ton voisin de droite sur la vaisselle",
+"Laisse un message vocal de rupture très dramatique à ton frigo",
+"Raconte ton pire coup d'un soir ou ton pire râteau, version documentaire animalier",
+"Fais le commentaire sportif du premier baiser de quelqu'un ici",
+"Joue le conseiller conjugal d'un couple imaginaire formé par deux joueurs",
+"Présente ton ex comme une annonce Leboncoin, défauts compris",
+"Fais une démonstration de téléachat pour un préservatif goût raclette",
+"Demande une augmentation à ton voisin de gauche, avec des arguments honteux",
+"Danse collé-serré avec un manche à balai, un coussin ou une bouteille",
+"Lis ton dernier message envoyé comme une réplique de film érotique",
+"Improvise le discours du témoin bourré à un mariage",
+"Explique ce que tu fais dans la vie comme si c'était illégal",
+"Fais une déclaration d'amour à ton foie, avec des excuses",
+"Vends ta voiture, ton vélo ou tes chaussures comme un escroc",
+"Joue l'employé RH qui recadre un joueur pour sa tenue de ce soir",
+"Raconte ta dernière gueule de bois comme un reportage de guerre",
+"Fais ton entrée dans la pièce comme si tu avais couché avec tout le monde",
+"Donne un cours de séduction de 30 secondes au groupe",
+"Appelle le serveur imaginaire et plains-toi du niveau du groupe",
+"Fais le guide touristique de ta chambre, sans rien cacher",
+"Imite le bruit de la personne ici présente quand elle mange un truc trop bon",
+"Joue le patron de boîte louche qui recrute un joueur",
+"Écris le SMS de 3 h du matin que tu n'enverras pas, et lis-le",
+"Fais le politicien pris en flagrant délit : conférence de presse de 30 secondes",
+"Décris ton type de partenaire idéal comme une commande au restaurant",
+"Prends la pose « photo de calendrier des pompiers » pendant 15 secondes",
+"Fais ta demande en mariage au joueur de ton choix, avec un bouchon en guise de bague",
+"Raconte une histoire cochonne en remplaçant chaque mot gênant par « courgette »",
+"Fais la voix off de ce que pense vraiment ton voisin de gauche",
+"Joue l'huissier : saisis un objet à un joueur jusqu'à ton prochain tour",
+"Donne à chaque joueur son nom de star du X",
+"Négocie avec le groupe le prix pour embrasser ton propre bras avec passion",
+"Fais ton testament : qui hérite de quoi dans ce groupe ?",
+"Joue le videur et refuse l'entrée à chaque joueur, avec une raison vexante",
+"Raconte ta soirée d'hier comme si tu parlais à la police",
+"Fais un massage d'épaules à un volontaire, avec commentaires de professionnel"
+];
+const MINIS=[
+"Donne ton nom de star du X",
+"Avoue la dernière dépense que tu caches",
+"Fais ta meilleure phrase de drague lourde à ton voisin",
+"Dis le prénom de ton premier crush",
+"Décris ta dernière nuit en trois mots",
+"Fais un compliment douteux à un joueur",
+"Donne le titre de ton autobiographie non autorisée",
+"Dis ce que tu portes de plus vieux sur toi",
+"Avoue ta chanson honteuse sous la douche",
+"Trinque à l'eau en portant un toast à ton pire ex",
+"Vends-toi en une phrase, comme au marché",
+"Dis la pire excuse que tu as donnée à ton patron"
+];
+[GAGES,MINIS].forEach(l=>l.forEach((x,i)=>l[i]=x.replace(/« /g,'«\u00a0').replace(/ ([»?:!%])/g,'\u00a0$1')));
 
 /* ROUE DES GAGES (boutique, 4 étoiles), version sans boire : une case de la roue = une liste. {X} = un autre joueur au hasard. */
 const SOFT={
