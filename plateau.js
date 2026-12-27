@@ -33,10 +33,11 @@ const DIST=(()=>{const d=CASES.map(()=>99);d[END]=0;let l=[END];while(l.length){
 const spot=(i,k,n)=>{const{x,y}=CASES[i],per=n>9?5:n>4?3:2,z=n>9?25:n>4?31:n>1?40:54,row=k/per|0,inr=Math.min(per,n-row*per),dx=(k%per-(inr-1)/2)*z*.95;return[x+dx-z/2,y-z*1.2+14+(row-(Math.ceil(n/per)-1)*.5)*z*.95,z]};
 const Plateau=(()=>{
 let v,m,gC,gT,gF,gA,z=0,x=0,y=0,tap=null,calme=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,cible=null;
-const lim=()=>{const w=v.clientWidth||390,h=v.clientHeight||500,mn=Math.max(w/LARG,h/HAUT);z=Math.max(mn,Math.min(2,z));x=Math.min(0,Math.max(w-LARG*z,x));y=Math.min(0,Math.max(h-HAUT*z,y))};
+let mR=0,mB=0;const dim=()=>[(v.clientWidth||390)-mR,(v.clientHeight||500)-mB],mini=()=>{const[w,h]=dim();return Math.min(w/LARG,h/HAUT)},cale=(p,a,l)=>l<=a?(a-l)/2:Math.min(0,Math.max(a-l,p));
+const lim=()=>{const[w,h]=dim();z=Math.max(mini(),Math.min(2,z));x=cale(x,w,LARG*z);y=cale(y,h,HAUT*z)};
 const pose=g=>{lim();m.classList.toggle('glisse',!!g&&!calme());m.style.transform=`translate(${x}px,${y}px) scale(${z})`};
-const zoom=(k,cx,cy,g)=>{const w=v.clientWidth,h=v.clientHeight;cx=cx??w/2;cy=cy??h/2;const a=z;z*=k;const mn=Math.max(w/LARG,h/HAUT);z=Math.max(mn,Math.min(2,z));x=cx-(cx-x)*z/a;y=cy-(cy-y)*z/a;pose(g)};
-const voir=(i,k,g=1)=>{if(!v||!v.clientWidth)return;const c=CASES[i];cible=i;if(k)z=k;lim();x=v.clientWidth/2-c.x*z;y=v.clientHeight/2-c.y*z;pose(g)};
+const zoom=(k,cx,cy,g)=>{const[w,h]=dim();cx=cx??w/2;cy=cy??h/2;const a=z;z=Math.max(mini(),Math.min(2,z*k));x=cx-(cx-x)*z/a;y=cy-(cy-y)*z/a;pose(g)};
+const voir=(i,k,g=1)=>{if(!v||!v.clientWidth)return;const c=CASES[i];cible=i;if(k)z=k;lim();const[w,h]=dim();x=w/2-c.x*z;y=h/2-c.y*z;pose(g)};
 function init(){v=document.createElement('div');v.className='vue';v.innerHTML=`<div class="monde"><img src="ville.webp?v=2" width="${LARG}" height="${HAUT}" alt="" draggable="false"><svg viewBox="0 0 ${LARG} ${HAUT}" width="${LARG}" height="${HAUT}"><g id="gC"></g><g id="gA"></g><g id="gT"></g><g id="gF"></g></svg></div><div class="zz"><button data-z="1.4" aria-label="Zoomer">+</button><button data-z=".7" aria-label="Dézoomer">−</button><button data-z="0" aria-label="Voir toute la ville"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.500"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>`;
 m=v.firstChild;[gC,gA,gT,gF]=['gC','gA','gT','gF'].map(i=>v.querySelector('#'+i));
 const pt=new Map();let d0=0,bouge=0,t0=0;const pos=e=>{const r=v.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]},dd=()=>{const[a,b]=[...pt.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])};
@@ -47,11 +48,11 @@ v.addEventListener('wheel',e=>{e.preventDefault();const[a,b]=pos(e);zoom(e.delta
 v.querySelector('.zz').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.z;if(k)zoom(k,null,null,1);else{z=0;pose(1)}}}
 return{
 /* pose le plateau (gardé en mémoire) dans la page */
-monter(hote,o){if(!v)init();tap=o.tap;if(v.parentNode!=hote)hote.replaceChildren(v);gC.innerHTML=CASES.map((c,i)=>o.tuile(i,c)).join('');gA.innerHTML='';gF.innerHTML='';if(!z){z=.72;if(o.centre!=null)voir(o.centre,0,0)}pose()},
+monter(hote,o){if(!v)init();tap=o.tap;if(v.parentNode!=hote)hote.replaceChildren(v);gC.innerHTML=CASES.map((c,i)=>o.tuile(i,c)).join('');gA.innerHTML='';gF.innerHTML='';if(!z){z=v.clientWidth>700?1:.72;if(o.centre!=null)voir(o.centre,0,0)}pose()},
 tetes(pl,av,act,cel){const at={};pl.forEach(p=>(at[p.pos]=at[p.pos]||[]).push(p));gT.innerHTML=[...pl].sort((a,b)=>CASES[a.pos].y-CASES[b.pos].y||(a.id===act)-(b.id===act)).map(p=>{const l=at[p.pos],[a,b,s]=spot(p.pos,l.indexOf(p),l.length);return`<g class="tok" id="tk${p.id}" style="transform:translate(${a}px,${b}px)"><g class="veh"></g><g class="saut"><ellipse cx="${s/2}" cy="${s*1.17}" rx="${s*.36}" ry="${s*.1}" fill="#000" opacity=".5"/>${p.id===act?`<circle class="halo" cx="${s/2}" cy="${s*.62}" r="${s*.72}" fill="none" stroke="#ff5b22" stroke-width="5"/>`:''}${av(p,`width="${s}" height="${s*1.2}" style="width:${s}px;height:${s*1.2}px"`)}${p.jail?`<g stroke="#c7c9cc" stroke-width="${s*.07}"><path d="M${s*.12} 0V${s*1.2}M${s*.37} 0V${s*1.2}M${s*.63} 0V${s*1.2}M${s*.88} 0V${s*1.2}M${s*.03} ${s*.05}H${s*.97}M${s*.03} ${s*1.15}H${s*.97}"/></g>`:''}</g></g>`}).join('')},
 pas(id,i,veh){const e=gT.querySelector('#tk'+id);if(!e)return;const[a,b]=spot(i,0,1);gT.append(e);e.style.transform=`translate(${a}px,${b}px)`;e.querySelector('.veh').innerHTML=veh?`<g transform="translate(27 62) scale(1.25)">${VEH[veh]}</g>`:'';const s=e.querySelector('.saut');s.classList.remove('hop2');void s.getBoundingClientRect();s.classList.add('hop2')},
 fleches(l){gA.innerHTML=l.map(i=>{const c=CASES[i];return`<g transform="translate(${c.x} ${c.y})"><circle class="cible" r="44" fill="#ff5b2255" stroke="#ff5b22" stroke-width="6"/></g>`}).join('')},
-voir,zoom,vue:()=>z,
+voir,zoom,vue:()=>z,marge(a,b){mR=a;mB=b},
 /* animation d'une case */
 fx(k,i,o,fini){const c=CASES[i],R=(a,b)=>a+Math.random()*(b-a),pic=l=>l[Math.random()*l.length|0];if(calme())return fini();let h='',dur=1500;
 const P=(n,f,mode='gerbe')=>{for(let j=0;j<n;j++){const a=mode=='gerbe'?R(0,6.28):0,d=R(60,130),dx=mode=='gerbe'?Math.cos(a)*d:mode=='monte'?R(-45,45):R(-70,70),dy=mode=='gerbe'?Math.sin(a)*d-20:mode=='monte'?-R(80,170):R(50,130),x0=mode=='gerbe'?0:R(-32,32);h+=`<g transform="translate(${c.x+x0} ${c.y-(mode=='tombe'?60:10)})"><g class="part" style="--a:${dx}px;--b:${dy}px;--r:${R(-300,300)}deg;animation-delay:${R(0,.45)}s">${f(j)}</g></g>`}},

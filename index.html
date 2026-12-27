@@ -159,6 +159,18 @@ body.tab{font-size:20px}.tab .tourD,.tab .tourG{min-width:0}.tab #app{max-width:
 .tab .rk .vue{height:calc(100vh - 200px);height:calc(100dvh - 200px);min-height:420px}.tab .rk .dock{position:static;margin-top:14px}.tab .rk .dock .row{flex-direction:column;align-items:stretch}
 .tab .wheel{width:min(100%,calc(100vh - 350px),620px);margin-top:14px}.tab .etroit{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;max-width:1160px;align-items:start}.tab .etroit .who{flex-direction:column;text-align:center;margin:0}.tab .etroit .card{padding:20px 26px}.tab .etroit .stack{gap:14px}.tab .turn{justify-content:start;margin:20px 0}.tab .deux>.tourG{order:-1;grid-row:span 2}.tab .deux>.stack{grid-column:2}
 .tab .offres{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}.tab .offres .offer:nth-child(2){border:0;padding-top:0}}
+/* tablette : plateau plein écran et petite fenêtre en bas à droite */
+.clb{display:none}
+.plein #bd{position:fixed;inset:0;margin:0;border:0;border-radius:0;z-index:1}.plein #bd .vue,.plein .rk #bd .vue{height:100%;min-height:0;background:#10161f}.plein .monde::before{content:"";position:absolute;inset:-2px;z-index:1;pointer-events:none;box-shadow:inset 0 0 60px 34px #10161f}.plein .monde>svg{z-index:2}
+.plein .rk{display:block!important}.plein .tete:not(.fini){display:none}.plein .tete.fini{display:block;position:fixed;z-index:4;left:20px;bottom:20px;width:min(520px,calc(100vw - 420px));background:#131416f2;border:1px solid var(--line);border-radius:6px;padding:18px 18px 0}.plein .tete.fini .nt{display:none}
+.plein .top{position:fixed;z-index:4;left:16px;top:16px;margin:0;gap:10px}.plein .top .link{background:#131416e0;border:1px solid #6b7078;border-radius:4px;padding:10px 20px;min-height:56px;text-decoration:none}
+.plein .tst{position:fixed;left:0;right:0;top:0;margin:0;z-index:5}.plein .tst~.top{top:76px}.plein .tst~.rk .zz{top:76px}
+.plein .rk .rkS{display:block;position:fixed;z-index:3;right:16px;bottom:16px;top:auto;width:350px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;background:#131416ee;border:1px solid var(--line);border-radius:8px;padding:12px;box-shadow:0 8px 30px #000}
+.plein .rkS .dock{position:static;margin:0;border:0;padding:4px;background:none;box-shadow:none}.plein .rkS .dock .row{flex-direction:row;align-items:center}.plein .rkS .des svg{width:58px}.plein .rkS .btn{font-size:21px;min-height:60px;padding:12px}
+.plein .clb{display:block;margin:4px auto 0;min-height:44px;font-size:17px}.plein .cls{display:none}.plein .cls.on{display:block}.plein .cls h3{display:none}.plein .cls .card{padding:0 6px;border:0;background:none}
+.plein .sol{grid-template-columns:22px 40px 1fr auto;gap:8px;padding:8px 0;font-size:18px}.plein .sol small{font-size:14px!important}
+.plein .zz{top:16px;right:16px;grid-auto-flow:column}
+@media (orientation:portrait){.plein .tete.fini{left:20px;right:20px;width:auto;top:90px;bottom:auto}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -169,7 +181,7 @@ body.tab{font-size:20px}.tab .tourD,.tab .tourG{min-width:0}.tab #app{max-width:
 <script src="cartes.js"></script>
 <script src="famille.js"></script>
 <script src="route.js"></script>
-<script src="plateau.js?v=3"></script>
+<script src="plateau.js?v=4"></script>
 <script src="decoupe.js"></script>
 <script>
 {
@@ -257,11 +269,11 @@ else if(t.k=='mouton')b=d.ph=='card'?sec('Avec qui es-tu connecté ?')+heads('ma
 return back()+strip()+pact(p)+`<div class="bl etroit"><div class="who" style="margin-top:10px"><div class="${done?(w?'hop':'sad'):'bob'}">${av(act)}</div><div><p style="font-weight:600">${esc(nomT(t))}</p><h2 aria-live="polite">${H}</h2></div></div><div class="card stack">${b}</div></div>`},
 
 rank(){const d=S.duel,l=ordre(),ph=d&&d.st=='quiz'?d.ph:'',ov=over(),p=d&&cur();
-return back()+(ov?`<h2 class="c">Partie terminée</h2><div class="pod">${[l[1],l[0],l[2]].filter(Boolean).map(q=>`<div>${av(q)}<div class="blk" style="padding-bottom:${[44,24,8][l.indexOf(q)]}px"><b>${l.indexOf(q)?l.indexOf(q)+1+'e':'1er'}</b>${esc(q.name)}</div></div>`).join('')}</div>`:`<h2 class="c">Le plateau</h2>`)+`<p class="c nt" style="margin-top:4px">Glisse et zoome avec deux doigts. Touche une case pour voir ce qu'elle fait.</p>
+return back()+`<div class="bl tete${ov?' fini':''}">`+(ov?`<h2 class="c">Partie terminée</h2><div class="pod">${[l[1],l[0],l[2]].filter(Boolean).map(q=>`<div>${av(q)}<div class="blk" style="padding-bottom:${[44,24,8][l.indexOf(q)]}px"><b>${l.indexOf(q)?l.indexOf(q)+1+'e':'1er'}</b>${esc(q.name)}</div></div>`).join('')}</div>`:`<h2 class="c">Le plateau</h2>`)+`<p class="c nt" style="margin-top:4px">Glisse et zoome avec deux doigts. Touche une case pour voir ce qu'elle fait.</p></div>
 <div class="bl rk"><div class="bl"><div id="bd"></div></div>
 <div class="bl rkS"><div class="card dock" id="dock">${dock()}</div>
-<h3 style="margin:22px 0 10px">Classement</h3><div class="card" style="padding-block:6px">${l.map((q,i)=>`<div class="sol"><span>${i+1}</span><div>${av(q)}</div><div><b>${esc(q.name)}</b><small>${q.pos>=END?'Arrivé':q.jail?`En prison, encore ${q.jail} tour${q.jail>1?'s':''}`:`${infoC(q.pos)[0]}, à ${DIST[q.pos]} case${DIST[q.pos]>1?'s':''} de l'arrivée`}${alc()?(q.sips?` · ${gor(q.sips)}`:''):q.gages?` · ${q.gages} gage${q.gages>1?'s':''}`:''}${q.sh?' · bouclier':''}${q.x2?' · dé doublé':''}${pal(q)?` · équipe avec ${esc(by(pal(q).id).name)}`:''}</small></div><div style="text-align:right">${star(q.st)}<small>${q.bk?q.bk+' en banque':''}</small></div></div>`).join('')}</div>
-<p class="c nt" style="margin-top:12px">Une étoile toutes les ${PAL} victoires, plus celles de la route.</p></div></div>`},
+<button class="link clb" data-a="cl" aria-expanded="${clO}">${clO?'Masquer':'Voir'} le classement</button><div class="bl cls${clO?' on':''}"><h3 style="margin:22px 0 10px">Classement</h3><div class="card" style="padding-block:6px">${l.map((q,i)=>`<div class="sol"><span>${i+1}</span><div>${av(q)}</div><div><b>${esc(q.name)}</b><small>${q.pos>=END?'Arrivé':q.jail?`En prison, encore ${q.jail} tour${q.jail>1?'s':''}`:`${infoC(q.pos)[0]}, à ${DIST[q.pos]} case${DIST[q.pos]>1?'s':''} de l'arrivée`}${alc()?(q.sips?` · ${gor(q.sips)}`:''):q.gages?` · ${q.gages} gage${q.gages>1?'s':''}`:''}${q.sh?' · bouclier':''}${q.x2?' · dé doublé':''}${pal(q)?` · équipe avec ${esc(by(pal(q).id).name)}`:''}</small></div><div style="text-align:right">${star(q.st)}<small>${q.bk?q.bk+' en banque':''}</small></div></div>`).join('')}</div>
+<p class="c nt" style="margin-top:12px">Une étoile toutes les ${PAL} victoires, plus celles de la route.</p></div></div></div>`},
 
 edit(){return editV()},
 
@@ -315,15 +327,17 @@ function clock(){clearInterval(timer);const d=S.duel,L=d&&S.scr=='quiz'&&d.ph=='
 const u=()=>{const e=$('#tm'),x=$('#tx');if(!e)return;e.style.width=left/L*100+'%';e.style.background=left<=5&&L>10?'#ff3020':'';x.textContent=late?'Temps écoulé !':Math.ceil(left)+' s'};
 if(!left&&!late)left=L;let sec=Math.ceil(left);u();if(late)return;
 timer=setInterval(()=>{if(document.hidden)return;left-=.1;const c=Math.ceil(left);if(c!=sec){sec=c;if(c<=5&&c>0)beep(660,.06)}if(left<=0){left=0;late=1;clearInterval(timer);[0,.18,.36].forEach(a=>beep(180,.16,'sawtooth',.12,a))}u()},100)}
-const tab=()=>S.opt.tab==null?Math.min(screen.width,screen.height)>=700&&matchMedia('(pointer:coarse)').matches:!!S.opt.tab;
-let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if($('#bd'))Plateau.zoom(1)},150)});
-function draw(){document.body.classList.toggle('tab',tab());if(S.scr!='rank'||!busy)busy=false;let s=S.scr;if(['theme','quiz'].includes(s)&&!S.duel)s=S.scr='home';app.innerHTML=(test?'<div class="tst">Mode test, rien n\'est compté<button data-a="finTest">Quitter</button></div>':'')+V[s]();clock();if(s=='rank'){poser();const d=S.duel;if(d&&d.st=='quiz'&&!busy){if(d.ph=='ev')evOpen();else if(d.ph=='marche')marcher();else if(d.ph=='de')Plateau.voir(cur().pos)}}if(s=='edit'&&ET=='plateau')poserEdit()}
+let clO=false;const tab=()=>S.opt.tab==null?Math.min(screen.width,screen.height)>=700&&matchMedia('(pointer:coarse)').matches:!!S.opt.tab;
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if($('#bd')){if(S.scr=='rank')marges();Plateau.zoom(1)}},150)});
+function draw(){document.body.classList.toggle('tab',tab());document.body.classList.toggle('plein',tab()&&S.scr=='rank');if(S.scr!='rank'||!busy)busy=false;let s=S.scr;if(['theme','quiz'].includes(s)&&!S.duel)s=S.scr='home';app.innerHTML=(test?'<div class="tst">Mode test, rien n\'est compté<button data-a="finTest">Quitter</button></div>':'')+V[s]();clock();if(s=='rank'){poser();const d=S.duel;if(d&&d.st=='quiz'&&!busy){if(d.ph=='ev')evOpen();else if(d.ph=='marche')marcher();else if(d.ph=='de')Plateau.voir(cur().pos)}}if(s=='edit'&&ET=='plateau')poserEdit()}
 
 /* plateau : dés, chemins et déplacements */
 const ordre=()=>P().sort((a,b)=>{const x=S.fin.indexOf(a.id),y=S.fin.indexOf(b.id);return x>=0&&y>=0?x-y:x>=0?-1:y>=0?1:DIST[a.pos]-DIST[b.pos]||rich(b)-rich(a)||a.id-b.id});
 const calme=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const tuile=i=>{const e=ED.cells[i]||{},c=CASES[i],k=kind(i),g=i==END?1.35:1.12;return`<g transform="translate(${c.x} ${c.y})"><ellipse cy="33" rx="36" ry="9" fill="#000" opacity=".45"/><g transform="scale(${g})">${dessin(k)}${e.img?`<rect x="-24" y="-24" width="48" height="48" rx="5" fill="#c9a44a"/><image href="${e.img}" x="-24" y="-30" width="48" height="54" preserveAspectRatio="xMidYMax meet"/>`:''}</g><text y="${i==END?62:51}" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="600" font-size="19" fill="#fff" stroke="#0d0e10" stroke-width="6" paint-order="stroke">${esc(infoC(i)[0])}</text></g>`};
-const poser=()=>{const d=S.duel,h=$('#bd');if(!h)return;Plateau.monter(h,{tuile,tap:i=>{const l=choixDe();if(l&&l.includes(i))return choisir(i);const c=infoC(i);toast(c[0]+' : '+c[1])},centre:d?cur().pos:0});Plateau.tetes(P(),av,d?d.p:-1);if(choixDe())Plateau.fleches(choixDe())};
+/* tablette : place prise par la petite fenêtre, pour garder les têtes visibles */
+const marges=()=>{const e=$('.rkS');if(!document.body.classList.contains('plein')||!e)return Plateau.marge(0,0);const q=innerWidth>innerHeight;Plateau.marge(q?e.offsetWidth+28:0,q?0:Math.min(260,$('#dock').offsetHeight+80))};
+const poser=()=>{const d=S.duel,h=$('#bd');if(!h)return;marges();Plateau.monter(h,{tuile,tap:i=>{const l=choixDe();if(l&&l.includes(i))return choisir(i);const c=infoC(i);toast(c[0]+' : '+c[1])},centre:d?cur().pos:0});Plateau.tetes(P(),av,d?d.p:-1);if(choixDe())Plateau.fleches(choixDe())};
 /* rues possibles si le joueur est arrêté à un carrefour */
 const choixDe=()=>{const d=S.duel;if(!d||d.ph!='marche'||!d.w||!d.w[0])return null;const w=d.w[0],n=CASES[by(w.id).pos].nx;return w.n>0&&n.length>1&&w.c==null?n:null};
 function dock(){const d=S.duel,ph=d&&d.st=='quiz'?d.ph:'',p=d&&cur(),l=choixDe();
@@ -472,7 +486,7 @@ if(ET=='plateau')b=`<p class="c nt">Touche une case pour changer son type, son n
 if(ET=='partager')b=`<div class="card stack"><h3>Tes modifications</h3><p>${mod?`${mod} modification${mod>1?'s':''} sur ce téléphone.`:"Rien de modifié pour l'instant."} Elles ne sont visibles que chez toi.</p><p class="nt">Copie-les et colle-les à Claude pour les mettre dans le jeu de tout le monde, ou envoie-les à un ami qui les chargera ici. Les photos ne sont pas copiées.</p><textarea id="ex" readonly aria-label="Modifications à copier">${esc(exporte())}</textarea><button class="btn" data-a="copie" ${mod?'':'disabled'}>Copier</button></div>
 <div class="card stack" style="margin-top:12px"><h3>Charger celles d'un ami</h3><textarea id="im" aria-label="Modifications à charger" placeholder="Colle ici le texte reçu"></textarea><button class="btn w" data-a="importe">Charger</button></div>`;
 return`<div class="top"><button class="link" data-a="home">Menu</button></div><h2 class="c">Edit</h2><div class="tabs" role="tablist">${t('tester','Tester')+t('cartes','Cartes')+t('plateau','Plateau')+t('partager','Partager')}</div>${b}`}
-const poserEdit=()=>{Plateau.monter($('#bd'),{tuile,tap:caseE,centre:0});Plateau.tetes([],av,-1)};
+const poserEdit=()=>{Plateau.marge(0,0);Plateau.monter($('#bd'),{tuile,tap:caseE,centre:0});Plateau.tetes([],av,-1)};
 /* cartes */
 function carteE(v){const l=liste(EL);EC=+v<0?null:l[+v];const p=(EC||'').split('|');open(`<h2>${EC?'Modifier':'Ajouter'} : ${NL[EL]}</h2>${EL.endsWith('interdit')?`<label>Mot à faire deviner<input type="text" class="ci" maxlength="40" value="${esc(p[0]||'')}"></label>${[1,2,3,4].map(i=>`<label>Mot interdit ${i}<input type="text" class="ci" maxlength="40" value="${esc(p[i]||'')}"></label>`).join('')}`:`<label>Texte de la carte<textarea class="ci" maxlength="240">${esc(EC||'')}</textarea></label>${['malaise','choix','tel','duo','groupe','verite'].includes(EL.replace('fam_',''))?'<p class="nt">Écris {X} pour mettre le prénom d\'un joueur au hasard.</p>':EL.endsWith('cinq')?'<p class="nt">Commence par « 3 », par exemple : 3 choses qui brûlent.</p>':''}`}<button class="btn" data-a="carteOk">Enregistrer</button>${EC?'<button class="btn w" data-a="carteX">Supprimer cette carte</button>':''}<button class="link" data-a="close">Annuler</button>`)}
 const retire=x=>{const e=ED.listes[EL]=ED.listes[EL]||{};e.add=e.add||[];e.del=e.del||[];if(e.add.includes(x))e.add=e.add.filter(y=>y!=x);else e.del.push(x);return e};
@@ -507,7 +521,7 @@ copie(){const e=$('#ex');const ok=()=>toast('Copié');const non=()=>{e.focus();e
 
 /* actions */
 const A={home:()=>test?finTest():go('home'),...EA,rank:()=>go('rank'),add(){if(S.n>=MAX)return;S.n++;if(S.duel&&!inDuel())S.duel=null;save();draw();edit(S.n-1)},del,oval,
-play(){const d=S.duel;d&&d.p<S.n?go(d.st=='quiz'&&['de','ev','fin','marche'].includes(d.ph)?'rank':d.st):fresh()},stop(){S.stop=1;S.duel=null;win();go('rank')},de(){S.duel.ph='de';S.duel.snap=null;go('rank')},roll,evo:evOpen,evok,refus(){S.duel.e.mv=-3;evok()},paie(){pay(cur(),1);evok()},videur,mise,depot,caution(){const p=cur();if(rich(p)){pay(p,1);libre(1,'Caution payée')}},evade,aveux,libre:v=>libre(!!v),tablette(){S.opt.tab=tab()?0:1;save();draw();scrollTo(0,0)},alc(v){S.opt.alc=+v;const d=S.duel;if(d&&d.st=='quiz'){if(['de','marche','fin'].includes(d.ph)||d.ph=='ev'&&!d.e);else if(d.ph=='ev'){d.e=null;d.ph='fin'}else S.duel={st:'theme',p:d.p,th:null}}save();draw()},choix(v){choisir(+v)},skip,roue,gspin:()=>spin(gland),autre(){B.re=0;soft()},
+play(){const d=S.duel;d&&d.p<S.n?go(d.st=='quiz'&&['de','ev','fin','marche'].includes(d.ph)?'rank':d.st):fresh()},stop(){S.stop=1;S.duel=null;win();go('rank')},de(){S.duel.ph='de';S.duel.snap=null;go('rank')},roll,evo:evOpen,evok,refus(){S.duel.e.mv=-3;evok()},paie(){pay(cur(),1);evok()},videur,mise,depot,caution(){const p=cur();if(rich(p)){pay(p,1);libre(1,'Caution payée')}},evade,aveux,libre:v=>libre(!!v),cl(){clO=!clO;draw()},tablette(){S.opt.tab=tab()?0:1;save();draw();scrollTo(0,0)},alc(v){S.opt.alc=+v;const d=S.duel;if(d&&d.st=='quiz'){if(['de','marche','fin'].includes(d.ph)||d.ph=='ev'&&!d.e);else if(d.ph=='ev'){d.e=null;d.ph='fin'}else S.duel={st:'theme',p:d.p,th:null}}save();draw()},choix(v){choisir(+v)},skip,roue,gspin:()=>spin(gland),autre(){B.re=0;soft()},
 t(v){S.opt.t=+v;left=0;save();draw()},snd(v){S.opt.snd=+v;save();draw();beep(700)},
 spin:()=>spin(landed),begin,next:()=>test?finTest():next(),shop(v){if(v!=null)S.who=+v;S.scr=='shop'?(save(),draw()):go('shop')},buy,ph:phase,res:v=>settle(+v),fix(){settle(!S.duel.res)},word,
 mv(v){settle(+v!=S.duel.vrai)},bet(v){S.duel.bet=+v;phase('go')},vote(v){S.duel.vote=+v;settle(S.duel.bet==v)},mate(v){S.duel.mate=+v;phase('w1')},
