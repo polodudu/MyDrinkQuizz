@@ -8,7 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#131416">
-<meta name="claude:search" content="Jeu de quiz de soirée en français, sur un seul téléphone. Chaque joueur se prend en photo et sa tête est détourée, une roue tire les deux camps, une autre le thème, puis chacun répond à des questions à choix multiples. Classement avec les têtes, gorgées selon l'alcool choisi et gages à donner. Style sombre et urbain.">
+<meta name="claude:search" content="Jeu de soirée entre amis en français, sur un seul téléphone. La tête de chaque joueur est détourée, une roue tire les camps, une autre le thème parmi huit épreuves drôles : mime, réponses identiques, mots interdits, mythos, paris. Classement avec parcours, étoiles et boutique de bonus, gorgées selon l'alcool choisi. Style sombre et urbain.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#131416;--panel:#1f2124;--line:#43474d;--txt:#eeebe4;--mut:#b3b0a9;--acc:#ff5b22;--red:#b3301f;--steel:#2b6480;--ok:#2a7d45;--ko:#a8271b;--t:Anton,Impact,"Arial Narrow",sans-serif}
@@ -76,6 +76,18 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
 .ans{display:grid;gap:8px}.ans button{display:flex;align-items:center;gap:12px;text-align:left;min-height:54px;border:1px solid var(--line);border-radius:4px;background:#131416;color:var(--txt);padding:8px 12px;font-weight:600}
 .ans b{flex:none;width:30px;height:30px;border-radius:2px;background:#34373c;display:grid;place-items:center;font:400 16px var(--t)}
 .ans .y{background:var(--ok);border-color:var(--ok);color:#fff}.ans .n{background:var(--ko);border-color:var(--ko);color:#fff}.ans .y b,.ans .n b{background:#0005}.ans .z{opacity:.5}
+/* manches */
+.big{font:400 32px/1.25 var(--t);text-align:center;margin:10px 0;overflow-wrap:anywhere;text-wrap:balance}.big.m{font:600 23px/1.35 Barlow,sans-serif}
+.ban{display:grid;grid-template-columns:1fr 1fr;gap:8px;list-style:none;margin:0 0 4px;padding:0}.ban li{background:#131416;border:1px solid var(--ko);border-radius:3px;padding:8px;text-align:center;font-weight:600;overflow-wrap:anywhere}.ban li::before{content:"✕ ";color:#ff6a52}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo>div{text-align:center;overflow-wrap:anywhere;font-weight:600}.duo .av{width:70px;margin:0 auto 6px}.duo b{display:block;font:400 22px/1.25 var(--t)}
+.nt{color:var(--mut);font-size:15px}
+/* parcours et boutique */
+.lane{padding:12px 0;border-top:1px solid var(--line)}.lane:first-of-type{border:0}
+.lane .hd{display:flex;align-items:baseline;gap:9px}.lane .hd .r{font:400 19px var(--t);color:var(--mut);min-width:20px}.lane .hd b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lane .hd span:last-child{font:400 21px var(--t)}
+.trk{position:relative;height:58px;margin:4px 0 8px}.trk::before{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:#000;border-radius:2px}.trk i{position:absolute;left:0;bottom:0;height:8px;background:var(--acc);border-radius:2px}.trk div{position:absolute;bottom:4px;width:42px}
+.lane .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--mut)}.st{color:#ffc94a;font-weight:600;white-space:nowrap}
+.who2{display:flex;gap:8px;overflow-x:auto;margin:14px -16px;padding:2px 16px 8px}.who2 button{flex:0 0 78px;border:1px solid var(--line);border-radius:4px;background:#131416;padding:8px 4px;font-weight:600;font-size:14px;overflow:hidden}.who2 .av{width:46px;margin:0 auto 5px}.who2 button[aria-pressed=true]{background:#34373c;border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.offer{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}.offer:first-child{border:0;padding-top:0}.offer .btn{width:auto;min-width:86px}
 /* classement */
 .pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:6px;align-items:end;margin-top:16px}
 .pod>div{text-align:center}.pod .av{width:78%;margin:auto}
@@ -94,254 +106,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
 <main id="app"><h1>MyDrinkQuizz</h1></main>
 <div id="sheet" role="dialog" aria-modal="true"></div>
 <div id="toast" aria-live="polite"></div>
-
-<script>
-/* QUESTIONS : « question|bonne réponse|faux|faux|faux ». Pour en ajouter, ajoute une ligne dans le thème. */
-const T=[
-{k:'film',n:'Séries et films',c:'#5b2f63',q:`Qui a réalisé « Titanic » (1997) ?|James Cameron|Steven Spielberg|Ridley Scott|Martin Scorsese
-Dans « Breaking Bad », quelle matière enseigne Walter White ?|La chimie|La physique|Les maths|La biologie
-Qui joue Driss dans « Intouchables » ?|Omar Sy|Jamel Debbouze|Gad Elmaleh|Ramzy Bedia
-Dans « Game of Thrones », quelle est la devise des Stark ?|L'hiver vient|Feu et sang|Nous ne semons pas|Je rugis
-Combien d'Oscars a remportés « Le Retour du roi » ?|11|7|9|14
-Comment s'appelle le café de « Friends » ?|Central Perk|MacLaren's|Monk's Café|Moe's
-Qui incarne Neo dans « Matrix » ?|Keanu Reeves|Brad Pitt|Will Smith|Johnny Depp
-Qui a réalisé « Pulp Fiction » ?|Quentin Tarantino|David Fincher|Joel Coen|Brian De Palma
-Qui joue le roi Arthur dans « Kaamelott » ?|Alexandre Astier|Lionnel Astier|Franck Pitiot|Thomas Cousseau
-Qui joue François Pignon dans le film « Le Dîner de cons » ?|Jacques Villeret|Thierry Lhermitte|Daniel Auteuil|Pierre Richard
-Dans « La Casa de Papel », les braqueurs portent des noms de…|Villes|Planètes|Couleurs|Fruits
-Dans quelle ville est muté le héros de « Bienvenue chez les Ch'tis » ?|Bergues|Lens|Douai|Maubeuge
-Qui joue Forrest Gump ?|Tom Hanks|Kevin Costner|Robin Williams|Bill Murray
-Dans quelle ville se passe « Peaky Blinders » ?|Birmingham|Liverpool|Manchester|Dublin
-Dans quelle ville se déroule « Stranger Things » ?|Hawkins|Riverdale|Sunnydale|Twin Peaks
-Quel est le premier long métrage de Pixar ?|Toy Story|1001 Pattes|Monstres et Cie|Le Monde de Nemo
-Qui joue Vito Corleone dans le premier « Parrain » ?|Marlon Brando|Al Pacino|Robert De Niro|James Caan
-Quelle est la première épreuve de « Squid Game » ?|1, 2, 3, soleil|Le tir à la corde|Les billes|Le pont de verre
-Qui incarne OSS 117 dans « Le Caire, nid d'espions » ?|Jean Dujardin|Pierre Niney|Louis Garrel|Gilles Lellouche
-Dans « Jurassic Park », où trouve-t-on l'ADN des dinosaures ?|Dans des moustiques|Dans des œufs|Dans la glace|Dans des dents
-Dans quelle ville vivent les Simpson ?|Springfield|Quahog|South Park|Shelbyville
-Quel est le totem de Cobb dans « Inception » ?|Une toupie|Un dé pipé|Une pièce d'échecs|Une montre
-Dans quel quartier de Paris vit Amélie Poulain ?|Montmartre|Le Marais|Belleville|Bastille
-Qui a réalisé « La Haine » ?|Mathieu Kassovitz|Luc Besson|Jacques Audiard|Cédric Klapisch
-Qui pilote le Faucon Millenium avec Chewbacca ?|Han Solo|Luke Skywalker|Boba Fett|Obi-Wan Kenobi
-Qui joue Maximus dans « Gladiator » ?|Russell Crowe|Gerard Butler|Mel Gibson|Joaquin Phoenix
-Que vend l'entreprise de « The Office » version américaine ?|Du papier|Des imprimantes|Des assurances|Des meubles
-Qui joue Numérobis dans « Mission Cléopâtre » ?|Jamel Debbouze|Édouard Baer|Gérard Darmon|Dieudonné
-Quelle voiture voyage dans « Retour vers le futur » ?|Une DeLorean|Une Mustang|Une Corvette|Une Cadillac
-Qui incarne le docteur House ?|Hugh Laurie|George Clooney|Patrick Dempsey|Tim Roth`},
-{k:'sport',n:'Sport',c:'#a8421c',q:`Combien de buts Zidane marque-t-il en finale du Mondial 1998 ?|2|1|3|0
-Combien de joueurs une équipe de rugby à XV aligne-t-elle ?|15|13|11|14
-En quelle année la France gagne-t-elle son deuxième Mondial de foot ?|2018|2006|2014|2022
-Quelle est la distance officielle d'un marathon ?|42,195 km|40 km|41,5 km|45 km
-Sur quelle surface se joue Roland-Garros ?|La terre battue|Le gazon|Le dur|La moquette
-Quel pays a remporté le plus de Coupes du monde de foot masculines ?|Le Brésil|L'Allemagne|L'Italie|L'Argentine
-De quelle couleur est le maillot du meilleur grimpeur du Tour de France ?|Blanc à pois rouges|Vert|Jaune|Blanc
-Combien de points vaut un essai au rugby à XV, sans la transformation ?|5|3|4|7
-Quel record du 100 m Usain Bolt établit-il en 2009 ?|9 s 58|9 s 69|9 s 72|9 s 63
-Combien d'anneaux compte le drapeau olympique ?|5|4|6|7
-Dans quel sport s'est illustré Teddy Riner ?|Le judo|La boxe|La lutte|Le karaté
-Combien de joueurs par équipe sont sur un terrain de basket ?|5|6|7|4
-Quel sport pratiquait Tony Parker ?|Le basket|Le handball|Le volley|Le tennis
-Quelle ville a accueilli les Jeux olympiques d'été en 2012 ?|Londres|Pékin|Athènes|Rio de Janeiro
-Combien de trous compte un parcours de golf classique ?|18|9|12|21
-Dans quel sport réalise-t-on un « strike » en faisant tomber dix quilles ?|Le bowling|Le curling|La pétanque|Le croquet
-Quel est le score maximum à trois fléchettes ?|180|150|160|200
-Dans quel sport Michael Phelps a-t-il brillé ?|La natation|L'aviron|L'athlétisme|Le cyclisme
-Combien de temps dure un match de foot hors prolongation ?|90 minutes|80 minutes|100 minutes|60 minutes
-Quel boxeur se faisait surnommer « The Greatest » ?|Mohamed Ali|Mike Tyson|Joe Frazier|George Foreman
-Dans quel stade l'Olympique de Marseille joue-t-il à domicile ?|Le Vélodrome|Geoffroy-Guichard|Le Roazhon Park|La Beaujoire
-Quel pays a inventé le judo ?|Le Japon|La Chine|La Corée du Sud|La Thaïlande
-Combien de disciplines compte le décathlon ?|10|7|5|12
-Dans quel sport utilise-t-on un volant ?|Le badminton|Le squash|Le padel|Le ping-pong
-Combien de sets faut-il gagner pour remporter un match masculin à Roland-Garros ?|3|2|4|5
-Comment s'appelle la danse des All Blacks ?|Le haka|Le hula|Le hopak|Le tamure
-Qui était l'entraîneur des Bleus champions du monde en 1998 ?|Aimé Jacquet|Roger Lemerre|Didier Deschamps|Raymond Domenech
-Combien de joueurs par équipe sont sur un terrain de handball, gardien compris ?|7|6|8|5
-Quelle course à la voile en solitaire part des Sables-d'Olonne ?|Le Vendée Globe|La Route du Rhum|La Solitaire du Figaro|La Transat Jacques-Vabre
-Quel objet lance-t-on au curling ?|Une pierre|Un palet en bois|Un disque en métal|Une boule`},
-{k:'nature',n:'Nature',c:'#2f5e3c',q:`Quel est le plus grand animal de la planète ?|La baleine bleue|L'éléphant d'Afrique|Le requin-baleine|Le cachalot
-Combien de pattes a une araignée ?|8|6|10|12
-Quel est l'animal terrestre le plus rapide ?|Le guépard|Le lion|L'antilope|L'autruche
-Quel gaz les plantes absorbent-elles pour la photosynthèse ?|Le dioxyde de carbone|L'oxygène|L'azote|L'hélium
-Comment s'appelle le petit du sanglier ?|Le marcassin|Le faon|Le levraut|Le chevreau
-Quel arbre donne des glands ?|Le chêne|Le hêtre|Le châtaignier|Le bouleau
-Combien de cœurs a une pieuvre ?|3|1|2|8
-Quel est le seul mammifère capable de voler activement ?|La chauve-souris|L'écureuil volant|Le colugo|Le phalanger volant
-Que mange surtout le panda géant ?|Du bambou|De l'eucalyptus|Des fourmis|Du poisson
-Quel oiseau est le plus grand du monde ?|L'autruche|L'émeu|Le condor|L'albatros
-Que fabriquent les abeilles avec le nectar ?|Du miel|De la cire|Du pollen|De la résine
-Comment appelle-t-on un animal qui ne mange que des végétaux ?|Un herbivore|Un omnivore|Un carnivore|Un insectivore
-De quoi se nourrit presque uniquement le koala ?|D'eucalyptus|De bambou|D'insectes|De noix
-Quel champignon rouge à points blancs est toxique ?|L'amanite tue-mouches|Le cèpe|La girolle|La morille
-Chez les hippocampes, qui porte les petits ?|Le mâle|La femelle|Les deux à tour de rôle|Personne
-Quelle roche se forme quand la lave refroidit ?|Le basalte|Le calcaire|L'ardoise|Le grès
-Comment s'appelle la femelle du cerf ?|La biche|La chevrette|La daine|La laie
-Quel arbre perd ses aiguilles en hiver ?|Le mélèze|Le sapin|L'épicéa|Le pin
-Combien de bosses a un dromadaire ?|1|2|3|0
-Quel animal construit des barrages ?|Le castor|La loutre|Le ragondin|Le blaireau
-Quel insecte devient-on après avoir été chenille ?|Un papillon|Une libellule|Une sauterelle|Une cigale
-Dans quel milieu vivent les manchots empereurs ?|En Antarctique|En Arctique|Au Groenland|En Alaska
-Quel est le plus grand félin sauvage ?|Le tigre|Le lion|Le jaguar|Le léopard
-Quelle partie de la carotte mange-t-on ?|La racine|La tige|Le fruit|La fleur
-Quel phénomène cause surtout les marées ?|L'attraction de la Lune|Le vent|Les séismes|La fonte des glaces
-Comment s'appelle le cri du cerf en automne ?|Le brame|Le barrissement|Le hululement|Le glapissement
-Quel reptile peut changer de couleur ?|Le caméléon|L'iguane|Le crocodile|L'orvet
-Combien de pattes ont les insectes ?|6|8|4|10
-Quel animal dort debout et a un cou d'environ deux mètres ?|La girafe|Le lama|L'autruche|Le chameau
-Quel fruit donne le vin ?|Le raisin|La pomme|La cerise|La prune`},
-{k:'geo',n:'Géographie',c:'#2b5876',q:`Quelle est la capitale de l'Australie ?|Canberra|Sydney|Melbourne|Perth
-Quel est le plus grand pays du monde par sa superficie ?|La Russie|Le Canada|La Chine|Les États-Unis
-Quel fleuve traverse Paris ?|La Seine|La Loire|Le Rhône|La Garonne
-Quelle est la capitale du Canada ?|Ottawa|Toronto|Montréal|Vancouver
-Quel est le plus haut sommet du monde ?|L'Everest|Le K2|Le Mont-Blanc|Le Kilimandjaro
-Sur quel continent se trouve l'Égypte, pour sa plus grande partie ?|L'Afrique|L'Asie|L'Europe|L'Océanie
-Quelle est la capitale du Portugal ?|Lisbonne|Porto|Madrid|Faro
-Quel est le plus grand océan ?|Le Pacifique|L'Atlantique|L'océan Indien|L'Arctique
-Quel est le plus petit État du monde ?|Le Vatican|Monaco|Saint-Marin|Malte
-Quelle est la préfecture du Finistère ?|Quimper|Brest|Vannes|Saint-Brieuc
-Dans quel pays se trouve le Machu Picchu ?|Le Pérou|La Bolivie|Le Mexique|Le Chili
-Quelle est la capitale de la Turquie ?|Ankara|Istanbul|Izmir|Antalya
-Quel pays a la forme d'une botte ?|L'Italie|La Grèce|La Croatie|L'Espagne
-Quel est le plus long fleuve de France ?|La Loire|La Seine|Le Rhône|La Dordogne
-Dans quel pays se trouve la ville de Marrakech ?|Le Maroc|La Tunisie|L'Algérie|L'Égypte
-Quelle est la capitale du Brésil ?|Brasilia|Rio de Janeiro|São Paulo|Salvador
-Quelle mer borde Marseille ?|La Méditerranée|La Manche|La mer du Nord|L'Adriatique
-Quelle est la préfecture des Deux-Sèvres ?|Niort|Poitiers|La Rochelle|Bressuire
-Quelle est la capitale de la Suisse, siège du gouvernement ?|Berne|Genève|Zurich|Lausanne
-Dans quel pays se trouve Angkor Vat ?|Le Cambodge|La Thaïlande|Le Viêt Nam|Le Laos
-Quel désert couvre une grande partie du nord de l'Afrique ?|Le Sahara|Le Kalahari|Le Gobi|L'Atacama
-Quelle est la capitale de la Pologne ?|Varsovie|Cracovie|Gdansk|Prague
-Quel détroit sépare l'Espagne du Maroc ?|Gibraltar|Le Bosphore|Le pas de Calais|Béring
-Quelle est la plus grande île de France métropolitaine ?|La Corse|L'île d'Oléron|Belle-Île|L'île de Ré
-Quelle est la capitale de l'Islande ?|Reykjavik|Oslo|Helsinki|Nuuk
-Quel pays compte une feuille d'érable sur son drapeau ?|Le Canada|Le Liban|La Suisse|La Finlande
-Dans quelle ville se trouve la Sagrada Família ?|Barcelone|Madrid|Séville|Valence
-Quelle chaîne de montagnes sépare la France de l'Espagne ?|Les Pyrénées|Les Alpes|Le Jura|Les Vosges
-Quelle est la capitale de la Nouvelle-Zélande ?|Wellington|Auckland|Christchurch|Canberra
-Quel est le plus grand désert froid du monde ?|L'Antarctique|Le Gobi|La Patagonie|Le Sahara`},
-{k:'hist',n:'Histoire',c:'#6e5426',q:`En quelle année a eu lieu la prise de la Bastille ?|1789|1792|1799|1776
-Qui était le Roi-Soleil ?|Louis XIV|Louis XVI|François Ier|Henri IV
-En quelle année commence la Première Guerre mondiale ?|1914|1912|1916|1918
-Qui est sacré empereur des Français en 1804 ?|Napoléon Bonaparte|Louis XVIII|Charles X|Louis-Philippe
-Quand a lieu le débarquement de Normandie ?|Le 6 juin 1944|Le 8 mai 1945|Le 18 juin 1940|Le 15 août 1944
-En quelle année tombe le mur de Berlin ?|1989|1991|1985|1979
-Quel chef gaulois est vaincu à Alésia ?|Vercingétorix|Ambiorix|Brennus|Clovis
-Qui marche le premier sur la Lune ?|Neil Armstrong|Buzz Aldrin|Youri Gagarine|Michael Collins
-En quelle année Christophe Colomb atteint-il l'Amérique ?|1492|1515|1453|1519
-Quelle bataille François Ier gagne-t-il en 1515 ?|Marignan|Azincourt|Pavie|Bouvines
-Qui a prononcé l'appel du 18 juin 1940 ?|Charles de Gaulle|Philippe Pétain|Jean Moulin|Winston Churchill
-Où Jeanne d'Arc est-elle brûlée ?|À Rouen|À Orléans|À Reims|À Paris
-Qui fut le premier président de la Ve République ?|Charles de Gaulle|Georges Pompidou|René Coty|Vincent Auriol
-Quel peuple a construit les pyramides de Gizeh ?|Les Égyptiens|Les Mayas|Les Romains|Les Perses
-Quel volcan a détruit Pompéi ?|Le Vésuve|L'Etna|Le Stromboli|Le Santorin
-Quelle reine de France était surnommée « l'Autrichienne » ?|Marie-Antoinette|Catherine de Médicis|Anne de Bretagne|Joséphine
-En quelle année les Françaises votent-elles pour la première fois ?|1945|1936|1918|1958
-Quel édit Henri IV signe-t-il en 1598 ?|L'édit de Nantes|L'édit de Milan|L'édit de Villers-Cotterêts|L'édit de Fontainebleau
-Où se déroule l'ultime défaite de Napoléon en 1815 ?|Waterloo|Austerlitz|Trafalgar|Leipzig
-Qui a été le premier homme dans l'espace ?|Youri Gagarine|Alan Shepard|John Glenn|Neil Armstrong
-En quelle année Charlemagne est-il couronné empereur ?|800|732|987|1066
-Quel paquebot coule en avril 1912 ?|Le Titanic|Le Lusitania|Le Britannic|Le Normandie
-Quel ministre a fait voter les lois sur l'école gratuite et obligatoire ?|Jules Ferry|Léon Gambetta|Jean Jaurès|Georges Clemenceau
-Pour quelle exposition la tour Eiffel a-t-elle été construite ?|Celle de 1889|Celle de 1900|Celle de 1878|Celle de 1937
-Quel président américain est assassiné à Dallas en 1963 ?|John F. Kennedy|Abraham Lincoln|Richard Nixon|Lyndon Johnson
-Combien de temps a duré la guerre de Cent Ans ?|116 ans|100 ans|99 ans|87 ans
-Quel conquérant a pris l'Angleterre en 1066 ?|Guillaume de Normandie|Richard Cœur de Lion|Harald Hardrada|Philippe Auguste
-Quel roi de France est guillotiné en 1793 ?|Louis XVI|Louis XV|Louis XVII|Charles IX
-Qui a inventé l'imprimerie à caractères mobiles en Europe ?|Gutenberg|Léonard de Vinci|Galilée|Copernic
-En quelle année les accords d'Évian mettent-ils fin à la guerre d'Algérie ?|1962|1954|1958|1968`},
-{k:'music',n:'Musique',c:'#872843',q:`Quel groupe a chanté « Bohemian Rhapsody » ?|Queen|The Beatles|Led Zeppelin|Pink Floyd
-Combien de cordes a une guitare classique ?|6|4|5|7
-Qui chante « La Vie en rose » ?|Édith Piaf|Dalida|Barbara|Juliette Gréco
-De quelle ville viennent les Beatles ?|Liverpool|Londres|Manchester|Birmingham
-Qui était surnommé le « King of Pop » ?|Michael Jackson|Elvis Presley|Prince|Stevie Wonder
-Quel duo français portait des casques de robot ?|Daft Punk|Justice|Air|Cassius
-Qui chante « Papaoutai » ?|Stromae|Maître Gims|Soprano|Orelsan
-Quel compositeur devenu sourd a écrit la 9e symphonie avec l'« Ode à la joie » ?|Beethoven|Mozart|Bach|Chopin
-De quel pays vient ABBA ?|La Suède|La Norvège|Le Danemark|Les Pays-Bas
-Qui chante « Que je t'aime » ?|Johnny Hallyday|Eddy Mitchell|Michel Sardou|Claude François
-De quel groupe Kurt Cobain était-il le chanteur ?|Nirvana|Pearl Jam|Metallica|Oasis
-Qui chante « Djadja » ?|Aya Nakamura|Angèle|Shay|Wejdene
-Qui chante « Rolling in the Deep » ?|Adele|Amy Winehouse|Duffy|Dido
-Qui a composé « Les Quatre Saisons » ?|Vivaldi|Verdi|Ravel|Mozart
-Qui a composé le « Boléro » ?|Maurice Ravel|Claude Debussy|Georges Bizet|Erik Satie
-Quel groupe marseillais a sorti « Je danse le Mia » ?|IAM|NTM|Fonky Family|Psy 4 de la Rime
-Quel chanteur a créé « Comme d'habitude » ?|Claude François|Charles Aznavour|Joe Dassin|Jacques Brel
-Qui chante « Les Champs-Élysées » ?|Joe Dassin|Michel Delpech|Serge Gainsbourg|Yves Montand
-Combien de touches a un piano standard ?|88|76|92|64
-De quel groupe Mick Jagger est-il le chanteur ?|The Rolling Stones|The Who|The Doors|Aerosmith
-Qui chante « Thriller » ?|Michael Jackson|Prince|Lionel Richie|James Brown
-De quel pays est originaire Bob Marley ?|La Jamaïque|Cuba|Haïti|Trinité-et-Tobago
-Qui chante « Foule sentimentale » ?|Alain Souchon|Laurent Voulzy|Francis Cabrel|Jean-Jacques Goldman
-Qui chante « Je l'aime à mourir » ?|Francis Cabrel|Alain Bashung|Julien Clerc|Renaud
-Quel groupe a chanté « Highway to Hell » ?|AC/DC|Guns N' Roses|Kiss|Iron Maiden
-Avec quoi joue-t-on du violon ?|Un archet|Des baguettes|Un médiator|Un embout
-Qui chante « Like a Virgin » ?|Madonna|Cyndi Lauper|Whitney Houston|Kylie Minogue
-Quel rappeur s'appelle Marshall Mathers ?|Eminem|50 Cent|Jay-Z|Snoop Dogg
-Qui chante « Mistral gagnant » ?|Renaud|Maxime Le Forestier|Michel Berger|Bernard Lavilliers
-Qui chante « Shape of You » ?|Ed Sheeran|Sam Smith|Shawn Mendes|Justin Bieber`},
-{k:'auto',n:'Automobile',c:'#43474d',q:`Quel animal figure sur le logo de Ferrari ?|Un cheval|Un taureau|Un lion|Un jaguar
-De quel pays vient Volvo ?|La Suède|L'Allemagne|La Norvège|Le Danemark
-Quel animal est l'emblème de Peugeot ?|Le lion|Le tigre|Le cheval|L'ours
-Quelle course se déroule sur 24 heures dans la Sarthe ?|Les 24 Heures du Mans|Le Grand Prix de Pau|Le Bol d'or|Le rallye du Var
-Combien d'anneaux compte le logo Audi ?|4|3|5|6
-Quelle marque a fabriqué la 2 CV ?|Citroën|Renault|Peugeot|Simca
-Quelle marque fabrique la 911 ?|Porsche|BMW|Ferrari|Lotus
-Dans quelle ville se court le Grand Prix de Monaco ?|Monte-Carlo|Nice|Cannes|Menton
-Que signifie ABS ?|Un système antiblocage des roues|Une aide au stationnement|Un airbag arrière|Une boîte automatique
-Quel pilote allemand a été sept fois champion du monde de F1 ?|Michael Schumacher|Sebastian Vettel|Nico Rosberg|Niki Lauda
-Quel pilote français a été quatre fois champion du monde de F1 ?|Alain Prost|Jean Alesi|Jacques Laffite|Olivier Panis
-De quelle nationalité est la marque Lamborghini à l'origine ?|Italienne|Espagnole|Suisse|Française
-Quel carburant utilise un moteur sans bougies d'allumage ?|Le diesel|L'essence|L'éthanol|Le GPL
-Quelle marque a créé la Golf ?|Volkswagen|Opel|Ford|Seat
-Quel Français a gagné neuf titres mondiaux en rallye ?|Sébastien Loeb|Sébastien Ogier|Didier Auriol|Stéphane Peterhansel
-Quelle marque produit la Mustang ?|Ford|Chevrolet|Dodge|Pontiac
-Que mesure un compte-tours ?|Le régime moteur|La vitesse|La distance|La pression d'huile
-Quelle marque roumaine appartient au groupe Renault ?|Dacia|Skoda|Lada|Seat
-De quel pays vient Toyota ?|Le Japon|La Corée du Sud|La Chine|Les États-Unis
-Quelle marque produit le modèle Model 3 ?|Tesla|Polestar|BYD|Rivian
-Quel fabricant de pneus a Bibendum pour mascotte ?|Michelin|Goodyear|Pirelli|Continental
-Quelle voiture ronde est surnommée « Coccinelle » ?|Une Volkswagen|Une Fiat|Une Citroën|Une Mini
-Que transmet l'embrayage ?|La puissance du moteur à la boîte|L'essence au moteur|L'eau au radiateur|Le courant aux phares
-Quelle est la vitesse maximale sur autoroute en France par temps sec ?|130 km/h|120 km/h|140 km/h|110 km/h
-De quel pays vient la marque Kia ?|La Corée du Sud|Le Japon|La Chine|Taïwan
-Quelle voiture conduit James Bond dans « Goldfinger » ?|Une Aston Martin DB5|Une Lotus Esprit|Une BMW Z3|Une Jaguar Type E
-Quelle marque a pour emblème une étoile à trois branches ?|Mercedes-Benz|Subaru|Mitsubishi|Chrysler
-Dans quel pays se trouve le circuit de Monza ?|L'Italie|L'Espagne|La Belgique|Le Portugal
-Quelle marque a produit la 4L ?|Renault|Citroën|Peugeot|Panhard
-Quel drapeau annonce la fin d'une course de F1 ?|Le drapeau à damier|Le drapeau rouge|Le drapeau bleu|Le drapeau noir`},
-{k:'gen',n:'Culture générale',c:'#25605f',q:`Qui a peint « La Joconde » ?|Léonard de Vinci|Michel-Ange|Raphaël|Botticelli
-Combien de côtés a un hexagone ?|6|5|7|8
-Quel est le symbole chimique de l'or ?|Au|Or|Ag|Go
-Qui a écrit « Les Misérables » ?|Victor Hugo|Émile Zola|Honoré de Balzac|Alexandre Dumas
-Combien de secondes y a-t-il dans une heure ?|3 600|3 000|6 000|1 440
-Quelle planète est la plus proche du Soleil ?|Mercure|Vénus|Mars|La Terre
-Qui a peint « Guernica » ?|Pablo Picasso|Salvador Dalí|Joan Miró|Henri Matisse
-À quelle température l'eau bout-elle au niveau de la mer ?|100 °C|90 °C|110 °C|120 °C
-Combien d'os compte environ le squelette d'un adulte ?|206|150|312|98
-Quel est l'ingrédient principal du houmous ?|Le pois chiche|La lentille|L'aubergine|La fève
-Qui a écrit « Le Petit Prince » ?|Antoine de Saint-Exupéry|Jules Verne|Marcel Pagnol|Jean de La Fontaine
-Quelle langue a le plus de locuteurs natifs ?|Le mandarin|L'anglais|L'espagnol|L'hindi
-Combien de cases compte un échiquier ?|64|48|81|100
-Quel savant a énoncé la théorie de la relativité ?|Albert Einstein|Isaac Newton|Galilée|Niels Bohr
-Quel organe pompe le sang ?|Le cœur|Le foie|Les poumons|Les reins
-Quel cocktail associe rhum, menthe, citron vert et eau gazeuse ?|Le mojito|La margarita|Le cosmopolitan|Le spritz
-Que vaut le chiffre romain L ?|50|100|500|10
-Quelle planète est célèbre pour ses anneaux bien visibles ?|Saturne|Jupiter|Mars|Vénus
-Qui a écrit « Roméo et Juliette » ?|William Shakespeare|Molière|Oscar Wilde|Charles Dickens
-Quelle est la monnaie du Japon ?|Le yen|Le yuan|Le won|Le baht
-Quel vaccin Louis Pasteur met-il au point en 1885 ?|Contre la rage|Contre la grippe|Contre la variole|Contre la polio
-Combien de couleurs compte-t-on par tradition dans l'arc-en-ciel ?|7|5|6|8
-Avec quelle céréale fabrique-t-on surtout la bière ?|L'orge|Le maïs|Le seigle|L'avoine
-Quel peintre s'est coupé une partie de l'oreille ?|Vincent van Gogh|Paul Gauguin|Paul Cézanne|Claude Monet
-De quel pays vient la pizza margherita ?|L'Italie|La Grèce|L'Espagne|Les États-Unis
-Combien de joueurs s'affrontent dans une partie d'échecs ?|2|4|3|6
-Qui a sculpté « Le Penseur » ?|Auguste Rodin|Camille Claudel|Michel-Ange|Constantin Brancusi
-Quel gaz compose la plus grande partie de l'air ?|L'azote|L'oxygène|Le dioxyde de carbone|L'argon
-Quel mot désigne la peur des araignées ?|L'arachnophobie|La claustrophobie|L'agoraphobie|L'acrophobie
-Combien font 12 × 12 ?|144|124|132|148`}];
-T.forEach(t=>t.q=t.q.replace(/« /g,'«\u00a0').replace(/ ([»?:!])/g,'\u00a0$1').split('\n').map(l=>l.split('|')));
-const GAGES=["Parle avec un accent choisi par le groupe jusqu'au prochain duel","Danse 20 secondes sans musique","Imite une personne du groupe jusqu'à ce qu'on la reconnaisse","Chante le refrain d'une chanson choisie par le groupe","Fais 10 squats en comptant dans une autre langue","Raconte ta pire honte en une minute","Fais le serveur : ressers les boissons du groupe, eau comprise","Parle de toi à la troisième personne jusqu'au prochain duel","Fais un compliment sincère à chaque joueur","Tiens en équilibre sur un pied jusqu'à la fin du prochain tour de roue","Présente la météo comme à la télé pendant 30 secondes","Imite un animal choisi par ton voisin de gauche","Vends ton objet le plus proche au groupe en 30 secondes","Mime un film jusqu'à ce qu'il soit trouvé","Laisse ton voisin de droite te coiffer","Interdiction de dire oui ou non jusqu'au prochain duel","Fais ton plus beau défilé de mode","Raconte une blague : si personne ne rit, raconte-en une autre","Échange un vêtement ou un accessoire avec quelqu'un","Fais un discours de remerciement comme aux Oscars","Commente les gestes du groupe comme un match de foot pendant 30 secondes","Parle en chuchotant jusqu'au prochain duel","Fais une photo de groupe avec la pose de ton choix","Récite l'alphabet à l'envers le plus loin possible"];
-const MINIS=["Fais une grimace et tiens-la 10 secondes","Dis « les chaussettes de l'archiduchesse » trois fois très vite","Fais un tour sur toi-même en applaudissant","Imite un klaxon","Bois un grand verre d'eau","Fais rire quelqu'un en 15 secondes","Tape dans la main de tout le monde","Imite ton visage de dessin animé","Fais un clin d'œil à chaque joueur","Cite cinq fruits en cinq secondes"];
-</script>
+<script src="cartes.js"></script>
 <script src="decoupe.js"></script>
 <script>
 {
@@ -349,10 +114,10 @@ const $=s=>document.querySelector(s),app=$('#app'),sh=$('#sheet');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const COL=['#a8421c','#2b5876','#5b2f63','#2f5e3c','#6e5426','#872843','#25605f','#54585f','#7a2a20','#3b4a7a','#4f5f2a','#6b4a3a','#99502f','#3a6b86','#70476f','#446b52'],MAX=COL.length;
 const KEY='mydrinkquizz1',rnd=n=>Math.floor(Math.random()*n),shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a};
-const neu=()=>({v:2,scr:'home',n:4,opt:{dr:'biere',t:20,snd:1},size:0,used:{},duel:null,
+const neu=()=>({v:3,scr:'home',n:4,opt:{dr:'biere',t:1,snd:1},size:0,used:{},duel:null,
  pl:COL.map((c,i)=>blank(i))});
-const blank=i=>({id:i,name:'Joueur '+(i+1),img:'',col:COL[i],sober:0,pts:0,ok:0,played:0,sips:0,gages:0,bonus:[]});
-/* alcools : a = gorgées du petit bonus, b = gorgées du gros bonus */
+const blank=i=>({id:i,name:'Joueur '+(i+1),img:'',col:COL[i],sober:0,pts:0,ok:0,played:0,sips:0,gages:0,st:0,sh:0,x2:0});
+/* alcools : a = gorgées de la petite tournée, b = gorgées de la grosse */
 const DR={biere:{n:'Bière',a:2,b:5},rhum:{n:'Rhum',p:1,a:2,b:3},cognac:{n:'Cognac',p:1,a:2,b:3},whisky:{n:'Whisky',p:1,a:2,b:3},sans:{n:'Sans alcool',a:1,b:1}};
 const DI={biere:'<path d="M7 9h13v18H7zM20 13h5v9h-5M7 9q-2-4 2-4 2-3 5-1 4-2 5 2 3 1 1 3M11 14v8M16 14v8"/>',rhum:'<path d="M13 3h6v6l3 5v14H10V14l3-5zM10 17h12M10 23h12"/>',cognac:'<path d="M9 5h14q4 13-7 15Q5 18 9 5zM16 20v7M11 28h10M8 13h16"/>',whisky:'<path d="M7 9h18l-2 18H9zM8 16h16M12 18l4-1 1 4-4 1z"/>',sans:'<path d="M9 9h14l-2 19H11zM10 15h12M17 9l3-7h4"/>'};
 const alc=()=>S.opt.dr!='sans',dr=()=>DR[S.opt.dr],gor=n=>`${n} ${dr().p?'petite'+(n>1?'s':'')+' ':''}gorgée${n>1?'s':''}`;
@@ -369,15 +134,16 @@ const win=()=>[523,659,784,1047].forEach((f,i)=>beep(f,.18,'triangle',.12,i*.09)
 /* têtes */
 const I='#131416';
 const av=(p,x='')=>`<svg class="av" viewBox="0 0 100 120" ${x} role="img" aria-label="${esc(p.name)}">${p.img?`<image href="${p.img}" width="100" height="120" preserveAspectRatio="xMidYMax meet"/>`:`<path d="M50 8C25 8 16 26 18 50 13 49 12 57 15 65 17 71 20 72 22 71 24 97 37 116 50 116S76 97 78 71C80 72 83 71 85 65 88 57 87 49 82 50 84 26 75 8 50 8Z" fill="#8b8e93"/><text x="50" y="76" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="42" fill="#131416">${esc([...(/^Joueur (\d+)$/.exec(p.name)||[,p.name])[1]].slice(0,/^Joueur/.test(p.name)?2:1).join('').toUpperCase())}</text>`}</svg>`;
-const IC={film:'<path d="M3 9h18v11H3zM3 9l1-4 17-2 .5 4zM8 4.500l2 4M14 4l2 4"/>',sport:'<circle cx="12" cy="12" r="9"/><path d="m12 8 4 3-1.500 4.500h-5L8 11zM12 3v5M16 11l4.500-1.500M14.500 15.500l3 4M9.500 15.500l-3 4M8 11 3.500 9.500"/>',nature:'<path d="M5 19C3 9 10 4 20 4c0 10-5 17-15 15zM4 21 14 10"/>',geo:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c6 6 6 12 0 18M12 3c-6 6-6 12 0 18"/>',hist:'<path d="M3 9 12 3l9 6zM5 9v9M10 9v9M14 9v9M19 9v9M3 20h18"/>',music:'<circle cx="7" cy="18" r="3"/><circle cx="18" cy="15" r="3"/><path d="M10 18V6l11-3v12"/>',auto:'<path d="M3 16v-4l3-1 2-5h8l3 5 2 1v4zM6 11h13"/><circle cx="7.500" cy="17" r="2.200"/><circle cx="16.500" cy="17" r="2.200"/>',gen:'<path d="M9 18c0-3-4-4-4-9a7 7 0 0 1 14 0c0 5-4 6-4 9zM10 21h4"/>'};
+const IC={mime:'<circle cx="12" cy="12" r="9"/><path d="M8.500 8.500v2M15.500 8.500v2M7.500 14.500q4.500 4 9 0z"/>',mouton:'<path d="M6 16a3.500 3.500 0 0 1-1-6 4 4 0 0 1 7-3 4 4 0 0 1 6.500 3.500A3 3 0 0 1 18 16zM9 16v4M15 16v4M9 11h.01M13 11h.01"/>',cinq:'<circle cx="12" cy="14" r="8"/><path d="M12 14V9M9 2h6M12 2v4M18 7l2-2"/>',mytho:'<path d="M14 4a8 8 0 1 0 0 16M14 4v6l8 1v3h-8v6M9 9v1.500"/>',balance:'<path d="M3 9h9V6q0-2 2-2h3q4 0 4 5v4q0 5-4 5h-5q-2 0-2-2v-2H3q-1.500 0-1.500-2.500T3 9z"/>',interdit:'<circle cx="12" cy="12" r="9"/><path d="M5.700 5.700l12.600 12.600"/>',langue:'<path d="M2 9q5-5 10-2 5-3 10 2-2 5-5 6v2a5 5 0 0 1-10 0v-2Q4 14 2 9zM7 11h10M12 14v4"/>',chante:'<path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/>'};
 const ico=(k,a)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" ${a}>${IC[k]}</svg>`;
 
 /* ---------- écrans ---------- */
 const go=s=>{S.scr=s;clearInterval(timer);save();draw();scrollTo(0,0)};
-const back=(t='Menu')=>`<div class="top"><button class="link" data-a="home">${t}</button>${S.scr=='rank'?'':'<button class="link" data-a="rank">Classement</button>'}</div>`;
+const back=(t='Menu')=>`<div class="top"><button class="link" data-a="home">${t}</button>${S.scr=='rank'?'<button class="link" data-a="shop">Boutique</button>':'<button class="link" data-a="rank">Classement</button>'}</div>`;
 const seg=(a,v,o)=>`<div class="seg">${o.map(([x,l,d])=>`<button data-a="${a}" data-v="${x}" aria-pressed="${x==v}" ${d?'disabled':''}>${l}</button>`).join('')}</div>`;
 const maxS=()=>S.n>=6?3:S.n>=4?2:1,size=()=>Math.min(S.size||3,maxS());
-const NEXT=ok=>{const b=ok-ok%10,m=ok%10;return m<3?[b,b+3]:m<6?[b+3,b+6]:[b+6,b+10]};
+const PAL=2; /* points gagnés pour une étoile */
+const star=n=>`<span class="st">★ ${n}</span>`;
 
 const V={
 home(){const l=P(),t=l.length+(S.n<MAX?1:0),k=t<=6?3:4;
@@ -385,10 +151,10 @@ return`<div class="logo"><svg viewBox="0 0 400 110" preserveAspectRatio="none" a
 <div class="row" style="justify-content:space-between"><h2 style="font-size:24px">${S.n} joueurs</h2><p style="text-align:right;font-size:15px;color:var(--mut)">Touche une tête pour la photo</p></div>
 <div class="bar" style="--k:${k}">${l.map((p,i)=>`<button class="seat" data-a="edit" data-v="${p.id}">${av(p)}<span>${esc(p.name)}</span></button>`).join('')}${S.n<MAX?'<button class="seat add" data-a="add"><div class="plus" aria-hidden="true">+</div><span>Ajouter</span></button>':''}</div>
 <div class="stack" style="margin-top:24px"><button class="btn" style="font-size:28px;min-height:66px" data-a="play">${S.duel&&S.duel.st&&S.duel.st!='end'?'Reprendre le duel':'Jouer'}</button>
-<button class="btn w s" data-a="rank">Classement et bonus</button>
+<div class="row"><button class="btn w s" data-a="rank">Classement</button><button class="btn w s" data-a="shop">Boutique</button></div>
 <div class="card stack"><h3>On boit quoi ?</h3><div class="drk">${Object.keys(DR).map(k=>`<button data-a="dr" data-v="${k}" aria-pressed="${k==S.opt.dr}"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${DI[k]}</svg>${DR[k].n}</button>`).join('')}</div>
-<p style="font-size:15px">${!alc()?'Les gorgées deviennent des mini-gages.':dr().p?`${dr().n} : on joue en petites gorgées, ${dr().a} au premier bonus et ${dr().b} au gros bonus.`:`Bière : on joue en gorgées, ${dr().a} au premier bonus et ${dr().b} au gros bonus.`}</p></div>
-<div class="card opts"><div class="opt">Chrono ${seg('t',S.opt.t,[[0,'Non'],[15,'15 s'],[20,'20 s'],[30,'30 s']])}</div><div class="opt">Sons ${seg('snd',S.opt.snd,[[1,'Oui'],[0,'Non']])}</div></div>
+<p class="nt">${!alc()?'Manche perdue : un mini-gage à la place de la gorgée.':`Manche perdue : ${gor(1)}.`}</p></div>
+<div class="card opts"><div class="opt">Chrono ${seg('t',S.opt.t,[[0,'Non'],[1,'Normal'],[1.5,'Long']])}</div><div class="opt">Sons ${seg('snd',S.opt.snd,[[1,'Oui'],[0,'Non']])}</div></div>
 ${alc()?`<p class="c" style="font-size:15px;color:var(--mut)">L'alcool est dangereux pour la santé : de l'eau sur la table, et personne ne reprend le volant.</p>`:''}
 <button class="link" style="justify-self:center" data-a="reset">Nouvelle partie (scores à zéro)</button></div>`},
 
@@ -400,34 +166,55 @@ ${step<2?wheel(pool().map(p=>({w:p.w,c:p.col,p})),'Lancer'):''}
 <div class="stack" style="margin-top:${step<2?0:18}px">${camps()}
 ${step<2?`<p class="c" style="font-size:15px">Plus la part est grande, moins la personne a joué.${z>1?' La roue désigne le capitaine, ses équipiers sont tirés au sort.':''}</p>`:'<button class="btn" data-a="totheme">Tourner la roue des thèmes</button>'}</div>`},
 
-theme(){const d=S.duel;return back()+`<h2 class="c">${d.th==null?'Quel thème ?':esc(T[d.th].n)+' !'}</h2>${wheel(T.map((t,i)=>({w:1,c:t.c,t})),'Lancer',d.th)}
-<div class="stack">${d.th==null?camps():`<div class="card c"><p>5 questions par camp, chacun son tour.</p><h3 style="margin-top:4px">${esc(by(who(0)).name)} commence</h3></div><button class="btn" data-a="begin">C'est parti</button>`}</div>`},
+theme(){const d=S.duel,t=T[d.th];return back()+`<h2 class="c">${t?esc(t.n)+' !':'Quel thème ?'}</h2>${wheel(T.map(t=>({w:1,c:t.c,t})),'Lancer',d.th)}
+<div class="stack">${t?`<div class="card c"><p>${rule(t.k)}</p><p class="nt" style="margin-top:8px">${RD} manches par camp, chacun son tour.</p></div><button class="btn" data-a="begin">${esc(by(who(0)).name)} commence</button>`:camps()}</div>`},
 
-quiz(){const d=S.duel,p=by(who(d.i)),q=T[d.th].q[d.qs[d.i]],o=d.ord[d.i],a=d.ans[d.i],done=a!=null,ok=done&&a===0;
-return back()+camps(1)+`<div class="who"><div class="${done?(ok?'hop':'sad'):'bob'}">${av(p)}</div><div><p style="font-weight:700">${T[d.th].n}, question ${Math.floor(d.i/2)+1} sur 5</p><h2 aria-live="polite">${done?(ok?'Bien joué, ':a===-1?'Trop tard, ':'Raté, ')+esc(p.name)+(ok?' !':'…'):'À toi, '+esc(p.name)}</h2></div></div>
-<div class="card" style="position:relative">${S.opt.t&&!done?'<div class="tm"><i id="tm"></i></div>':''}<p class="q">${esc(q[0])}</p><div class="ans">${o.map((x,i)=>`<button data-a="ans" data-v="${x}" ${done?'disabled':''} class="${done?(x===0?'y':x===a?'n':'z'):''}"><b>${'ABCD'[i]}</b><span>${esc(q[x+1])}${done&&x===0?' (bonne réponse)':''}</span></button>`).join('')}</div></div>
-${done?`<button class="btn pop" style="margin-top:14px" data-a="next">${d.i<9?'Au tour de '+esc(by(who(d.i+1)).name):'Voir le résultat'}</button>`:''}`},
+quiz(){const d=S.duel,p=cur(),t=T[d.th],c=t.q[d.qs[d.i]].map(esc),done=d.ph=='done',w=d.res[d.i],m=d.mate!=null?by(d.mate):null,n=x=>esc(x.name),sp=(x)=>d.ph==x;
+const act=d.ph=='w2'?m:p,H=done?(w?(m&&t.k=='mouton'?'Pareil !':'Gagné, '+n(p)+' !'):'Perdu, '+n(p)+'…'):'À toi, '+n(act);
+const J=(a='Gagné',b='Perdu')=>`<div class="row"><button class="btn" data-a="res" data-v="1">${a}</button><button class="btn w" data-a="res" data-v="0">${b}</button></div>`,
+B=(a,v,x)=>`<button class="btn" data-a="${a}" data-v="${v}">${x}</button>`,heads=(a,l)=>`<div class="tg">${l.map(q=>`<button data-a="${a}" data-v="${q.id}">${av(q)}${n(q)}</button>`).join('')}</div>`,
+sec=x=>`<p class="c" style="font-weight:600">${x}</p>`,tm=S.opt.t&&LIM[t.k]&&d.ph=='go'?'<div class="tm"><i id="tm"></i></div><p id="tx" class="c" style="font-weight:600" aria-live="assertive"></p>':'';
+let b='';
+if(d.ph=='intro')b=`<p>${rule(t.k)}</p>`+B('ph',t.k=='langue'||t.k=='chante'?'go':'card',{chante:'Voir le mot et chanter',langue:'Voir la phrase',cinq:'Voir la carte',balance:'Voir la question',mouton:'Choisir mon binôme'}[t.k]||'Voir ma carte en secret');
+else if(done){b=(t.k=='mouton'&&m?`<p class="c">${c[0]}</p><div class="duo"><div>${av(p)}${n(p)}<b>${esc(d.a1||'…')}</b></div><div>${av(m)}${n(m)}<b>${esc(d.a2||'…')}</b></div></div>`:t.k=='mytho'?sec(d.vrai?"C'était vrai !":"C'était du mytho !"):t.k=='balance'?sec(`Pari : ${esc(by(d.bet).name)}. Le plus pointé : ${esc(by(d.vote).name)}.`):`<p class="big ${t.k=='langue'||t.k=='cinq'||t.k=='mime'?'m':''}">${c[0]}</p>`)
++`<div class="card hi c"><p class="f" style="font-size:22px">${w?`+${d.gain} point${d.gain>1?'s':''}${t.k=='mouton'?' chacun':''}`:d.mini?esc(d.mini):`${n(p)} boit ${gor(1)}`}</p>${d.stars.length?`<p style="font-weight:600">${d.stars.map(i=>esc(by(i).name)).join(' et ')} gagne${d.stars.length>1?'nt':''} une étoile ★</p>`:''}</div>
+${B('next','',d.i<RD*2-1?'Au tour de '+esc(by(who(d.i+1)).name):'Voir le résultat')}${!d.snap?'':`<button class="link" data-a="fix">${w?"Erreur : c'était perdu":t.k=='mouton'?'Compter comme pareil':"Erreur : c'était gagné"}</button>`}`}
+else if(t.k=='mime')b=d.ph=='card'?`<p class="nt c">Pour toi seulement</p><p class="big">${c[0]}</p>`+B('ph','go','Lancer le chrono'):tm+`<details><summary class="link c" style="list-style:none">Revoir ma carte en secret</summary><p class="big m">${c[0]}</p></details>`+J('Trouvé','Pas trouvé');
+else if(t.k=='interdit')b=`${tm}<p class="nt c">${n(p)} et le camp d'en face peuvent regarder</p><p class="big">${c[0]}</p><ul class="ban">${c.slice(1).map(x=>`<li>${x}</li>`).join('')}</ul>`+(d.ph=='card'?B('ph','go','Lancer le chrono'):J('Trouvé','Raté ou mot interdit'));
+else if(t.k=='cinq')b=d.ph=='card'?`<p class="nt c">Un adversaire lit à voix haute, puis lance le chrono</p><p class="big m">Cite ${c[0]}</p>`+B('ph','go','Top !'):tm+`<p class="big m">Cite ${c[0]}</p>`+J('Les 3 y sont','Trop tard');
+else if(t.k=='chante')b=tm+`<p class="nt c">Chante une chanson avec ce mot</p><p class="big" style="font-size:46px">${c[0]}</p>`+J();
+else if(t.k=='langue')b=`<p class="nt c">3 fois de suite, vite et sans te tromper</p><p class="big m">${c[0]}</p>`+J('Sans faute','Raté');
+else if(t.k=='mytho')b=d.ph=='card'?`<p class="nt c">Pour toi seulement</p><p class="big" style="font-size:42px;color:${d.vrai?'#7fd49a':'#ff8a70'}">${d.vrai?'Dis la vérité':'Invente tout'}</p><p class="big m">${c[0]}</p>`+B('ph','go',"C'est bon, je raconte"):`<p class="big m">${c[0]}</p>${sec("Écoutez l'histoire, posez vos questions. Puis le camp d'en face vote.")}<div class="row"><button class="btn w" data-a="mv" data-v="1">C'est vrai</button><button class="btn w" data-a="mv" data-v="0">Mytho !</button></div>`;
+else if(t.k=='balance')b=`<p class="big m">${c[0]}</p>`+(d.ph=='card'?sec("Lis la question à voix haute, puis cache l'écran et parie : qui sera le plus pointé ?")+heads('bet',P()):sec('Pari enregistré. À trois, tout le monde pointe quelqu\'un du doigt. Touchez le plus pointé.')+heads('vote',P())+'<p class="nt c">Égalité ? Repointez.</p>');
+else if(t.k=='mouton')b=d.ph=='card'?sec('Avec qui es-tu connecté ?')+heads('mate',mts()):`<p class="big">${c[0]}</p>${sec(d.ph=='w1'?`Écris ta réponse sans la montrer à ${n(m)}.`:`${n(p)} a répondu. À toi, sans tricher !`)}<label for="mm" class="nt">Réponse de ${n(act)}</label><input type="text" id="mm" maxlength="40" autocomplete="off" autocapitalize="sentences">`+B('word','',d.ph=='w1'?'Valider et passer à '+n(m):'Comparer');
+return back()+camps(1)+`<div class="who"><div class="${done?(w?'hop':'sad'):'bob'}">${av(act)}</div><div><p style="font-weight:600">${esc(t.n)}, manche ${Math.floor(d.i/2)+1} sur ${RD}</p><h2 aria-live="polite">${H}</h2></div></div><div class="card stack">${b}</div>`},
 
-end(){const d=S.duel,[a,b]=score(),w=a==b?null:a>b?d.A:d.B,l=w||[...d.A,...d.B],un=[...d.A,...d.B].map(by).filter(p=>p.bonus.length);
+end(){const d=S.duel,[a,b]=score(),w=a==b?null:a>b?d.A:d.B,l=w||[...d.A,...d.B];
 return back()+`<h2 class="c">${w?(w.length>1?'Victoire du camp '+(a>b?'rouge':'bleu')+' !':esc(by(w[0]).name)+' gagne le duel !'):'Égalité parfaite !'}</h2>
 <div style="display:flex;justify-content:center;margin:16px 0 0">${l.map(i=>`<div class="hop" style="flex:0 1 ${l.length>2?120:170}px">${av(by(i))}</div>`).join('')}</div>
-<div class="card c" style="margin-top:14px"><p class="f" style="font-size:52px"><span style="color:#ff7a5c">${a}</span> – <span style="color:#6db3d6">${b}</span></p><p>Chaque bonne réponse vaut 1 point au classement.</p></div>
-<div class="stack" style="margin-top:14px">${un.length?`<div class="card"><h3>Bonus à jouer</h3>${un.map(bon).join('')}</div>`:''}<button class="btn" data-a="rank">Voir le classement</button><button class="btn w" data-a="again">Duel suivant</button></div>`},
+<div class="card c" style="margin-top:14px"><p class="f" style="font-size:52px"><span style="color:#ff7a5c">${a}</span> – <span style="color:#6db3d6">${b}</span></p></div>
+<div class="stack" style="margin-top:14px"><button class="btn" data-a="rank">Voir le classement</button><button class="btn w" data-a="again">Duel suivant</button></div>`},
 
-rank(){const l=P().sort((x,y)=>y.pts-x.pts||y.ok-x.ok||x.id-y.id),r=p=>1+l.filter(o=>o.pts>p.pts).length,un=l.filter(p=>p.bonus.length),pod=l.length>2?[l[1],l[0],l[2]]:[l[1],l[0]],any=l.some(p=>p.pts);
-return back()+`<h2 class="c">Classement général</h2>${any?`<div class="pod" ${l.length<3?'style="grid-template-columns:1fr 1.15fr 1fr"':''}>${pod.map(p=>`<div>${av(p)}<div class="blk" style="padding-bottom:${[0,44,24,8][Math.min(3,r(p))]}px"><b>${r(p)}${r(p)==1?'er':'e'}</b>${esc(p.name)}<br>${p.pts} pt${p.pts>1?'s':''}</div></div>`).join('')}</div>`:'<p class="c" style="margin:10px 0 14px">Aucun point pour le moment : lancez le premier duel !</p>'}
-<div class="card" style="position:relative">${l.map(p=>{const[x,y]=NEXT(p.ok);return`<div class="li"><span class="r">${r(p)}</span><div>${av(p)}</div><div><b>${esc(p.name)}</b><div class="pg"><i style="width:${(p.ok-x)/(y-x)*100}%"></i></div><small>Bonus dans ${y-p.ok} bonne${y-p.ok>1?'s':''} réponse${y-p.ok>1?'s':''}${p.sips?` · ${p.sips} gorgée${p.sips>1?'s':''}`:''}${p.gages?` · ${p.gages} gage${p.gages>1?'s':''}`:''}</small></div><span class="p">${p.pts}</span></div>`}).join('')}</div>
-<div class="stack" style="margin-top:14px">${un.length?`<div class="card"><h3>Bonus à jouer</h3>${un.map(bon).join('')}</div>`:''}
-<button class="btn" data-a="${S.duel&&S.duel.st&&S.duel.st!='end'?'play':'again'}">${S.duel&&S.duel.st&&S.duel.st!='end'?'Reprendre le duel':'Duel suivant'}</button>
-<div class="card"><h3>Les bonus</h3><p>3 bonnes réponses : ${alc()?gor(dr().a):'un mini-gage'} à donner. 6 : un gage à donner. 10 : un gros bonus au choix. Puis ça recommence.</p></div></div>`}};
-const BN={1:()=>alc()?gor(dr().a)+' à donner':'Mini-gage à donner',2:()=>'Gage à donner',3:()=>'Gros bonus'};
-const bon=p=>p.bonus.map((b,i)=>`<div class="li" style="grid-template-columns:46px 1fr auto"><div>${av(p)}</div><div><b>${esc(p.name)}</b><small>${BN[b]()}</small></div><button class="btn s" style="width:auto" data-a="bonus" data-v="${p.id}" data-i="${i}">Jouer</button></div>`).join('');
+rank(){const l=P().sort((x,y)=>y.pts-x.pts||y.ok-x.ok||x.id-y.id),r=p=>1+l.filter(o=>o.pts>p.pts).length,pod=l.length>2?[l[1],l[0],l[2]]:[l[1],l[0]],mx=Math.max(10,Math.ceil((l[0].pts+1)/5)*5),on=S.duel&&S.duel.st&&S.duel.st!='end';
+return back()+`<h2 class="c">Classement général</h2>${l[0].pts?`<div class="pod">${pod.map(p=>`<div>${av(p)}<div class="blk" style="padding-bottom:${[0,44,24,8][Math.min(3,r(p))]}px"><b>${r(p)}${r(p)==1?'er':'e'}</b>${esc(p.name)}</div></div>`).join('')}</div>`:'<p class="c" style="margin:10px 0 14px">Aucun point pour le moment : lancez le premier duel !</p>'}
+<div class="card" style="padding-block:6px">${l.map(p=>{const f=Math.min(1,p.pts/mx),k=PAL-p.ok%PAL;return`<div class="lane"><div class="hd"><span class="r">${r(p)}</span><b>${esc(p.name)}</b>${star(p.st)}<span>${p.pts} pt${p.pts>1?'s':''}</span></div><div class="trk"><i style="width:calc(${f} * (100% - 42px) + ${f?21:0}px)"></i><div style="left:calc(${f} * (100% - 42px))">${av(p)}</div></div><div class="ft"><span>Étoile dans ${k} point${k>1?'s':''}${p.sips?` · ${gor(p.sips)}`:''}${p.gages?` · ${p.gages} gage${p.gages>1?'s':''}`:''}${p.sh?' · bouclier':''}${p.x2?' · points doublés':''}</span>${p.st?`<button class="btn s" style="width:auto" data-a="shop" data-v="${p.id}">Acheter</button>`:''}</div></div>`}).join('')}</div>
+<div class="stack" style="margin-top:14px"><button class="btn" data-a="${on?'play':'again'}">${on?'Reprendre le duel':'Duel suivant'}</button><p class="c nt">Une étoile tous les ${PAL} points gagnés.</p></div>`},
 
-function camps(q){const d=S.duel,sc=q?i=>`<div class="pips">${[0,1,2,3,4].map(k=>{const a=d.ans[k*2+i];return`<i class="${a==null?'':a===0?'y':'n'}"></i>`}).join('')}</div>`:()=>'';
+shop(){const p=by(S.who<S.n?S.who:0);
+return back()+`<h2 class="c">Boutique</h2><p class="c nt" style="margin-top:6px">Une étoile tous les ${PAL} points gagnés. Qui achète ?</p>
+<div class="who2">${P().map(q=>`<button data-a="shop" data-v="${q.id}" aria-pressed="${q==p}">${av(q)}${esc(q.name)}<br>${star(q.st)}</button>`).join('')}</div>
+<div class="card">${OFF().map(o=>{const has=p[o.k]>0&&(o.k=='sh'||o.k=='x2');return`<div class="offer"><div><h3>${o.n}</h3><p class="nt">${o.d}</p></div><button class="btn s" data-a="buy" data-v="${o.id}" ${has||p.st<o.p?'disabled':''} aria-label="${o.n}, ${o.p} étoile${o.p>1?'s':''}">${has?'Actif':'★ '+o.p}</button></div>`}).join('')}</div>
+<p class="c" style="margin:14px 0;font-weight:600">${esc(p.name)} a ${p.st} étoile${p.st>1?'s':''}</p><button class="btn w" data-a="rank">Voir le classement</button>`}};
+const RD=3,LIM={mime:60,interdit:45,cinq:5,chante:10};
+const OFF=()=>[{id:'sip',k:'sip',p:1,n:alc()?'La tournée':'Le mini-gage',d:alc()?`${gor(dr().a)} à donner`:'Un mini-gage à donner'},{id:'sh',k:'sh',p:1,n:'Le bouclier',d:'Annule la prochaine attaque reçue'},{id:'x2',k:'x2',p:1,n:'Points doublés',d:'Ta prochaine manche gagnée vaut 2 points'},{id:'gage',k:'gage',p:2,n:'Le gage',d:'Un vrai gage à donner'},alc()?{id:'big',k:'sip',p:3,n:'La grosse tournée',d:`${gor(dr().b)} à répartir`}:{id:'big2',k:'gage',p:3,n:'Double gage',d:'2 gages à donner'},{id:'steal',k:'steal',p:3,n:'Le braquage',d:"Vole 2 points à quelqu'un"}];
+const rule=k=>{const g=S.duel.size>1?'ton équipe':'le groupe';return{mime:`Mime sans un mot. Si ${g} trouve en 60 secondes, c'est gagné.`,mouton:'Choisis un binôme. Chacun écrit sa réponse en secret : si vous mettez la même chose, 1 point chacun.',cinq:'Tu as 5 secondes pour citer 3 choses.',mytho:"L'appli te dit en secret de raconter une vraie histoire ou de l'inventer. Tu gagnes si le camp d'en face se trompe.",balance:'Parie en secret sur la personne que tout le monde va pointer du doigt. Tu gagnes si tu as vu juste.',interdit:`Fais deviner le mot à ${g} en 45 secondes, sans dire les 4 mots interdits.`,langue:'Répète la phrase 3 fois de suite sans te tromper.',chante:'Un mot apparaît : tu as 10 secondes pour chanter une chanson qui le contient.'}[k]};
+const cur=()=>by(who(S.duel.i)),mts=()=>{const d=S.duel,p=cur(),c=(d.i%2?d.B:d.A).filter(i=>i!=p.id);if(c.length)return c.map(by);const o=P().filter(q=>q!=p&&!d.A.includes(q.id)&&!d.B.includes(q.id));return o.length?o:P().filter(q=>q!=p)};
+
+function camps(q){const d=S.duel,sc=q?i=>`<div class="pips">${[0,1,2].map(k=>{const a=d.res[k*2+i];return`<i class="${a==null?'':a?'y':'n'}"></i>`}).join('')}</div>`:()=>'';
 const c=(l,k,i)=>`<div class="camp ${k}">${l.length?`<div class="m">${l.map(x=>`<div class="pop" ${q?'style="flex-basis:50px"':''}>${av(by(x))}</div>`).join('')}</div>${q?'':`<small>${l.map(x=>esc(by(x).name)).join(', ')}</small>`}${sc(i)}`:`<p style="padding-top:34px;font-weight:700">Camp ${i?'bleu':'rouge'}</p>`}</div>`;
 return`<div class="camps">${c(d.A,'a',0)}<span class="f" style="font-size:24px;color:var(--mut)">VS</span>${c(d.B,'b',1)}</div>`}
 const who=i=>{const l=i%2?S.duel.B:S.duel.A;return l[Math.floor(i/2)%l.length]};
-const score=()=>[0,1].map(c=>S.duel.ans.filter((a,i)=>i%2==c&&a===0).length);
+const score=()=>[0,1].map(c=>S.duel.res.filter((a,i)=>i%2==c&&a).length);
 const pool=()=>{const l=P().filter(p=>!S.duel.A.includes(p.id)),m=Math.min(...l.map(p=>p.played));return l.map(p=>({...p,w:1/(1+1.5*(p.played-m))}))};
 
 /* roue */
@@ -443,39 +230,54 @@ const f=now=>{if(!g.isConnected){busy=false;return}const k=Math.min(1,Math.max(0
 if(k<1)requestAnimationFrame(f);else{win();setTimeout(()=>{busy=false;if(g.isConnected)done(x,i)},650)}};requestAnimationFrame(f)}
 
 /* partie */
-const fresh=()=>{S.duel={st:'pick',size:size(),A:[],B:[],th:null,qs:[],ord:[],ans:[],i:0};go('pick')};
+const fresh=()=>{S.duel={st:'pick',size:size(),A:[],B:[],th:null,qs:[],res:[],i:0};go('pick')};
 function mates(cap,rest,z){return[cap,...shuf(rest).sort((a,b)=>by(a).played-by(b).played).slice(0,z-1)]}
 function landed(x){const d=S.duel;
 if(d.st=='theme'){d.th=T.indexOf(x.t);save();draw();return}
 const free=P().map(p=>p.id).filter(i=>!d.A.includes(i)&&i!=x.p.id);
 if(!d.A.length){d.A=mates(x.p.id,free,d.size);const o=P().filter(p=>!d.A.includes(p.id));if(o.length==1)d.B=[o[0].id]}
 else d.B=mates(x.p.id,free,d.size);save();draw()}
-function begin(){const d=S.duel,q=T[d.th].q,k=T[d.th].k;let f=q.map((_,i)=>i).filter(i=>!(S.used[k]||[]).includes(i));if(f.length<10){S.used[k]=[];f=q.map((_,i)=>i)}
-d.qs=shuf(f).slice(0,10);S.used[k]=[...(S.used[k]||[]),...d.qs];d.ord=d.qs.map(()=>shuf([0,1,2,3]));d.ans=[];d.i=0;d.st='quiz';left=S.opt.t;go('quiz')}
-function answer(v){const d=S.duel;if(d.ans[d.i]!=null)return;clearInterval(timer);d.ans[d.i]=v;const p=by(who(d.i));
-if(v===0){p.pts++;p.ok++;const m=p.ok%10,b=m==3?1:m==6?2:m==0?3:0;win();if(b){p.bonus.push(b);toast(p.name+' débloque : '+BN[b]())}}else lose();save();draw()}
-function next(){const d=S.duel;if(d.i<9){d.i++;left=S.opt.t;go('quiz')}else{d.st='end';[...d.A,...d.B].forEach(i=>by(i).played++);go('end')}}
-function clock(){clearInterval(timer);if(S.scr!='quiz'||!S.opt.t||S.duel.ans[S.duel.i]!=null)return;if(!left)left=S.opt.t;let sec=Math.ceil(left);const u=()=>{const e=$('#tm');if(e){e.style.width=left/S.opt.t*100+'%';e.style.background=left<=5?'#ff3020':''}};u();
-timer=setInterval(()=>{if(document.hidden)return;left-=.1;u();const c=Math.ceil(left);if(c!=sec){sec=c;if(c<=5&&c>0)beep(660,.06)}if(left<=0){left=0;answer(-1)}},100)}
+function begin(){const d=S.duel,q=T[d.th].q,k=T[d.th].k,N=RD*2;let f=q.map((_,i)=>i).filter(i=>!(S.used[k]||[]).includes(i));if(f.length<N){S.used[k]=[];f=q.map((_,i)=>i)}
+d.qs=shuf(f).slice(0,N);S.used[k]=[...(S.used[k]||[]),...d.qs];d.res=[];d.i=0;d.st='quiz';round();go('quiz')}
+function round(){Object.assign(S.duel,{ph:'intro',mate:null,a1:'',a2:'',bet:null,vote:null,vrai:rnd(2),stars:[],gain:0,mini:'',snap:null});left=0;late=0}
+let late=0;
+function phase(v){const d=S.duel;d.ph=v;if(v=='go'){left=0;late=0;beep(880,.12)}save();draw();scrollTo(0,0)}
+const KEEP=['pts','ok','st','sips','gages','x2'];
+function settle(w){const d=S.duel,p=cur();clearInterval(timer);if(d.snap)d.snap.forEach((x,i)=>Object.assign(S.pl[i],x));else d.snap=S.pl.map(q=>Object.fromEntries(KEEP.map(k=>[k,q[k]])));
+d.res[d.i]=w?1:0;d.stars=[];d.mini='';d.gain=0;
+if(w){d.gain=p.x2?2:1;const l=T[d.th].k=='mouton'?[p,by(d.mate)]:[p];l.forEach(q=>{const o=Math.floor(q.ok/PAL);q.pts+=d.gain;q.ok+=d.gain;const n=Math.floor(q.ok/PAL)-o;if(n){q.st+=n;d.stars.push(q.id)}});win()}
+else{if(alc()&&!p.sober)p.sips++;else{p.gages++;d.mini=MINIS[rnd(MINIS.length)]}lose()}
+if(w)p.x2=0;d.ph='done';save();draw();scrollTo(0,0)}
+const nrm=s=>s.toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,"' ").replace(/\b(un|une|des|du|de|la|le|les|l'|d'|mon|ma|mes|son|sa|ses)(?= )/g,' ').replace(/[^a-z0-9 ]/g,'').split(/\s+/).filter(Boolean).map(x=>x.length>3?x.replace(/[sx]$/,''):x).join('');
+function lev(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!=b[j-1]));p=c}return p[b.length]}
+const same=(a,b)=>{a=nrm(a);b=nrm(b);return!!a&&(a==b||Math.min(a.length,b.length)>4&&lev(a,b)<2)};
+function word(){const d=S.duel,v=$('#mm').value.trim();if(!v)return toast("Écris d'abord ta réponse");if(d.ph=='w1'){d.a1=v;phase('w2')}else{d.a2=v;settle(same(d.a1,d.a2))}}
+function next(){const d=S.duel;if(d.ph!='done')return;if(d.i<RD*2-1){d.i++;round();go('quiz')}else{d.st='end';[...d.A,...d.B].forEach(i=>by(i).played++);go('end')}}
+function clock(){clearInterval(timer);const d=S.duel,L=d&&S.scr=='quiz'&&d.ph=='go'&&S.opt.t?(LIM[T[d.th].k]||0)*S.opt.t:0;if(!L)return;
+const u=()=>{const e=$('#tm'),x=$('#tx');if(!e)return;e.style.width=left/L*100+'%';e.style.background=left<=5&&L>10?'#ff3020':'';x.textContent=late?'Temps écoulé !':Math.ceil(left)+' s'};
+if(!left&&!late)left=L;let sec=Math.ceil(left);u();if(late)return;
+timer=setInterval(()=>{if(document.hidden)return;left-=.1;const c=Math.ceil(left);if(c!=sec){sec=c;if(c<=5&&c>0)beep(660,.06)}if(left<=0){left=0;late=1;clearInterval(timer);[0,.18,.36].forEach(a=>beep(180,.16,'sawtooth',.12,a))}u()},100)}
 function draw(){let s=S.scr;if(['pick','theme','quiz','end'].includes(s)&&!S.duel)s=S.scr='home';app.innerHTML=V[s]();clock()}
 
-/* bonus */
+/* achats */
 let B=null;
 const open=h=>{sh.innerHTML='<div class="sheet stack pop">'+h+'</div>';sh.classList.add('on');sh.scrollTop=0;document.body.style.overflow='hidden'},close=()=>{sh.classList.remove('on');sh.innerHTML='';document.body.style.overflow=''};
 const targets=()=>`<div class="tg">${P().filter(p=>p.id!=B.p.id).map(p=>`<button data-a="tgt" data-v="${p.id}">${av(p)}${esc(p.name)}${B.got[p.id]?`<br><span style="color:var(--acc)">+${B.got[p.id]}</span>`:p.sober&&alc()&&B.k=='sip'?'<br><small>ne boit pas</small>':''}</button>`).join('')}</div>`;
-function bsheet(){const n=esc(B.p.name),x='<button class="link" data-a="close">Plus tard</button>';
-if(B.k=='big')return open(`<h2>Gros bonus pour ${n}</h2><p>Choisis ta récompense.</p>${alc()?'<button class="btn" data-a="big" data-v="sip">'+gor(dr().b)+' à répartir</button>':''}<button class="btn" data-a="big" data-v="gage">2 gages à donner</button><button class="btn" data-a="big" data-v="steal">Voler 2 points à quelqu'un</button>${x}`);
-if(B.k=='sip')open(`<h2>${n}, ${alc()?`encore ${gor(B.left)} à donner`:'donne un mini-gage'}</h2><p>Touche un visage${alc()?', une fois par gorgée':''}.</p>${targets()}${B.used?'':x}`);
-if(B.k=='gage')open(`<h2>Gage choisi par ${n}</h2><div class="card hi"><p class="f" style="font-size:24px">${esc(B.g)}</p></div>${B.re?'<button class="btn w s" data-a="redraw">Changer de gage (une fois)</button>':''}<p>À qui le donnes-tu ?${B.left>1?' Il en restera un autre.':''}</p>${targets()}${B.used?'':x}`);
-if(B.k=='steal')open(`<h2>${n} vole 2 points</h2><p>À qui ?</p>${targets()}`)}
 const ng=()=>GAGES[rnd(GAGES.length)];
-function useB(){if(!B.used){B.used=1;B.p.bonus.splice(B.i,1)}}
+function buy(id){const p=by(S.who<S.n?S.who:0),o=OFF().find(o=>o.id==id);if(!o||p.st<o.p)return;const used=()=>{if(S.duel)S.duel.snap=null};
+if(o.k=='sh'||o.k=='x2'){p.st-=o.p;p[o.k]=1;used();win();toast(o.k=='sh'?'Bouclier activé pour '+p.name:'Prochaine manche gagnée : 2 points');save();return draw()}
+B={p,k:o.k,cost:o.p,got:{},paid:0,re:1,g:ng(),left:id=='big'?dr().b:id=='sip'&&alc()?dr().a:id=='big2'?2:1};bsheet()}
+function bsheet(){const n=esc(B.p.name),x=B.paid?'':'<button class="link" data-a="close">Annuler l\'achat</button>';
+if(B.k=='sip')open(`<h2>${n}, ${alc()?`encore ${gor(B.left)} à donner`:'donne un mini-gage'}</h2><p>Touche un visage${alc()?', une fois par gorgée':''}.</p>${targets()}${x}`);
+if(B.k=='gage')open(`<h2>Gage choisi par ${n}</h2><div class="card hi"><p class="f" style="font-size:24px">${esc(B.g)}</p></div>${B.re?'<button class="btn w s" data-a="redraw">Changer de gage (une fois)</button>':''}<p>À qui le donnes-tu ?${B.left>1?' Il en restera un autre.':''}</p>${targets()}${x}`);
+if(B.k=='steal')open(`<h2>${n} vole 2 points</h2><p>À qui ?</p>${targets()}${x}`)}
 function result(t,m,big){open(`<div style="width:150px;margin:auto" class="hop">${av(t)}</div><h2 class="c">${m}</h2>${big?`<div class="card hi c"><p class="f" style="font-size:24px">${esc(big)}</p></div>`:''}<button class="btn" data-a="${B.left>0?'more':'close'}">${B.left>0?'Continuer':'C\'est fait'}</button>`);win();save()}
-function tgt(t){useB();
+function tgt(t){if(!B.paid){B.paid=1;if(S.duel)S.duel.snap=null;B.p.st-=B.cost}
+if(t.sh){t.sh=0;B.left=0;return result(t,`Bouclier ! Rien pour ${esc(t.name)}`,"L'attaque tombe à l'eau et le bouclier est usé.")}
 if(B.k=='steal'){const v=Math.min(2,t.pts);t.pts-=v;B.p.pts+=v;B.left=0;return result(t,v?`${esc(B.p.name)} prend ${v} point${v>1?'s':''} à ${esc(t.name)}`:`${esc(t.name)} n'a aucun point à voler !`)}
 if(B.k=='gage'){const g=B.g;t.gages++;B.left--;B.g=ng();B.re=1;return result(t,'Gage pour '+esc(t.name),g)}
-if(!alc()||t.sober){t.gages++;B.left=alc()?B.left-1:0;return result(t,'Mini-gage pour '+esc(t.name),MINIS[rnd(MINIS.length)])}
-t.sips++;B.got[t.id]=(B.got[t.id]||0)+1;B.left--;beep(500,.1,'triangle',.1);save();if(B.left)bsheet();else{const l=Object.entries(B.got).map(([i,n])=>`${esc(by(i).name)} : ${n}`).join(', ');result(t,'À la vôtre !',(dr().p?'Petites gorgées':'Gorgées')+' à prendre. '+l.replace(/&#(\d+);/g,(_,c)=>String.fromCharCode(c)))}}
+if(!alc()||t.sober){t.gages++;B.left--;return result(t,'Mini-gage pour '+esc(t.name),MINIS[rnd(MINIS.length)])}
+t.sips++;B.got[t.id]=(B.got[t.id]||0)+1;B.left--;beep(500,.1,'triangle',.1);save();if(B.left)bsheet();else result(t,'À la vôtre !',(dr().p?'Petites gorgées':'Gorgées')+' à prendre. '+Object.entries(B.got).map(([i,n])=>by(i).name+' : '+n).join(', '))}
 
 /* éditeur : photo puis détourage de la tête (decoupe.js) */
 const W=300,H=380;let E=null;
@@ -507,22 +309,24 @@ function del(){const i=E.p.id;if(inDuel())return toast("Finis d'abord le duel en
 const A={home:()=>go('home'),rank:()=>go('rank'),add(){if(S.n>=MAX)return;S.n++;if(S.duel&&!inDuel())S.duel=null;save();draw();edit(S.n-1)},del,oval,
 play(){const d=S.duel;d&&d.st&&d.st!='end'?go(d.st):fresh()},again:fresh,
 dr(v){S.opt.dr=v;save();draw()},t(v){S.opt.t=+v;left=0;save();draw()},snd(v){S.opt.snd=+v;save();draw();beep(700)},
-size(v){if(busy)return;S.size=+v;S.duel.size=+v;save();draw()},spin:()=>spin(landed),totheme(){S.duel.st='theme';go('theme')},begin,ans:v=>answer(+v),next,
-bonus(v,el){B={p:by(v),i:+el.dataset.i,got:{},left:1,used:0};const k=B.p.bonus[B.i];if(k==1){B.k='sip';B.left=alc()?dr().a:1}if(k==2){B.k='gage';B.g=ng();B.re=1}if(k==3)B.k='big';bsheet()},
-big(v){B.k=v;B.left=v=='sip'?dr().b:v=='gage'?2:1;B.g=ng();B.re=1;bsheet()},redraw(){let g;do g=ng();while(g==B.g);B.g=g;B.re=0;bsheet()},tgt:v=>tgt(by(v)),more:()=>bsheet(),
+size(v){if(busy)return;S.size=+v;S.duel.size=+v;save();draw()},spin:()=>spin(landed),totheme(){S.duel.st='theme';go('theme')},begin,next,shop(v){if(v!=null)S.who=+v;S.scr=='shop'?(save(),draw()):go('shop')},buy,ph:phase,res:v=>settle(+v),fix(){settle(!S.duel.res[S.duel.i])},word,
+mv(v){settle(+v!=S.duel.vrai)},bet(v){S.duel.bet=+v;phase('go')},vote(v){S.duel.vote=+v;settle(S.duel.bet==v)},mate(v){S.duel.mate=+v;phase('w1')},
+redraw(){let g;do g=ng();while(g==B.g);B.g=g;B.re=0;bsheet()},tgt:v=>tgt(by(v)),more:()=>bsheet(),
 close(){close();draw()},edit:v=>edit(+v),okedit(){if(E.st=='wait')return toast('Encore un instant, je découpe la tête');const v=$('#nm').value.trim();if(v)E.p.name=v;E=null;close();save();draw()},
 sober(v,el){E.p.sober=+v;press(el);save()},
-reset(){open('<h2>Remettre les scores à zéro ?</h2><p>Les joueurs et leurs visages restent. Les points, les bonus et le duel en cours sont effacés.</p><button class="btn" data-a="doreset">Remettre à zéro</button><button class="btn w" data-a="close">Annuler</button>')},
-doreset(){S.pl.forEach(p=>Object.assign(p,{pts:0,ok:0,played:0,sips:0,gages:0,bonus:[]}));S.duel=null;close();go('home')}};
+reset(){open('<h2>Remettre les scores à zéro ?</h2><p>Les joueurs et leurs visages restent. Les points, les étoiles et le duel en cours sont effacés.</p><button class="btn" data-a="doreset">Remettre à zéro</button><button class="btn w" data-a="close">Annuler</button>')},
+doreset(){S.pl.forEach(p=>Object.assign(p,{pts:0,ok:0,played:0,sips:0,gages:0,st:0,sh:0,x2:0}));S.duel=null;close();go('home')}};
 const press=el=>[...el.parentNode.children].forEach(b=>b.setAttribute('aria-pressed',b==el));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&A[b.dataset.a])A[b.dataset.a](b.dataset.v,b)});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='mm')word()});
 document.addEventListener('change',e=>{if(e.target.type=='file'&&E){load(e.target.files[0]);e.target.value=''}});
 document.addEventListener('input',e=>{if(e.target.id=='zm'){zoom(+e.target.value);paint()}if(e.target.id=='nm'&&E&&e.target.value.trim()){E.p.name=e.target.value.trim();save()}});
 
 /* démarrage */
 const hot=window.claude&&window.claude.hot;
 const start=d=>{let s=d&&d.pl?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(s&&Array.isArray(s.pl)&&s.opt){if(s.v==1){s.opt={dr:s.opt.alc?'biere':'sans',t:s.opt.t,snd:s.opt.snd};s.pl.forEach(p=>{p.img='';delete p.acc});s.v=2}
-if(s.v==2){while(s.pl.length<MAX)s.pl.push(blank(s.pl.length));s.pl.length=MAX;s.pl.forEach((p,i)=>p.col=COL[i]);if(!DR[s.opt.dr])s.opt.dr='biere';S={...neu(),...s}}}draw()};
+if(s.v==2){s.pl.forEach(p=>{p.st=Math.floor((p.ok||0)/PAL);p.sh=p.x2=0;delete p.bonus});s.opt.t=s.opt.t?1:0;s.duel=null;s.used={};s.scr='home';s.v=3}
+if(s.v==3){while(s.pl.length<MAX)s.pl.push(blank(s.pl.length));s.pl.length=MAX;s.pl.forEach((p,i)=>p.col=COL[i]);if(!DR[s.opt.dr])s.opt.dr='biere';S={...neu(),...s}}}draw()};
 if(hot&&hot.snapshot)hot.snapshot(()=>S);
 hot&&hot.ready?hot.ready(start):start(hot&&hot.data);
 }
