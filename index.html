@@ -134,6 +134,31 @@ select,textarea{width:100%;font:600 17px Barlow,sans-serif;color:var(--txt);back
 .pg{height:5px;border-radius:3px;background:#000;overflow:hidden;margin:6px 0}.pg i{display:block;height:100%;background:var(--acc)}
 .tg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tg button{border:1px solid var(--line);border-radius:4px;background:#131416;padding:9px 4px 7px;font-weight:600;font-size:15px;overflow-wrap:anywhere;color:var(--txt)}.tg .av{width:64px;max-width:90%;margin:0 auto 6px}
 #toast{position:fixed;left:16px;right:16px;top:12px;z-index:20;text-align:center;pointer-events:none}#toast span{display:inline-block;background:var(--txt);color:#131416;border-radius:3px;padding:10px 16px;font-weight:600;box-shadow:0 4px 16px #000}
+/* mode tablette : .bl = blocs invisibles sur téléphone */
+.bl{display:contents}
+body.tab{font-size:20px}.tab .tourD,.tab .tourG{min-width:0}.tab #app{max-width:1360px;padding:20px 28px 32px}
+.tab h2{font-size:42px}.tab h3{font-size:26px}.tab .nt,.tab .sol small,.tab .c.nt{font-size:17px!important}
+.tab .btn{font-size:25px;min-height:68px;padding:16px 22px}.tab .btn.s{font-size:20px;min-height:58px;padding:13px 18px}.tab .link{min-height:52px;font-size:19px}
+.tab .seg button{min-height:54px;font-size:18px;padding:8px 18px}.tab .card{padding:22px}.tab .stack{gap:18px}
+.tab .logo h1{font-size:64px}.tab .logo svg{left:-28px;width:calc(100% + 56px)}
+.tab .bar{grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:24px 14px}.tab .seat .av,.tab .seat.add .plus{width:min(92%,150px)}.tab .seat span{font-size:18px;padding:8px 4px}
+.tab .strip{gap:10px}.tab .strip div{width:64px;font-size:17px}.tab .turn>div:first-child{flex-basis:130px}.tab .who>div:first-child{flex-basis:140px}
+.tab .wheel{width:min(100%,620px)}
+.tab .etroit{display:block;max-width:900px;margin:auto}
+.tab .q,.tab .big.m{font-size:34px}.tab .big{font-size:48px}.tab .ban li{font-size:22px;padding:14px}.tab .duo b{font-size:32px}.tab .duo .av{width:120px}
+.tab .tm{height:12px}.tab input[type=text],.tab select,.tab textarea{font-size:22px;min-height:62px}
+.tab .sheet{max-width:760px;padding:28px 26px}.tab .tg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.tab .tg button{font-size:19px;padding:14px 6px 10px}.tab .tg .av{width:100px}
+.tab .who2{margin-inline:0;padding-inline:0;flex-wrap:wrap}.tab .who2 button{flex-basis:112px;font-size:17px}.tab .who2 .av{width:70px}
+.tab #bd{margin:14px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}.tab .vue{height:calc(100vh - 430px);height:calc(100dvh - 430px);min-height:460px;max-height:none}.tab .zz button{width:58px;height:58px;font-size:30px}
+.tab .sol{grid-template-columns:28px 56px 1fr auto;padding:12px 0}.tab .des svg{width:76px}.tab #pv{width:260px}.tab .pod{max-width:760px;margin-inline:auto}
+.tab .g3{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.tab .g3 button{font-size:17px;padding:14px 4px}.tab .g3 svg{width:64px}.tab .tabs button{min-height:58px;font-size:19px}.tab .crop{width:320px}
+.tab #toast span{font-size:21px;padding:14px 24px}
+@media (min-width:900px) and (orientation:landscape){
+.tab .deux{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px;align-items:start}.tab .deux>.bl{display:block}.tab .deux>.bl>.stack:first-child{margin-top:14px!important}
+.tab .rk{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}.tab .rk>.bl{display:block}.tab .rkS{max-height:calc(100dvh - 40px);overflow:auto;position:sticky;top:20px}
+.tab .rk .vue{height:calc(100vh - 200px);height:calc(100dvh - 200px);min-height:420px}.tab .rk .dock{position:static;margin-top:14px}.tab .rk .dock .row{flex-direction:column;align-items:stretch}
+.tab .wheel{width:min(100%,calc(100vh - 350px),620px);margin-top:14px}.tab .etroit{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;max-width:1160px;align-items:start}.tab .etroit .who{flex-direction:column;text-align:center;margin:0}.tab .etroit .card{padding:20px 26px}.tab .etroit .stack{gap:14px}.tab .turn{justify-content:start;margin:20px 0}.tab .deux>.tourG{order:-1;grid-row:span 2}.tab .deux>.stack{grid-column:2}
+.tab .offres{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}.tab .offres .offer:nth-child(2){border:0;padding-top:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -200,16 +225,16 @@ const star=n=>`<span class="st">★ ${n}</span>`;
 const V={
 home(){const l=P(),t=l.length+(S.n<MAX?1:0),k=t<=6?3:4;
 return`<div class="logo"><svg viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 398 2 400 74 372 76V98q-4 7-8 0V77L300 79v12q-3 5-6 0V79L120 82v22q-5 8-10 0V82L62 83v10q-3 5-6 0V83L0 84Z" fill="#ff5b22"/></svg><h1>${fam()?'MyFamilyQuizz':'MyDrinkQuizz'}</h1></div>
-<div class="row" style="justify-content:space-between"><h2 style="font-size:24px">${S.n} joueurs</h2><p style="text-align:right;font-size:15px;color:var(--mut)">Touche une tête pour la photo</p></div>
-<div class="bar" style="--k:${k}">${l.map((p,i)=>`<button class="seat" data-a="edit" data-v="${p.id}">${av(p)}<span>${esc(p.name)}</span></button>`).join('')}${S.n<MAX?'<button class="seat add" data-a="add"><div class="plus" aria-hidden="true">+</div><span>Ajouter</span></button>':''}</div>
-<div class="stack" style="margin-top:24px"><button class="btn" style="font-size:28px;min-height:66px" data-a="play">${over()?'Voir le podium':S.duel?'Reprendre la partie':'Jouer'}</button>
-<button class="btn w" data-a="rank">Voir le plateau</button><div class="row"><button class="btn w s" data-a="shop">Boutique</button><button class="btn w s" data-a="edition">Edit</button></div>
+<div class="bl deux"><div class="bl"><div class="row" style="justify-content:space-between"><h2 style="font-size:24px">${S.n} joueurs</h2><p style="text-align:right;font-size:15px;color:var(--mut)">Touche une tête pour la photo</p></div>
+<div class="bar" style="--k:${k}">${l.map((p,i)=>`<button class="seat" data-a="edit" data-v="${p.id}">${av(p)}<span>${esc(p.name)}</span></button>`).join('')}${S.n<MAX?'<button class="seat add" data-a="add"><div class="plus" aria-hidden="true">+</div><span>Ajouter</span></button>':''}</div></div>
+<div class="bl"><div class="stack" style="margin-top:24px"><button class="btn" style="font-size:28px;min-height:66px" data-a="play">${over()?'Voir le podium':S.duel?'Reprendre la partie':'Jouer'}</button>
+<button class="btn w" data-a="rank">Voir le plateau</button><div class="row"><button class="btn w s" data-a="shop">Boutique</button><button class="btn w s" data-a="edition">Edit</button></div><button class="btn w s" data-a="tablette" aria-pressed="${tab()}">${tab()?'Revenir en mode téléphone':'Mode tablette'}</button>
 <div class="card opts"><div><p style="font-weight:600;margin-bottom:8px">Version</p>${seg('alc',S.opt.alc,[[1,'Alcool'],[0,'Sans alcool'],[2,'Famille']]).replace('class="seg"','class="seg" style="display:grid;grid-template-columns:repeat(3,1fr)"')}</div><div class="opt">Chrono ${seg('t',S.opt.t,[[0,'Non'],[1,'Normal'],[1.5,'Long']])}</div><div class="opt">Sons ${seg('snd',S.opt.snd,[[1,'Oui'],[0,'Non']])}</div></div>
 ${alc()?`<p class="c nt">L'alcool est dangereux pour la santé : de l'eau sur la table, et personne ne reprend le volant.</p>`:fam()?'<p class="c nt">Famille : ni alcool, ni gros mots, ni questions gênantes. Toutes les cartes sont pour petits et grands.</p>':'<p class="c nt">Sans alcool : les gorgées deviennent des gages, et les cartes qui parlent de boire sont retirées.</p>'}
-<button class="link" style="justify-self:center" data-a="reset">Nouvelle partie (scores à zéro)</button></div>`},
+<button class="link" style="justify-self:center" data-a="reset">Nouvelle partie (scores à zéro)</button></div></div></div>`},
 
-theme(){const d=S.duel,p=cur(),t=T[d.th];if(p.jail)return jailV(p);return back()+strip()+`<div class="turn"><div class="bob">${av(p)}</div><div><h2>Au tour de ${esc(p.name)}</h2><p class="nt">${t?'':'Quel jeu va tomber ?'}</p></div></div>${pact(p)}${wheel(T.map(t=>({w:1,c:t.c,t:{...t,n:nomT(t)}})),'Lancer',d.th)}
-<div class="stack">${t?`<div class="card c"><h3 style="margin-bottom:6px">${esc(nomT(t))}</h3><p>${rule(t.k)}</p></div><button class="btn" data-a="begin">C'est parti</button>`:`<button class="link" data-a="skip">Passer le tour de ${esc(p.name)}</button>`}</div>`},
+theme(){const d=S.duel,p=cur(),t=T[d.th];if(p.jail)return jailV(p);return back()+strip()+`<div class="bl deux" style="direction:ltr"><div class="bl tourD"><div class="turn"><div class="bob">${av(p)}</div><div><h2>Au tour de ${esc(p.name)}</h2><p class="nt">${t?'':'Quel jeu va tomber ?'}</p></div></div>${pact(p)}</div><div class="bl tourG">${wheel(T.map(t=>({w:1,c:t.c,t:{...t,n:nomT(t)}})),'Lancer',d.th)}</div>
+<div class="stack">${t?`<div class="card c"><h3 style="margin-bottom:6px">${esc(nomT(t))}</h3><p>${rule(t.k)}</p></div><button class="btn" data-a="begin">C'est parti</button>`:`<button class="link" data-a="skip">Passer le tour de ${esc(p.name)}</button>`}</div></div>`},
 
 quiz(){const d=S.duel,p=cur(),t=T[d.th],c=d.c.split('|').map(esc),done=d.ph=='done',w=d.res,m=d.mate!=null?by(d.mate):null,n=x=>esc(x.name),sp=(x)=>d.ph==x;
 const act=d.ph=='w2'?m:p,H=done?(w?(m&&t.k=='mouton'?'Pareil !':'Gagné, '+n(p)+' !'):'Perdu, '+n(p)+'…'):'À toi, '+n(act);
@@ -229,21 +254,21 @@ else if(t.k=='langue')b=`<p class="nt c">3 fois de suite, vite et sans te trompe
 else if(t.k=='mytho')b=d.ph=='card'?`<p class="nt c">Pour toi seulement</p><p class="big" style="font-size:42px;color:${d.vrai?'#7fd49a':'#ff8a70'}">${d.vrai?'Dis la vérité':'Invente tout'}</p><p class="big m">${c[0]}</p>`+B('ph','go',"C'est bon, je raconte"):`<p class="big m">${c[0]}</p>${sec("Écoutez l'histoire, posez vos questions. Puis le groupe vote à la majorité.")}<div class="row"><button class="btn w" data-a="mv" data-v="1">C'est vrai</button><button class="btn w" data-a="mv" data-v="0">${fam()?'Inventé !':'Mytho !'}</button></div>`;
 else if(t.k=='balance')b=`<p class="big m">${c[0]}</p>`+(d.ph=='card'?sec("Lis la question à voix haute, puis cache l'écran et parie : qui sera le plus pointé ?")+heads('bet',P()):sec('Pari enregistré. À trois, tout le monde pointe quelqu\'un du doigt. Touchez le plus pointé.')+heads('vote',P())+'<p class="nt c">Égalité ? Repointez.</p>');
 else if(t.k=='mouton')b=d.ph=='card'?sec('Avec qui es-tu connecté ?')+heads('mate',mts()):`<p class="big">${c[0]}</p>${sec(d.ph=='w1'?`Écris ta réponse sans la montrer à ${n(m)}.`:`${n(p)} a répondu. À toi, sans tricher !`)}<label for="mm" class="nt">Réponse de ${n(act)}</label><input type="text" id="mm" maxlength="40" autocomplete="off" autocapitalize="sentences">`+B('word','',d.ph=='w1'?'Valider et passer à '+n(m):'Comparer');
-return back()+strip()+pact(p)+`<div class="who" style="margin-top:10px"><div class="${done?(w?'hop':'sad'):'bob'}">${av(act)}</div><div><p style="font-weight:600">${esc(nomT(t))}</p><h2 aria-live="polite">${H}</h2></div></div><div class="card stack">${b}</div>`},
+return back()+strip()+pact(p)+`<div class="bl etroit"><div class="who" style="margin-top:10px"><div class="${done?(w?'hop':'sad'):'bob'}">${av(act)}</div><div><p style="font-weight:600">${esc(nomT(t))}</p><h2 aria-live="polite">${H}</h2></div></div><div class="card stack">${b}</div></div>`},
 
 rank(){const d=S.duel,l=ordre(),ph=d&&d.st=='quiz'?d.ph:'',ov=over(),p=d&&cur();
 return back()+(ov?`<h2 class="c">Partie terminée</h2><div class="pod">${[l[1],l[0],l[2]].filter(Boolean).map(q=>`<div>${av(q)}<div class="blk" style="padding-bottom:${[44,24,8][l.indexOf(q)]}px"><b>${l.indexOf(q)?l.indexOf(q)+1+'e':'1er'}</b>${esc(q.name)}</div></div>`).join('')}</div>`:`<h2 class="c">Le plateau</h2>`)+`<p class="c nt" style="margin-top:4px">Glisse et zoome avec deux doigts. Touche une case pour voir ce qu'elle fait.</p>
-<div id="bd"></div>
-<div class="card dock" id="dock">${dock()}</div>
+<div class="bl rk"><div class="bl"><div id="bd"></div></div>
+<div class="bl rkS"><div class="card dock" id="dock">${dock()}</div>
 <h3 style="margin:22px 0 10px">Classement</h3><div class="card" style="padding-block:6px">${l.map((q,i)=>`<div class="sol"><span>${i+1}</span><div>${av(q)}</div><div><b>${esc(q.name)}</b><small>${q.pos>=END?'Arrivé':q.jail?`En prison, encore ${q.jail} tour${q.jail>1?'s':''}`:`${infoC(q.pos)[0]}, à ${DIST[q.pos]} case${DIST[q.pos]>1?'s':''} de l'arrivée`}${alc()?(q.sips?` · ${gor(q.sips)}`:''):q.gages?` · ${q.gages} gage${q.gages>1?'s':''}`:''}${q.sh?' · bouclier':''}${q.x2?' · dé doublé':''}${pal(q)?` · équipe avec ${esc(by(pal(q).id).name)}`:''}</small></div><div style="text-align:right">${star(q.st)}<small>${q.bk?q.bk+' en banque':''}</small></div></div>`).join('')}</div>
-<p class="c nt" style="margin-top:12px">Une étoile toutes les ${PAL} victoires, plus celles de la route.</p>`},
+<p class="c nt" style="margin-top:12px">Une étoile toutes les ${PAL} victoires, plus celles de la route.</p></div></div>`},
 
 edit(){return editV()},
 
 shop(){const p=by(S.who<S.n?S.who:0);
 return back()+`<h2 class="c">Boutique</h2><p class="c nt" style="margin-top:6px">Une étoile toutes les ${PAL} victoires. Qui achète ?</p>
 <div class="who2">${P().map(q=>`<button data-a="shop" data-v="${q.id}" aria-pressed="${q==p}">${av(q)}${esc(q.name)}<br>${star(rich(q))}</button>`).join('')}</div>
-<div class="card">${OFF().map(o=>{const has=o.k=='ally'?!!pal(p):p[o.k]>0&&(o.k=='sh'||o.k=='x2'),no=o.k=='ally'&&!free(p).length;return`<div class="offer"><div><h3>${o.n}</h3><p class="nt">${o.d}</p></div><button class="btn s" data-a="buy" data-v="${o.id}" ${has||no||rich(p)<o.p?'disabled':''} aria-label="${o.n}, ${o.p} étoile${o.p>1?'s':''}">${has?'Actif':'★ '+o.p}</button></div>`}).join('')}</div>
+<div class="card offres">${OFF().map(o=>{const has=o.k=='ally'?!!pal(p):p[o.k]>0&&(o.k=='sh'||o.k=='x2'),no=o.k=='ally'&&!free(p).length;return`<div class="offer"><div><h3>${o.n}</h3><p class="nt">${o.d}</p></div><button class="btn s" data-a="buy" data-v="${o.id}" ${has||no||rich(p)<o.p?'disabled':''} aria-label="${o.n}, ${o.p} étoile${o.p>1?'s':''}">${has?'Actif':'★ '+o.p}</button></div>`}).join('')}</div>
 <p class="c" style="margin:14px 0;font-weight:600">${esc(p.name)} a ${et(rich(p))}${p.bk?`, dont ${p.bk} en banque`:''}</p><button class="btn w" data-a="rank">Voir le plateau</button>`}};
 const LIM={mime:60,interdit:45,cinq:5,chante:10};
 const OFF=()=>[{id:'sip',k:'sip',p:1,n:alc()?'La tournée':'Le mini-gage',d:alc()?`${gor(dr().a)} à donner`:'Un mini-gage à donner'},{id:'sh',k:'sh',p:1,n:'Le bouclier',d:'Annule la prochaine attaque reçue'},{id:'x2',k:'x2',p:1,n:'Dé doublé',d:'Ton prochain lancer compte double'},{id:'gage',k:'gage',p:2,n:'Le gage',d:'Un vrai gage à donner'},alc()?{id:'big',k:'sip',p:3,n:'La grosse tournée',d:`${gor(dr().b)} à répartir`}:{id:'big2',k:'gage',p:3,n:'Double gage',d:'2 gages à donner'},{id:'back',k:'back',p:3,n:fam()?'La peau de banane':'Le croche-pied',d:"Fais reculer quelqu'un de 4 cases"},{id:'ally',k:'ally',p:3,n:"L'alliance",d:'Fais équipe avec la personne de ton choix pendant 2 jeux'},{id:'roue',k:'roue',p:4,n:'La roue des gages',d:`Choisis qui la tourne. ${alc()?'Boire ou se dévoiler, à lui de voir':fam()?'Questions rigolotes et défis':'Vérités, malaises et défis'}`},{id:'balance',k:'taule',p:4,n:fam()?'Le coup de sifflet':'La dénonciation',d:"Envoie quelqu'un en prison"}];
@@ -290,7 +315,9 @@ function clock(){clearInterval(timer);const d=S.duel,L=d&&S.scr=='quiz'&&d.ph=='
 const u=()=>{const e=$('#tm'),x=$('#tx');if(!e)return;e.style.width=left/L*100+'%';e.style.background=left<=5&&L>10?'#ff3020':'';x.textContent=late?'Temps écoulé !':Math.ceil(left)+' s'};
 if(!left&&!late)left=L;let sec=Math.ceil(left);u();if(late)return;
 timer=setInterval(()=>{if(document.hidden)return;left-=.1;const c=Math.ceil(left);if(c!=sec){sec=c;if(c<=5&&c>0)beep(660,.06)}if(left<=0){left=0;late=1;clearInterval(timer);[0,.18,.36].forEach(a=>beep(180,.16,'sawtooth',.12,a))}u()},100)}
-function draw(){if(S.scr!='rank'||!busy)busy=false;let s=S.scr;if(['theme','quiz'].includes(s)&&!S.duel)s=S.scr='home';app.innerHTML=(test?'<div class="tst">Mode test, rien n\'est compté<button data-a="finTest">Quitter</button></div>':'')+V[s]();clock();if(s=='rank'){poser();const d=S.duel;if(d&&d.st=='quiz'&&!busy){if(d.ph=='ev')evOpen();else if(d.ph=='marche')marcher();else if(d.ph=='de')Plateau.voir(cur().pos)}}if(s=='edit'&&ET=='plateau')poserEdit()}
+const tab=()=>S.opt.tab==null?Math.min(screen.width,screen.height)>=700&&matchMedia('(pointer:coarse)').matches:!!S.opt.tab;
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if($('#bd'))Plateau.zoom(1)},150)});
+function draw(){document.body.classList.toggle('tab',tab());if(S.scr!='rank'||!busy)busy=false;let s=S.scr;if(['theme','quiz'].includes(s)&&!S.duel)s=S.scr='home';app.innerHTML=(test?'<div class="tst">Mode test, rien n\'est compté<button data-a="finTest">Quitter</button></div>':'')+V[s]();clock();if(s=='rank'){poser();const d=S.duel;if(d&&d.st=='quiz'&&!busy){if(d.ph=='ev')evOpen();else if(d.ph=='marche')marcher();else if(d.ph=='de')Plateau.voir(cur().pos)}}if(s=='edit'&&ET=='plateau')poserEdit()}
 
 /* plateau : dés, chemins et déplacements */
 const ordre=()=>P().sort((a,b)=>{const x=S.fin.indexOf(a.id),y=S.fin.indexOf(b.id);return x>=0&&y>=0?x-y:x>=0?-1:y>=0?1:DIST[a.pos]-DIST[b.pos]||rich(b)-rich(a)||a.id-b.id});
@@ -480,7 +507,7 @@ copie(){const e=$('#ex');const ok=()=>toast('Copié');const non=()=>{e.focus();e
 
 /* actions */
 const A={home:()=>test?finTest():go('home'),...EA,rank:()=>go('rank'),add(){if(S.n>=MAX)return;S.n++;if(S.duel&&!inDuel())S.duel=null;save();draw();edit(S.n-1)},del,oval,
-play(){const d=S.duel;d&&d.p<S.n?go(d.st=='quiz'&&['de','ev','fin','marche'].includes(d.ph)?'rank':d.st):fresh()},stop(){S.stop=1;S.duel=null;win();go('rank')},de(){S.duel.ph='de';S.duel.snap=null;go('rank')},roll,evo:evOpen,evok,refus(){S.duel.e.mv=-3;evok()},paie(){pay(cur(),1);evok()},videur,mise,depot,caution(){const p=cur();if(rich(p)){pay(p,1);libre(1,'Caution payée')}},evade,aveux,libre:v=>libre(!!v),alc(v){S.opt.alc=+v;const d=S.duel;if(d&&d.st=='quiz'){if(['de','marche','fin'].includes(d.ph)||d.ph=='ev'&&!d.e);else if(d.ph=='ev'){d.e=null;d.ph='fin'}else S.duel={st:'theme',p:d.p,th:null}}save();draw()},choix(v){choisir(+v)},skip,roue,gspin:()=>spin(gland),autre(){B.re=0;soft()},
+play(){const d=S.duel;d&&d.p<S.n?go(d.st=='quiz'&&['de','ev','fin','marche'].includes(d.ph)?'rank':d.st):fresh()},stop(){S.stop=1;S.duel=null;win();go('rank')},de(){S.duel.ph='de';S.duel.snap=null;go('rank')},roll,evo:evOpen,evok,refus(){S.duel.e.mv=-3;evok()},paie(){pay(cur(),1);evok()},videur,mise,depot,caution(){const p=cur();if(rich(p)){pay(p,1);libre(1,'Caution payée')}},evade,aveux,libre:v=>libre(!!v),tablette(){S.opt.tab=tab()?0:1;save();draw();scrollTo(0,0)},alc(v){S.opt.alc=+v;const d=S.duel;if(d&&d.st=='quiz'){if(['de','marche','fin'].includes(d.ph)||d.ph=='ev'&&!d.e);else if(d.ph=='ev'){d.e=null;d.ph='fin'}else S.duel={st:'theme',p:d.p,th:null}}save();draw()},choix(v){choisir(+v)},skip,roue,gspin:()=>spin(gland),autre(){B.re=0;soft()},
 t(v){S.opt.t=+v;left=0;save();draw()},snd(v){S.opt.snd=+v;save();draw();beep(700)},
 spin:()=>spin(landed),begin,next:()=>test?finTest():next(),shop(v){if(v!=null)S.who=+v;S.scr=='shop'?(save(),draw()):go('shop')},buy,ph:phase,res:v=>settle(+v),fix(){settle(!S.duel.res)},word,
 mv(v){settle(+v!=S.duel.vrai)},bet(v){S.duel.bet=+v;phase('go')},vote(v){S.duel.vote=+v;settle(S.duel.bet==v)},mate(v){S.duel.mate=+v;phase('w1')},
