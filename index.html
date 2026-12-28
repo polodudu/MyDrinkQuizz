@@ -536,15 +536,35 @@ caseOk,caseT(){const i=CE.i;if(caseOk())essaiCase(i)},caseImgX(){lireCase();CE.i
 copie(){const e=$('#ex');const ok=()=>toast('Copié');const non=()=>{e.focus();e.select();try{document.execCommand('copy')?ok():toast('Sélectionne le texte et copie-le')}catch(x){toast('Sélectionne le texte et copie-le')}};navigator.clipboard?navigator.clipboard.writeText(e.value).then(ok,non):non()},importe};
 
 /* ---------- deux écrans : le téléphone joue, la tablette montre le plateau ----------
-   PeerJS met les deux appareils en contact, puis ils se parlent directement. */
-const LK='mydrinkquizz-lien';let lien=null; /* {role:'ecran'|'manette', code, peer, c, ok, vu} */
+   Les messages passent par des relais MQTT publics. Tout est chiffré de bout en bout (ECDH + AES-GCM) :
+   le relais transporte sans pouvoir lire. Plusieurs relais, au cas où l'un serait en panne. */
+const LK='mydrinkquizz-lien';let lien=null; /* {role:'ecran'|'manette', code, rad, c, ok, vu} */
 const litLien=()=>{try{const o=JSON.parse(localStorage.getItem(LK));return o&&Date.now()-o.d<432e5?o:null}catch(e){return null}},gardeLien=()=>{try{lien?localStorage.setItem(LK,JSON.stringify({role:lien.role,code:lien.code,jeton:lien.jeton,d:Date.now()})):localStorage.removeItem(LK)}catch(e){}};
 const ecran=()=>!!lien&&lien.role=='ecran',relie=()=>!!lien&&lien.role=='manette'&&lien.ok;
-const dire=m=>{if(relie()&&lien.c&&lien.c.open)try{lien.c.send(m)}catch(e){}};
-const charge=()=>self.Peer?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='peerjs.min.js';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});
-const nomP=c=>'mydrinkquizz-plateau-'+c,optP=()=>({debug:0,...(self.PEER_TEST||{})});
+const dire=m=>{if(relie()&&lien.c&&lien.c.open)lien.c.send(m)};
+const SERV=self.RELAIS_TEST||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'];
+const enc=new TextEncoder,dec=new TextDecoder,b64=u=>btoa(String.fromCharCode(...u)),u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),hex=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>x.toString(16).padStart(2,'0')).join('');
+/* petit client MQTT 3.1.1 (QoS 0) sur WebSocket */
+function mqtt(url,sujets,h){let ws,buf=new Uint8Array(0),bat,mort=0,rep;const o={ok:false};
+const joint=l=>{const r=new Uint8Array(l.reduce((s,x)=>s+x.length,0));let p=0;l.forEach(x=>{r.set(x,p);p+=x.length});return r},ch=s=>{const b=enc.encode(s);return joint([[b.length>>8,b.length&255],b])};
+const paquet=(t,...l)=>{const c=joint(l),n=[];let x=c.length;do{let b=x%128;x=x>>7;n.push(x?b|128:b)}while(x);try{ws.readyState==1&&ws.send(joint([[t],n,c]))}catch(e){}};
+o.pub=(s,d)=>paquet(0x30,ch(s),d);o.close=()=>{mort=1;clearTimeout(rep);clearInterval(bat);o.ok=false;try{paquet(0xe0);ws.close()}catch(e){}};
+const lire=()=>{for(;;){if(buf.length<2)return;let n=0,m=1,i=1,b;do{if(i>=buf.length)return;b=buf[i++];n+=(b&127)*m;m*=128}while(b&128&&i<5);if(buf.length<i+n)return;const q=buf[0],t=q>>4,c=buf.slice(i,i+n);buf=buf.slice(i+n);
+if(t==2){if(c[1])return ws.close();paquet(0x82,[0,1],...sujets.flatMap(s=>[ch(s),[0]]))}else if(t==9){o.ok=true;h.pret&&h.pret(o)}else if(t==3){const l=c[0]<<8|c[1];h.recu(o,dec.decode(c.slice(2,2+l)),c.slice(2+l+((q>>1&3)?2:0)))}}};
+const va=()=>{if(mort)return;buf=new Uint8Array(0);try{ws=new WebSocket(url,'mqtt')}catch(e){return}ws.binaryType='arraybuffer';
+ws.onopen=()=>paquet(0x10,ch('MQTT'),[4,2,0,40],ch('mdq'+hex(8)));ws.onmessage=e=>{buf=joint([buf,new Uint8Array(e.data)]);lire()};
+ws.onclose=()=>{const a=o.ok;o.ok=false;if(a&&h.perdu)h.perdu(o);if(!mort)rep=setTimeout(va,3000)}};
+bat=setInterval(()=>paquet(0xc0),15000);va();return o}
+const radio=(sujets,h)=>{const l=SERV.map(u=>mqtt(u,sujets,h));return{l,pret:()=>l.some(x=>x.ok),close:()=>l.forEach(x=>x.close())}};
+/* canal chiffré, dans l'ordre, découpé en morceaux */
+const base=c=>'mydrinkquizz/2/'+c,paire=()=>crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},false,['deriveBits']),pub=async k=>b64(new Uint8Array(await crypto.subtle.exportKey('raw',k.publicKey)));
+async function cleDe(k,autre,code){const p=await crypto.subtle.importKey('raw',u8(autre),{name:'ECDH',namedCurve:'P-256'},false,[]),b=new Uint8Array(await crypto.subtle.deriveBits({name:'ECDH',public:p},k.privateKey,256)),c=enc.encode(code),j=new Uint8Array(32+c.length);j.set(b);j.set(c,32);return crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',j),'AES-GCM',false,['encrypt','decrypt'])}
+function canal(srv,vers,de,cle,recu){let n=0,vu=0,f=Promise.resolve(),g=Promise.resolve(),part=[],pid=-1;const T=30000,o={open:true,srv,
+send(m){if(!o.open)return;const i=++n,s=JSON.stringify([i,m]);f=f.then(async()=>{const iv=crypto.getRandomValues(new Uint8Array(12)),d=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(vers)},cle,enc.encode(s))),k=Math.ceil(d.length/T);for(let q=0;q<k;q++){const c=d.subarray(q*T,q*T+T),r=new Uint8Array(18+c.length);r.set([i>>16&255,i>>8&255,i&255,q,k,0]);r.set(iv,6);r.set(c,18);srv.pub(vers,r)}}).catch(()=>{})},
+arrive(r){if(r.length<19)return;const i=r[0]<<16|r[1]<<8|r[2],q=r[3],k=r[4];if(q==0){pid=i;part=[]}if(pid!=i||part.length!=q||k>60)return;part.push(r.slice(18));if(part.length<k)return;const d=new Uint8Array(part.reduce((s,x)=>s+x.length,0));let p=0;part.forEach(x=>{d.set(x,p);p+=x.length});part=[];const iv=r.slice(6,18);
+g=g.then(async()=>{const[j,m]=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:enc.encode(de)},cle,d)));if(j<=vu||!o.open)return;vu=j;recu(m,o)}).catch(()=>{})},close(){o.open=false}};return o}
 let veille=null;const eveil=async()=>{try{if(lien&&!document.hidden&&navigator.wakeLock)veille=await navigator.wakeLock.request('screen')}catch(e){}};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&lien){eveil();if(lien.role=='manette'&&!lien.ok)joindre()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&lien){eveil();if(lien.role=='manette'){if(lien.ok&&Date.now()-lien.vu>7000)perdu();if(!lien.ok)joindre()}}});
 /* ---- téléphone ---- */
 let envoye={},prochain=0;
 function etatPublic(){const s=JSON.parse(JSON.stringify(S,(k,v)=>k=='tr'||k=='used'?undefined:v));s.pl=s.pl.slice(0,S.n);s.pl.forEach(p=>{p.im=!!p.img;delete p.img});const d=s.duel;
@@ -553,27 +573,30 @@ s.test=!!test;const c={};Object.entries(ED.cells).forEach(([i,{img,...x}])=>c[i]
 function pousse(){prochain=0;if(!relie())return;const l={};P().forEach(p=>l['p'+p.id]=p.img||'');Object.entries(ED.cells).forEach(([i,c])=>l['c'+i]=c.img||'');Object.keys(l).forEach(q=>{if((envoye[q]||'')!=l[q]){envoye[q]=l[q];dire({t:'img',q,i:l[q]})}});dire(etatPublic())}
 const pousser=()=>{if(relie()&&!prochain)prochain=setTimeout(pousse,30)};
 ['pas','fx'].forEach(k=>{const f=Plateau[k];Plateau[k]=(...a)=>{dire(k=='pas'?{t:'pas',a}:{t:'fx',k:a[0],i:a[1],id:a[2].id});return f(...a)}});
-const perdu=()=>{if(!lien||lien.role!='manette')return;const o=lien.ok;lien.ok=false;lien.c=null;if(o)draw();clearTimeout(lien.r);lien.r=setTimeout(joindre,2500)};
-async function joindre(){const L=lien;if(!L||L.role!='manette'||L.ok||L.enCours)return;L.enCours=1;const fin=m=>{if(L!==lien)return;L.enCours=0;if(m&&L.neuf){couper();const e=$('#lm');if(e)e.textContent=m;else toast(m)}else perdu()};
-try{await charge()}catch(e){return fin("La liaison ne s'est pas chargée. Vérifie internet.")}if(L!==lien)return;
-if(L.peer)L.peer.destroy();const p=L.peer=new Peer(optP());let fait=0;const t=setTimeout(()=>{if(!fait){fait=1;p.destroy();fin('Pas de réponse. Vérifie le code et internet, puis réessaie.')}},15000);
-p.on('error',e=>{if(!fait){fait=1;clearTimeout(t);fin(e.type=='peer-unavailable'?"Aucune tablette n'affiche ce code.":'Liaison impossible pour le moment. Vérifie internet et réessaie.')}});
-p.on('open',()=>{const c=p.connect(nomP(L.code),{reliable:true,metadata:{jeton:L.jeton}});c.on('open',()=>{});
-c.on('data',m=>{if(L!==lien||!m)return;if(m.t=='ok'&&!fait){fait=1;clearTimeout(t);L.enCours=0;L.c=c;L.ok=true;L.vu=Date.now();const n=L.neuf;L.neuf=0;envoye={};gardeLien();eveil();if(n){close();toast('Tablette reliée')}draw();pousse()}else if(m.t=='pris'&&!fait){fait=1;clearTimeout(t);p.destroy();fin('Un autre téléphone est déjà relié à cette tablette.')}else if(m.t=='adieu'){couper();toast('La tablette a quitté la partie');draw()}else L.vu=Date.now()});
-c.on('close',()=>{if(L===lien&&L.c===c)perdu()})})}
-function relier(){const v=($('#lc').value.match(/\d/g)||[]).join('');if(v.length!=4)return toast('Tape les 4 chiffres affichés sur la tablette');couper();lien={role:'manette',code:v,jeton:Math.random().toString(36).slice(2),neuf:1};$('#lm').textContent='Connexion en cours…';joindre()}
-function couper(){const L=lien;if(!L)return;clearTimeout(L.r);if(L.c&&L.c.open)try{L.c.send({t:'adieu'})}catch(e){}lien=null;gardeLien();setTimeout(()=>L.peer&&L.peer.destroy(),300);if(veille){veille.release().catch(()=>{});veille=null}}
-setInterval(()=>{const L=lien;if(!L)return;if(L.role=='manette'&&L.ok){dire({t:'ping'});if(Date.now()-L.vu>11000){L.peer&&L.peer.destroy();perdu()}}if(L.role=='ecran'){if(L.c&&L.c.open)try{L.c.send({t:'pong'})}catch(e){}const v=!!L.c&&Date.now()-L.vu<9000;if(v!=L.vif){L.vif=v;majEcran()}}},3000);
+const perdu=()=>{const L=lien;if(!L||L.role!='manette')return;const o=L.ok;L.ok=false;if(L.c)L.c.close();L.c=null;if(L.rad){L.rad.close();L.rad=null}if(o)draw();clearTimeout(L.r);L.r=setTimeout(joindre,1500)};
+async function joindre(){const L=lien;if(!L||L.role!='manette'||L.ok||L.enCours)return;L.enCours=1;let fait=0,h,t;
+const fin=m=>{if(fait)return;fait=1;clearTimeout(t);clearInterval(h);L.enCours=0;if(L!==lien)return;if(L.neuf){couper();const e=$('#lm');if(e)e.textContent=m;else toast(m)}else perdu()};
+try{const k=await paire(),K=await pub(k),id=hex(6),B=base(L.code),bas=B+'/m/'+id,haut=B+'/t/'+id;if(L!==lien)return;let c=null,pris=0;
+const bonjour=s=>s.ok&&!pris&&s.pub(B+'/h',enc.encode(JSON.stringify({id,k:K})));
+const rad=L.rad=radio([bas,bas+'/k'],{pret:s=>{bonjour(s)},perdu:s=>{if(L===lien&&c&&c.srv===s&&fait)perdu()},
+recu:async(s,suj,d)=>{if(suj==bas){if(c&&c.srv===s)c.arrive(d);return}if(pris)return;pris=1;try{const a=JSON.parse(dec.decode(d)),x=await cleDe(k,a.k,L.code);
+c=canal(s,haut,bas,x,m=>{if(L!==lien||!m)return;if(m.t=='ok'&&!fait){fait=1;clearTimeout(t);clearInterval(h);L.enCours=0;L.c=c;L.ok=true;L.vu=Date.now();const n=L.neuf;L.neuf=0;envoye={};gardeLien();eveil();rad.l.forEach(z=>z!==s&&z.close());if(n){close();toast('Tablette reliée')}draw();pousse()}
+else if(m.t=='pris')fin('Un autre téléphone est déjà relié à cette tablette.');else if(m.t=='adieu'&&fait){couper();toast('La tablette a quitté la partie');draw()}else L.vu=Date.now()});c.send({t:'bonjour',jeton:L.jeton})}catch(e){pris=0}}});
+h=setInterval(()=>rad.l.forEach(bonjour),1500);t=setTimeout(()=>fin(rad.pret()?"Aucune tablette ne répond à ce code. Vérifie les 4 chiffres et garde la tablette sur l'écran plateau.":'Pas de connexion au service de liaison. Vérifie internet et réessaie.'),12000)}
+catch(e){fin('Ce navigateur ne permet pas la liaison. Ouvre le jeu dans Chrome.')}}
+function relier(){const v=($('#lc').value.match(/\d/g)||[]).join('');if(v.length!=4)return toast('Tape les 4 chiffres affichés sur la tablette');couper();lien={role:'manette',code:v,jeton:hex(12),neuf:1};$('#lm').textContent='Connexion en cours…';joindre()}
+function couper(){const L=lien;if(!L)return;clearTimeout(L.r);if(L.c)L.c.send({t:'adieu'});lien=null;gardeLien();setTimeout(()=>L.rad&&L.rad.close(),500);if(veille){veille.release().catch(()=>{});veille=null}}
+setInterval(()=>{const L=lien;if(!L)return;if(L.role=='manette'&&L.ok){dire({t:'ping'});if(Date.now()-L.vu>11000)perdu()}if(L.role=='ecran'){if(L.c)L.c.send({t:'pong'});const v=!!L.c&&Date.now()-L.vu<9000;if(v!=L.vif){L.vif=v;majEcran()}}},3000);
 /* ---- tablette ---- */
 const IM={},okIm=x=>typeof x=='string'&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(x)&&x.length<4e5?x:'',num=(x,a=0,b=1e4)=>Math.max(a,Math.min(b,Math.round(+x)||0)),txt=(x,n=300)=>typeof x=='string'?x.slice(0,n):'';
 let garde=null,anim=0,annonce=null;
-async function devenirEcran(code){couper();garde=garde||[JSON.stringify(S),JSON.stringify(ED)];clearInterval(timer);busy=false;close();const L=lien={role:'ecran',code:code||'',vif:false,vu:0,essais:0};S.scr='ecran';draw();eveil();
-try{await charge()}catch(e){L.err="La liaison ne s'est pas chargée. Vérifie internet.";return majEcran()}ouvrir()}
-function ouvrir(){const L=lien;if(!ecran())return;if(!L.code)L.code=String(1000+rnd(9000));const p=L.peer=new Peer(nomP(L.code),optP());
-p.on('open',()=>{if(L!==lien)return;L.pret=1;L.err='';L.essais=0;gardeLien();majEcran()});
-p.on('error',e=>{if(L!==lien)return;if(['peer-unavailable','webrtc'].includes(e.type))return;p.destroy();if(e.type=='unavailable-id'&&(!L.repris||++L.essais>6)){L.code='';L.essais=0}else L.err="Pas de liaison pour le moment, je réessaie. Vérifie internet.";L.pret=L.c?1:0;majEcran();setTimeout(()=>L===lien&&ouvrir(),e.type=='unavailable-id'&&!L.repris?100:4000)});
-p.on('disconnected',()=>setTimeout(()=>{if(L===lien&&!p.destroyed&&p.disconnected)try{p.reconnect()}catch(e){}},3000));
-p.on('connection',c=>{const j=c.metadata&&c.metadata.jeton;c.on('open',()=>{if(L!==lien)return;if(L.c&&L.vif&&L.jeton!=j){c.send({t:'pris'});return setTimeout(()=>c.close(),500)}const a=L.c;L.c=c;L.jeton=j;L.vu=Date.now();L.vif=true;if(a&&a!==c)a.close();c.send({t:'ok'});gardeLien();majEcran()});c.on('data',m=>{if(L===lien&&L.c===c&&m&&typeof m=='object'){L.vu=Date.now();recoit(m)}});c.on('close',()=>{if(L===lien&&L.c===c){L.c=null;L.vif=false;majEcran()}})})}
+async function devenirEcran(code){couper();garde=garde||[JSON.stringify(S),JSON.stringify(ED)];clearInterval(timer);busy=false;close();lien={role:'ecran',code:code||String(1000+rnd(9000)),vif:false,vu:0};S.scr='ecran';draw();eveil();ouvrir()}
+async function ouvrir(){const L=lien;if(!ecran())return;let k,K;try{k=await paire();K=await pub(k)}catch(e){L.err='Ce navigateur ne permet pas la liaison. Ouvre le jeu dans Chrome.';return majEcran()}if(L!==lien)return;
+const B=base(L.code),ses=new Map,etat=()=>{if(L!==lien)return;L.pret=L.rad&&L.rad.pret();if(L.pret){L.err='';gardeLien()}majEcran()};
+setTimeout(()=>{if(L===lien&&!L.pret){L.err='Pas de connexion au service de liaison, je réessaie. Vérifie internet.';majEcran()}},9000);
+const accueil=(m,c)=>{if(L!==lien||!m||typeof m!='object')return;if(m.t=='bonjour'){const j=txt(m.jeton,40);if(L.c&&L.vif&&L.jeton!=j)return c.send({t:'pris'});if(L.c&&L.c!==c)L.c.close();L.c=c;L.jeton=j;L.vu=Date.now();L.vif=true;c.send({t:'ok'});gardeLien();return majEcran()}if(L.c===c){L.vu=Date.now();if(!L.vif){L.vif=true;majEcran()}recoit(m)}};
+L.rad=radio([B+'/h',B+'/t/+'],{pret:etat,perdu:etat,recu:async(s,suj,d)=>{if(L!==lien)return;if(suj==B+'/h'){try{const a=JSON.parse(dec.decode(d));if(!/^[0-9a-f]{12}$/.test(a.id))return;if(!ses.has(a.id)){if(ses.size>30)ses.delete(ses.keys().next().value);const o={srv:s};ses.set(a.id,o);const x=await cleDe(k,a.k,L.code);o.c=canal(s,B+'/m/'+a.id,B+'/t/'+a.id,x,accueil)}const o=ses.get(a.id);if(o.srv===s&&o.c)s.pub(B+'/m/'+a.id+'/k',enc.encode(JSON.stringify({k:K})))}catch(e){}return}
+const o=ses.get(suj.slice(B.length+3));if(o&&o.srv===s&&o.c)o.c.arrive(d)}})}
 function quitterEcran(){couper();if(garde){S=JSON.parse(garde[0]);ED=JSON.parse(garde[1]);garde=null}annonce=null;anim=0;S.scr='home';draw()}
 function recoit(m){const vu=S.duel?S.duel.p+S.duel.ph:'';
 if(m.t=='img'&&/^[pc]\d{1,2}$/.test(m.q)){IM[m.q]=okIm(m.i);return}
@@ -594,7 +617,7 @@ if(m.t=='adieu'){lien.c=null;lien.vif=false;majEcran()}}
 function desEcran(l){const e=$('#eD');if(!e)return;e.className='eD on';let k=calme()?0:11;clearTimeout(desEcran.t);const t=()=>{if(!e.isConnected)return;if(k--){e.innerHTML=l.map(()=>DE(1+rnd(6),`style="transform:rotate(${rnd(40)-20}deg)"`)).join('');desEcran.t=setTimeout(t,75)}else{e.innerHTML=l.map(n=>DE(n)).join('');desEcran.t=setTimeout(()=>{e.className='eD';e.innerHTML=''},1500)}};t()}
 function roueEcran(m){const e=$('#eR');if(!e)return;const l=m.g?listeG(m.g==1):listeJ();e.className='eR on';e.innerHTML=wheel(l,'',null).split('<button')[0].replace('id="rot"','id="rotE"');const g=e.querySelector('#rotE'),D=calme()?200:4300,t0=performance.now(),to=num(m.to,0,4000);clearTimeout(roueEcran.t);roueEcran.t=setTimeout(()=>{e.className='eR';e.innerHTML=''},D+1700);const f=n=>{if(!g.isConnected)return;const k=Math.min(1,Math.max(0,(n-t0)/D));g.setAttribute('transform',`rotate(${to*(1-(1-k)**3.4)})`);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 /* ce que la tablette raconte de la partie */
-function scene(){const L=lien;if(!L.jeton)return`<div class="eC c"><h2>Écran plateau</h2>${L.pret?`<p>Sur le téléphone : menu, <b>Relier une tablette</b>, puis tape ce code.</p><p class="code">${L.code}</p><p class="nt">Mets les deux appareils sur le même Wi-Fi, avec internet.</p>`:`<p>${esc(L.err||'Je prépare le code…')}</p>`}</div>`;
+function scene(){const L=lien;if(!L.jeton)return`<div class="eC c"><h2>Écran plateau</h2>${L.pret?`<p>Sur le téléphone : menu, <b>Relier une tablette</b>, puis tape ce code.</p><p class="code">${L.code}</p><p class="nt">Il faut internet sur les deux appareils, en Wi-Fi ou en 4G/5G.</p>`:`<p>${esc(L.err||'Je prépare le code…')}</p>`}</div>`;
 if(annonce)return`<div class="eC c"><div class="eT hop">${av(by(annonce.id))}</div><h2>${esc(annonce.m)}</h2>${annonce.big?`<div class="card hi"><p class="f">${esc(annonce.big)}</p></div>`:''}</div>`;
 const d=S.duel;if(over()){const l=ordre();return`<div class="eC c"><h2>Partie terminée</h2><div class="pod">${[l[1],l[0],l[2]].filter(Boolean).map(q=>`<div>${av(q)}<div class="blk" style="padding-bottom:${[44,24,8][l.indexOf(q)]}px"><b>${l.indexOf(q)?l.indexOf(q)+1+'e':'1er'}</b>${esc(q.name)}</div></div>`).join('')}</div></div>`}
 if(!d)return`<div class="eL"><h2>${S.vue=='shop'?'Passage à la boutique':'En attente du téléphone'}</h2></div>`;
@@ -616,7 +639,7 @@ const ecranV=()=>`<div class="top"><button class="link" data-a="quitterEcran">Qu
 addEventListener('resize',()=>{if(ecran()){clearTimeout(majEcran.t);majEcran.t=setTimeout(()=>{if(ecran()&&$('#eS')){majEcran();if(S.duel)Plateau.voir(cur().pos)}},250)}});
 /* ---- fenêtres ---- */
 function liaison(v){const ta=v?v=='ecran':tab();if(relie()||lien&&lien.role=='manette')return open(`<h2>${relie()?'Tablette reliée':'Reconnexion en cours…'}</h2><p>${relie()?'Le plateau suit la partie en direct. Joue sur ce téléphone.':'Garde la tablette allumée sur l\'écran plateau.'} Code : ${lien.code}</p><button class="btn w" data-a="delier">Couper la liaison</button><button class="link" data-a="close">Fermer</button>`);
-open(ta?`<h2>Écran plateau</h2><p>Cette tablette affichera le plateau en direct, pendant que vous jouez sur le téléphone.</p><p class="nt">Il faut internet, et de préférence le même Wi-Fi sur les deux appareils. La partie enregistrée sur cette tablette est gardée.</p><button class="btn" data-a="ecranOn">Afficher le code</button><button class="link" data-a="liaison" data-v="manette">Cet appareil est plutôt celui qui joue</button><button class="link" data-a="close">Annuler</button>`:`<h2>Relier une tablette</h2><p>Sur la tablette, ouvre le jeu et appuie sur <b>Écran plateau</b>. Tape ici le code affiché.</p><input type="text" id="lc" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Code à 4 chiffres" style="font-size:34px;text-align:center;letter-spacing:.3em"><p id="lm" class="c nt" role="status"></p><button class="btn" data-a="relier">Relier</button><button class="link" data-a="liaison" data-v="ecran">Cet appareil est plutôt l'écran du plateau</button><button class="link" data-a="close">Annuler</button>`)}
+open(ta?`<h2>Écran plateau</h2><p>Cette tablette affichera le plateau en direct, pendant que vous jouez sur le téléphone.</p><p class="nt">Il faut internet sur les deux appareils, en Wi-Fi ou en 4G/5G. La partie enregistrée sur cette tablette est gardée.</p><button class="btn" data-a="ecranOn">Afficher le code</button><button class="link" data-a="liaison" data-v="manette">Cet appareil est plutôt celui qui joue</button><button class="link" data-a="close">Annuler</button>`:`<h2>Relier une tablette</h2><p>Sur la tablette, ouvre le jeu et appuie sur <b>Écran plateau</b>. Tape ici le code affiché.</p><input type="text" id="lc" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Code à 4 chiffres" style="font-size:34px;text-align:center;letter-spacing:.3em"><p id="lm" class="c nt" role="status"></p><button class="btn" data-a="relier">Relier</button><button class="link" data-a="liaison" data-v="ecran">Cet appareil est plutôt l'écran du plateau</button><button class="link" data-a="close">Annuler</button>`)}
 const LA={liaison,relier,ecranOn:()=>devenirEcran(),quitterEcran,delier(){couper();close();draw();toast('Liaison coupée')}};
 
 /* actions */
@@ -647,7 +670,7 @@ if(s.v==6){while(s.pl.length<MAX)s.pl.push(blank(s.pl.length));s.pl.length=MAX;s
 if(hot&&hot.snapshot)hot.snapshot(()=>S);
 hot&&hot.ready?hot.ready(start):start(hot&&hot.data);
 /* reprise d'une liaison après fermeture ou rechargement */
-{const o=litLien();if(o&&o.role=='ecran'){devenirEcran(o.code);lien.repris=1}else if(o&&o.role=='manette'){lien={role:'manette',code:o.code,jeton:o.jeton};draw();joindre()}}
+{const o=litLien();if(o&&o.role=='ecran'){devenirEcran(o.code)}else if(o&&o.role=='manette'){lien={role:'manette',code:o.code,jeton:o.jeton};draw();joindre()}}
 }
 </script>
 </body>
