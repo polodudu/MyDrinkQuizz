@@ -342,96 +342,96 @@ Alcool
 Lune
 Liberté`},
 /* ces deux-là : version avec alcool seulement (à la place de langue et chante) */
-{k:'jamais',n:"Je n'ai jamais",c:'#6e5426',q:`envoyé un message à mon ex après minuit
-embrassé quelqu'un dont je ne connaissais pas le prénom
-embrassé quelqu'un dans cette pièce
-fait semblant de dormir pour éviter une conversation
-fouillé dans le téléphone de quelqu'un
-menti sur mon âge
-envoyé une photo sexy à quelqu'un
-envoyé un message à la mauvaise personne, et c'était grave
-eu un crush sur quelqu'un de cette pièce
-eu un crush sur un prof ou un collègue
-quitté une soirée sans dire au revoir
-vomi en soirée
-oublié une partie de la soirée de la veille
-dormi tout habillé, chaussures comprises
-fait un striptease, même raté
-nagé tout nu
-ghosté quelqu'un
-été ghosté comme un malpropre
-stalké l'ex de mon ex
-dit « je t'aime » sans le penser
-dit « je t'aime » beaucoup trop tôt
-fait semblant d'aimer un cadeau devant tout le monde
-pleuré en boîte ou dans un bar
-été viré d'un bar ou d'une boîte
-dansé sur une table ou sur un bar
-fait pipi dans un endroit interdit
-eu un rendez-vous catastrophique au point de fuir
-inventé une urgence pour partir d'un rendez-vous
-utilisé une appli de rencontre
-croisé un collègue sur une appli de rencontre
-porté les mêmes sous-vêtements deux jours de suite
-fait une sieste au travail
-posé un jour de congé pour une gueule de bois
-dit du mal de quelqu'un qui était juste derrière
-été surpris en plein câlin
-eu un surnom de couple vraiment honteux
-couché le premier soir
-eu une aventure de vacances
-fait un tatouage que je regrette
-recouché ou recraqué avec un ex
-mangé un kebab à 5 h du matin
-regardé une vidéo pas très catholique et oublié de couper le son
-ri pendant un moment intime
-fait croire que j'étais célibataire, ou en couple
-rapporté un objet volé d'un bar ou d'une boîte`},
-{k:'drague',n:'Drague impossible',c:'#2f5e3c',q:`Un gendarme qui te contrôle
-Ton banquier pendant que tu es à découvert
-Un videur qui ne veut pas te laisser entrer
-La personne au guichet des impôts
-Ton dentiste, la bouche grande ouverte
-Un kebabier à 5 h du matin
-Un contrôleur de train alors que tu n'as pas de billet
-Ton ex, le jour de son mariage
-Un vampire
-Un fantôme dans un vieux château
-Ton voisin qui vient se plaindre du bruit
-Un prof de sport des années 80
-Un déménageur coincé avec ton canapé
-Un GPS
-L'assistant vocal de ton téléphone
-Un nudiste très sérieux
-Un mime
-Une statue de musée
-Un pilote d'avion en pleine turbulence
-Quelqu'un coincé avec toi dans un ascenseur
-Un vendeur d'aspirateurs
-Le juge de ton propre procès
-Un vigile de supermarché qui t'a vu manger du raisin
-Un pêcheur silencieux
-Un agriculteur qui n'aime que son tracteur
-Un coach de vie insupportable
-Une caissière qui n'a plus de monnaie
-Ton kiné pendant qu'il te fait mal
-Un extraterrestre qui vient d'atterrir
-Un boulanger, uniquement avec des mots de boulangerie
-Un plombier, uniquement avec des mots de plomberie
-Un footballeur, uniquement avec des mots de foot
-Un pompier, uniquement avec des mots de feu
-Un jardinier, uniquement avec des mots de jardin
-Un sommelier très snob
-Un roi ou une reine du Moyen Âge
-Un robot qui ne comprend pas l'amour
-Un magicien qui te coupe en deux
-Un croque-mort au travail
-Le livreur qui a deux heures de retard
-Un moniteur de ski pendant ta chute
-Un clown triste
-Un agent immobilier dans un studio de 9 m²
-Le barman, à la fermeture
-Un influenceur qui se filme sans arrêt`}];
+{k:'redflag',n:'Red flag',c:'#6e5426',q:`Physique de rêve, mais appelle sa mère pendant l'amour
+Riche et généreux, mais tu dois l'appeler « Maître » en public
+Hilarant, mais uniquement à tes dépens, devant tes amis
+Cuisine comme un chef étoilé, mais mange avec les doigts, même la soupe
+Le meilleur coup de ta vie, mais applaudit à la fin
+Une gentillesse infinie, mais vit encore avec son ex
+Une villa avec piscine, mais dort avec ses trois chiens au milieu du lit
+Un charme fou, mais parle de soi à la troisième personne
+Te masse tous les soirs, mais sent le reblochon des pieds
+Un corps parfait, mais garde ses chaussettes au lit, toujours
+T'offre un voyage par mois, mais filme tout pour sa story
+Écoute tous tes problèmes, mais les raconte dans un podcast
+Embrasse divinement bien, mais les yeux grands ouverts
+Paie toujours l'addition, mais claque des doigts pour appeler le serveur
+Une intelligence brillante, mais croit que la Terre est plate
+Te fait rire tous les jours, mais rit comme une otarie, même au lit
+Fidèle à 100 %, mais a ton prénom tatoué dès le premier rendez-vous
+Une famille adorable, mais ses parents entrent sans frapper
+Un regard à tomber, mais n'a jamais lavé ses draps
+Une star internationale, mais personne ne doit savoir pour vous deux
+Fait le ménage à fond, mais jette tes affaires sans prévenir
+Doit hériter d'un château, mais tu dois plaire à sa grand-mère, qui te déteste
+T'écrit des poèmes, mais les déclame dans le métro
+Très bon au lit, mais commente comme un match de foot
+Ton type exact, mais ressemble énormément à ton cousin ou ta cousine
+Te laisse choisir le film, mais raconte la fin à chaque fois
+Une voix de velours, mais uniquement pour parler de cryptomonnaies
+Ultra romantique, mais pleure après chaque câlin
+Gagne 15 000 € par mois, mais te demande 2,30 € par virement pour le café
+Danse comme un dieu, mais te lâche dès qu'il y a quelqu'un de mieux sur la piste
+Vous avez tout en commun, y compris ton ex
+Ne se fâche jamais, mais note tout dans un carnet
+Te porte le petit-déjeuner au lit, mais à 5 h du matin
+Un style incroyable, mais porte le parfum de ton père
+Adore ta famille, mais a déjà embrassé ton frère ou ta sœur
+Dit oui à tout, mais demande d'abord l'avis de sa voyante
+Le corps d'un athlète, mais parle à ses muscles devant le miroir
+Zéro jalousie, mais a installé un traceur « au cas où »
+T'envoie des photos très sexy, mais avec sa grand-mère en fond
+A sauvé des vies, mais le rappelle toutes les dix minutes
+Une alchimie folle, mais lance une playlist de l'armée avant de passer à l'action
+Un humour génial, mais 412 selfies avec son ex sur son profil
+Un sourire parfait, mais se coupe les ongles de pieds à table
+Prêt à tout quitter pour toi, y compris son mariage de samedi
+Te trouve magnifique, mais t'appelle par le prénom de son ex une fois sur trois`},
+{k:'proces',n:'Le procès',c:'#2f5e3c',q:`Avoir couché avec le DJ pour qu'il passe ta chanson
+Avoir liké une photo de 2014 à 3 h du matin, puis nié
+Avoir fini la bouteille des autres et accusé le chat
+Avoir pété dans l'ascenseur et regardé ton voisin avec dégoût
+Avoir envoyé une photo sexy sur le groupe de la famille
+Avoir quitté le restaurant par la fenêtre des toilettes en plein date
+Avoir simulé, et reçu des compliments pour ta performance
+Avoir dragué la mère de ton meilleur pote
+Avoir recraqué avec ton ex, puis juré que c'était « pour récupérer un pull »
+Avoir fait pipi dans la piscine en souriant à tout le monde
+Avoir utilisé la brosse à dents de ton hôte, et pas pour tes dents
+Avoir vendu le cadeau de ta belle-mère le soir même
+Avoir inventé un enterrement pour rester au lit
+Avoir vomi dans un sac à main et rendu le sac
+Avoir commandé un kebab pendant un moment intime
+Avoir volé un cône de chantier et lui avoir donné un prénom
+Avoir dragué au funérarium
+Avoir un faux compte pour surveiller l'ex de ton ex
+Avoir lu les messages de quelqu'un ici, puis donné ton avis dessus
+Avoir porté le même caleçon ou la même culotte tout un festival
+Avoir dit « je t'aime » pour récupérer un code de streaming
+Avoir crié le mauvais prénom au pire moment
+Avoir embrassé deux personnes de la même famille le même soir
+Avoir mis tes ébats sur le compte des voisins
+Avoir dansé si mal que la boîte a rallumé les lumières
+Avoir mangé le dernier morceau de raclette sans prévenir
+Avoir emprunté 20 € en 2019 en espérant que tout le monde oublie
+Avoir noté tes ex dans un tableur, avec des graphiques
+Avoir fait semblant de parler italien pour séduire
+Avoir gardé le pull de ton ex, et le mettre encore pour dormir
+Avoir fait un strip-tease à un anniversaire de mariage
+Avoir envoyé « t'es où bébé » à ton patron
+Avoir quitté quelqu'un par message vocal, avec de la musique derrière
+Avoir remplacé la vodka par de l'eau après avoir tout bu
+Avoir couché dans le lit de tes hôtes et refait le lit à l'envers
+Avoir fait une scène de jalousie à un inconnu, par erreur
+Avoir passé la soirée enfermé aux toilettes pour éviter ton ex
+Avoir menti sur ta taille, ton âge et ton métier le même soir
+Avoir stalké un crush jusqu'aux photos de mariage de sa tante
+Avoir pris le micro à un mariage alors que personne ne te l'avait demandé
+Avoir ramené quelqu'un chez toi, puis demandé son prénom au petit-déjeuner
+Avoir oublié ton pote sur une aire d'autoroute
+Avoir trinqué avec un parfait inconnu en l'appelant « papa »
+Avoir balancé un secret énorme en disant « tu ne le répètes pas »
+Avoir couru nu sur la plage devant une colonie de retraités`}];
 T.forEach(t=>t.q=t.q.split('\n').map(l=>l.replace(/« /g,'«\u00a0').replace(/ ([»?:!%])/g,'\u00a0$1').split('|')));
 /* GAGES (humour adulte) puis petits gages pour ceux qui ne boivent pas */
 const GAGES=[
