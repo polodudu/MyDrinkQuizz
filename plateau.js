@@ -39,21 +39,21 @@ const DIST=(()=>{const d=CASES.map(()=>99);d[END]=0;let l=[END];while(l.length){
 AVANT[RIV]=[PORT]; /* après DIST : la barque est un coup de chance, elle ne compte pas dans la distance */
 /* places des têtes sur une case : [x, y, taille] */
 const spot=(i,k,n)=>{const{x,y}=CASES[i],per=n>9?5:n>4?3:2,z=n>9?25:n>4?31:n>1?40:54,row=k/per|0,inr=Math.min(per,n-row*per),dx=(k%per-(inr-1)/2)*z*.95;return[x+dx-z/2,y-z*1.2+14+(row-(Math.ceil(n/per)-1)*.5)*z*.95,z]};
-const Plateau=(()=>{
+const Plateau2D=(()=>{
 let v,m,gC,gT,gF,gA,z=0,x=0,y=0,tap=null,calme=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,cible=null;
 let mR=0,mB=0;const dim=()=>[(v.clientWidth||390)-mR,(v.clientHeight||500)-mB],mini=()=>{const[w,h]=dim();return Math.min(w/LARG,h/HAUT)},cale=(p,a,l)=>l<=a?(a-l)/2:Math.min(0,Math.max(a-l,p));
 const lim=()=>{const[w,h]=dim();z=Math.max(mini(),Math.min(2,z));x=cale(x,w,LARG*z);y=cale(y,h,HAUT*z)};
 const pose=g=>{lim();m.classList.toggle('glisse',!!g&&!calme());m.style.transform=`translate(${x}px,${y}px) scale(${z})`};
 const zoom=(k,cx,cy,g)=>{const[w,h]=dim();cx=cx??w/2;cy=cy??h/2;const a=z;z=Math.max(mini(),Math.min(2,z*k));x=cx-(cx-x)*z/a;y=cy-(cy-y)*z/a;pose(g)};
 const voir=(i,k,g=1)=>{if(!v||!v.clientWidth)return;const c=CASES[i];cible=i;if(k)z=k;lim();const[w,h]=dim();x=w/2-c.x*z;y=h/2-c.y*z;pose(g)};
-function init(){v=document.createElement('div');v.className='vue';v.innerHTML=`<div class="monde"><img src="ville.webp?v=2" width="${LARG}" height="${HAUT}" alt="" draggable="false"><svg viewBox="0 0 ${LARG} ${HAUT}" width="${LARG}" height="${HAUT}">${RIVIERE}<g id="gC"></g><g id="gA"></g><g id="gT"></g><g id="gF"></g></svg></div><div class="zz"><button data-z="1.4" aria-label="Zoomer">+</button><button data-z=".7" aria-label="Dézoomer">−</button><button data-z="0" aria-label="Voir toute la ville"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.500"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>`;
+function init(){v=document.createElement('div');v.className='vue';v.innerHTML=`<div class="monde"><img src="ville.webp?v=2" width="${LARG}" height="${HAUT}" alt="" draggable="false"><svg viewBox="0 0 ${LARG} ${HAUT}" width="${LARG}" height="${HAUT}">${RIVIERE}<g id="gC"></g><g id="gA"></g><g id="gT"></g><g id="gF"></g></svg></div><div class="zz"><button data-z="1.4" aria-label="Zoomer">+</button><button data-z=".7" aria-label="Dézoomer">−</button><button data-z="0" aria-label="Voir toute la ville"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.500"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button data-z="d" class="z2" aria-label="Passer au plateau en 3D">3D</button></div>`;
 m=v.firstChild;[gC,gA,gT,gF]=['gC','gA','gT','gF'].map(i=>v.querySelector('#'+i));
 const pt=new Map();let d0=0,bouge=0,t0=0;const pos=e=>{const r=v.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]},dd=()=>{const[a,b]=[...pt.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])};
 v.onpointerdown=e=>{if(e.target.closest('.zz'))return;v.setPointerCapture(e.pointerId);pt.set(e.pointerId,pos(e));if(pt.size==1){bouge=0;t0=Date.now()}else{bouge=99;d0=dd()}};
 v.onpointermove=e=>{const o=pt.get(e.pointerId);if(!o)return;const p=pos(e);if(pt.size==1){x+=p[0]-o[0];y+=p[1]-o[1];bouge+=Math.abs(p[0]-o[0])+Math.abs(p[1]-o[1]);pt.set(e.pointerId,p);if(bouge>6)pose()}else{pt.set(e.pointerId,p);const n=dd(),[a,b]=[...pt.values()];zoom(n/d0,(a[0]+b[0])/2,(a[1]+b[1])/2);d0=n}};
 v.onpointerup=v.onpointercancel=e=>{const o=pt.get(e.pointerId);pt.delete(e.pointerId);if(o&&bouge<8&&Date.now()-t0<600&&e.type=='pointerup'&&tap){const wx=(o[0]-x)/z,wy=(o[1]-y)/z;let b=-1,bd=60*60;CASES.forEach((c,i)=>{const q=(c.x-wx)**2+(c.y-wy)**2;if(q<bd){bd=q;b=i}});if(b>=0)tap(b)}};
 v.addEventListener('wheel',e=>{e.preventDefault();const[a,b]=pos(e);zoom(e.deltaY<0?1.15:.87,a,b)},{passive:false});
-v.querySelector('.zz').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.z;if(k)zoom(k,null,null,1);else{z=0;pose(1)}}}
+v.querySelector('.zz').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.z=='d')return Plateau.mode(1);const k=+b.dataset.z;if(k)zoom(k,null,null,1);else{z=0;pose(1)}}}
 return{
 /* pose le plateau (gardé en mémoire) dans la page */
 monter(hote,o){if(!v)init();tap=o.tap;if(v.parentNode!=hote)hote.replaceChildren(v);const h=CASES.map((c,i)=>o.tuile(i,c)).join('');if(gC._h!=h)gC.innerHTML=gC._h=h;gA.innerHTML='';if(!o.garde)gF.innerHTML='';if(!z){z=v.clientWidth>700?1:.72;if(o.centre!=null)voir(o.centre,0,0)}pose()},
@@ -62,9 +62,11 @@ pas(id,i,veh){if(CASES[i].r=='R')veh='barque';const e=gT.querySelector('#tk'+id)
 fleches(l){gA.innerHTML=l.map(i=>{const c=CASES[i];return`<g transform="translate(${c.x} ${c.y})"><circle class="cible" r="44" fill="#ff5b2255" stroke="#ff5b22" stroke-width="6"/></g>`}).join('')},
 voir,zoom,vue:()=>z,marge(a,b){mR=a;mB=b},
 /* animation d'une case */
-fx(k,i,o,fini){const c=CASES[i],R=(a,b)=>a+Math.random()*(b-a),pic=l=>l[Math.random()*l.length|0];if(calme())return fini();let h='',dur=1500;
+fx(k,i,o,fini){if(calme())return fini();effet(k,i,o,fini,gF,v,id=>{const e=gT.querySelector('#tk'+id+' .saut');if(e){e.classList.add('chute');setTimeout(()=>e.classList.remove('chute'),1500)}})}}})();
+/* animation d'une case, dessinée dans le groupe « ou » (sert au plateau 2D et au plateau 3D) */
+function effet(k,i,o,fini,ou,hote,chute){const c=CASES[i],R=(a,b)=>a+Math.random()*(b-a),pic=l=>l[Math.random()*l.length|0];let h='',dur=1500;
 const P=(n,f,mode='gerbe')=>{for(let j=0;j<n;j++){const a=mode=='gerbe'?R(0,6.28):0,d=R(60,130),dx=mode=='gerbe'?Math.cos(a)*d:mode=='monte'?R(-45,45):R(-70,70),dy=mode=='gerbe'?Math.sin(a)*d-20:mode=='monte'?-R(80,170):R(50,130),x0=mode=='gerbe'?0:R(-32,32);h+=`<g transform="translate(${c.x+x0} ${c.y-(mode=='tombe'?60:10)})"><g class="part" style="--a:${dx}px;--b:${dy}px;--r:${R(-300,300)}deg;animation-delay:${R(0,.45)}s">${f(j)}</g></g>`}},
-S=(r,f='#ffc94a')=>`<path transform="scale(${r/10})" d="M0-10 3-3.500 10-3 4.500 1.500 6.500 9 0 5-6.500 9-4.500 1.500-10-3-3-3.500Z" fill="${f}"/>`,X=(s,f,m)=>`<text text-anchor="middle" y="${s*.35}" font-family="Anton,Impact,sans-serif" font-size="${s}" fill="${f}" stroke="#131416" stroke-width="3" paint-order="stroke">${m}</text>`,A=(cl,s)=>`<g transform="translate(${c.x} ${c.y})"><g class="${cl}">${s}</g></g>`,flash=col=>{const e=document.createElement('div');e.className='flash';e.style.background=col;v.append(e);setTimeout(()=>e.remove(),900)};
+S=(r,f='#ffc94a')=>`<path transform="scale(${r/10})" d="M0-10 3-3.500 10-3 4.500 1.500 6.500 9 0 5-6.500 9-4.500 1.500-10-3-3-3.500Z" fill="${f}"/>`,X=(s,f,m)=>`<text text-anchor="middle" y="${s*.35}" font-family="Anton,Impact,sans-serif" font-size="${s}" fill="${f}" stroke="#131416" stroke-width="3" paint-order="stroke">${m}</text>`,A=(cl,s)=>`<g transform="translate(${c.x} ${c.y})"><g class="${cl}">${s}</g></g>`,flash=col=>{const e=document.createElement('div');e.className='flash';e.style.background=col;hote.append(e);setTimeout(()=>e.remove(),900)};
 switch(k){
 case'plus1':P(12,()=>S(R(9,16)));break;case'plus2':P(26,()=>S(R(9,18)));break;
 case'banque':case'passage':P(16,()=>X(R(24,38),pic(['#7dffb8','#ffd35a','#fff']),'€'),'monte');break;
@@ -74,12 +76,12 @@ case'boite':{let r='';['#ff3ad0','#3ad8ff','#ffd23a','#8a5bff','#3aff9d','#ff6a3
 case'bar':P(14,()=>o.alc?`<path d="M-7-8H5V10H-7Z" fill="#ffc94a"/><path d="M5-4h5v9H5" fill="none" stroke="#ffc94a" stroke-width="3"/><rect x="-9" y="-13" width="16" height="7" rx="3.500" fill="#fff"/>`:`<path d="M-8-9H8L6 11H-6Z" fill="${pic(['#ff9d2e','#ff5c7a','#9ddc4a'])}"/><path d="M1-9 6-20" stroke="#fff" stroke-width="3"/>`,'monte');break;
 case'port':h+=A('arrive',`<g transform="scale(1.8)">${VEH.barque}</g>`);P(10,()=>`<path d="M0-9Q8 2 0 7-8 2 0-9Z" fill="#8fd0f5"/>`);dur=1300;break;
 case'bouee':case'peche':P(16,()=>`<path d="M0-10Q9 2 0 8-9 2 0-10Z" fill="${pic(['#8fd0f5','#fff','#5fb0e6'])}"/>`);P(5,()=>S(12),'monte');break;
-case'tourbillon':{h+=A('tourne',`<path d="M0 0Q20-20 34 6 34 48-14 44-60 28-48-24-20-68 34-54 80-28 70 28" fill="none" stroke="#8fd0f5" stroke-width="12" stroke-linecap="round" opacity=".8"/>`);const e=gT.querySelector('#tk'+o.id+' .saut');if(e){e.classList.add('chute');setTimeout(()=>e.classList.remove('chute'),1500)}break}
+case'tourbillon':{h+=A('tourne',`<path d="M0 0Q20-20 34 6 34 48-14 44-60 28-48-24-20-68 34-54 80-28 70 28" fill="none" stroke="#8fd0f5" stroke-width="12" stroke-linecap="round" opacity=".8"/>`);chute(o.id);break}
 case'cascade':P(34,()=>`<path d="M0-14V14" stroke="${pic(['#8fd0f5','#fff','#5fb0e6'])}" stroke-width="6" stroke-linecap="round"/>`,'tombe');break;
 case'pirates':h+=A('gonfle',`<g transform="translate(0 -50) scale(1.8)">${ART.pirates}</g>`);P(8,()=>S(12),'tombe');break;
 case'guinguette':P(16,()=>X(R(26,38),pic(['#ffc94a','#ff8a4a','#fff']),pic(['♪','♫'])),'monte');break;
 case'taxi':case'depanneuse':h+=A('arrive',`<g transform="scale(1.7)">${VEH[k]}</g>`);dur=1300;break;
-case'trou':{const e=gT.querySelector('#tk'+o.id+' .saut');if(e){e.classList.add('chute');setTimeout(()=>e.classList.remove('chute'),1500)}P(10,()=>`<path d="M-6-3 2-7 7 2-1 7Z" fill="#5a5e64"/>`);break}
+case'trou':{chute(o.id);P(10,()=>`<path d="M-6-3 2-7 7 2-1 7Z" fill="#5a5e64"/>`);break}
 case'casino':h+=A('rebond',`<g transform="translate(-26 -30) rotate(-14) scale(.7)">${DE(1+(Math.random()*6|0),'x="-30" y="-30" width="60" height="60"')}</g><g transform="translate(26 -22) rotate(12) scale(.7)">${DE(1+(Math.random()*6|0),'x="-30" y="-30" width="60" height="60"')}</g>`);P(12,()=>`<circle r="9" fill="${pic(['#d4311c','#2b8a4b','#2b5fb8'])}" stroke="#fff" stroke-width="3" stroke-dasharray="4 3"/>`);break;
 case'pickpocket':P(8,()=>S(12),'tombe');h+=A('fuit',`<circle r="24" fill="#17181b"/><path d="M-24-4H24V6H-24Z" fill="#000"/><circle cx="-8" cy="1" r="4" fill="#fff"/><circle cx="8" cy="1" r="4" fill="#fff"/><path d="M-24-10Q0-34 24-10Z" fill="#33363b"/>`);break;
 case'peage':h+=A('barriere',`<path d="M-50 0H50" stroke="#fff" stroke-width="12"/><path d="M-36 0H-20M-4 0H12M28 0H44" stroke="#d4311c" stroke-width="12"/>`);break;
@@ -91,7 +93,24 @@ case'ex':P(12,()=>`<path d="M0 10Q-12 2-12-5A6 6 0 0 1 0-7 6 6 0 0 1 12-5Q12 2 0
 case'remi':h+=A('gonfle',(o.photo?`<image href="${o.photo}" x="-60" y="-150" width="120" height="144" preserveAspectRatio="xMidYMax meet"/>`:`<g transform="translate(0 -70) scale(1.700)">${ART.remi}</g>`)+`<g transform="translate(0 22)">${X(26,'#ffc94a','Par ici la monnaie !')}</g>`);for(let j=0;j<12;j++)h+=`<g transform="translate(${c.x} ${c.y-40})"><g class="aspire" style="--a:${R(-150,150)}px;--b:${R(-60,120)}px;animation-delay:${R(.2,1.1)}s">${S(12)}</g></g>`;dur=2300;break;
 case'arrivee':P(60,()=>`<rect x="-5" y="-3" width="${R(7,13)}" height="6" fill="${pic(['#ff5b22','#ffc94a','#3ad8ff','#ff3ad0','#7dffb8','#fff'])}"/>`);P(16,()=>S(R(10,20)));dur=2200;break;
 default:P(12,()=>S(R(8,14),pic(['#fff','#9db4ff'])))}
-gF.innerHTML=h;setTimeout(()=>{gF.innerHTML='';fini()},dur)}}})();
+ou.innerHTML=h;setTimeout(()=>{ou.innerHTML='';fini()},dur)}
+/* AIGUILLAGE 2D / 3D. Le choix est gardé sur chaque appareil. Le 2D sert pendant le chargement, et de secours si la 3D ne passe pas. */
+const Plateau=(()=>{const CLE='mydrinkquizz-3d',mem={},lire=()=>{try{return localStorage[CLE]}catch(e){return'0'}};let mot=Plateau2D,m3=null,etat='',err=0;
+const gl=(()=>{let r;return()=>r??(r=(()=>{try{const c=document.createElement('canvas').getContext('webgl2');if(!c)return false;const x=c.getExtension('WEBGL_lose_context');x&&x.loseContext();return true}catch(e){return false}})())})();
+const veut=()=>lire()!='0'&&gl()&&err<2,avis=(h,t)=>{let e=document.querySelector('.att3');if(!t)return e&&e.remove();if(!e){e=document.createElement('div');e.className='att3'}e.textContent=t;h.append(e)};
+/* rejoue le dernier état sur le nouveau plateau */
+const passe=n=>{const h=mem.h&&mem.h.isConnected?mem.h:null,c=mem.vu??(mem.o&&mem.o.centre);mot=n;if(mem.mg)n.marge(...mem.mg);if(!h)return;avis(h);n.monter(h,mem.o);if(mem.t)n.tetes(...mem.t);n.fleches(mem.f||[]);if(c!=null)n.voir(c,0,0)};
+const secours=t=>{err=2;m3=null;etat='';passe(Plateau2D);if(typeof toast=='function')toast(t||'La 3D ne passe pas sur cet appareil : plateau en 2D')};
+const charge=()=>{if(etat||m3)return;etat='charge';import('./plateau3d.js?v=1').then(async m=>{await new Promise(f=>setTimeout(f,60));m3=m.creer({info:mem.info,fam:mem.fam,bascule:()=>api.mode(0),lent:()=>{if(mem.dit)return;mem.dit=1;toast('Ça rame ? Appuie sur 2D en haut du plateau')},perdu:()=>secours('La 3D s\'est arrêtée : plateau en 2D')});etat='';if(veut())passe(m3)}).catch(e=>{console.warn('3D',e);etat='';if(err++<1&&navigator.onLine!==false)return charge();secours()})};
+const api={monter(h,o){mem.h=h;mem.o=o;if(veut()&&!m3)charge();const n=veut()&&m3?m3:Plateau2D;if(n!=mot){mot=n;if(mem.mg)n.marge(...mem.mg)}mot.monter(h,o);if(etat=='charge')avis(h,'La ville en 3D arrive…');mem.f=[];mem.vu=null},
+tetes(...a){mem.t=a;mot.tetes(...a)},
+pas(id,i,v){if(mem.t)mem.t[0].forEach(p=>{if(p.id===id&&p.pos!==i)mem.t=[mem.t[0].map(q=>q.id===id?{...q,pos:i}:q),mem.t[1],mem.t[2]]});mot.pas(id,i,v)},
+fleches(l){mem.f=l;mot.fleches(l)},voir(i,k,g){mem.vu=i;mot.voir(i,k,g)},zoom:k=>mot.zoom(k),vue:()=>mot.vue(),marge(a,b){mem.mg=[a,b];mot.marge(a,b)},fx:(...a)=>mot.fx(...a),
+garni:()=>!!(mem.t&&mem.t[0].length&&mem.h&&mem.h.isConnected&&mem.h.firstChild),
+/* réglages donnés par le jeu : info(i) = {svg,n,img}, fam() = version famille */
+regle(info,fam){mem.info=info;mem.fam=fam},est3:()=>veut(),peut:()=>gl(),
+mode(x){try{localStorage[CLE]=x?'1':'0'}catch(e){}if(x){err=0;if(!gl())return secours();if(m3)passe(m3);else{charge();if(mem.h&&mem.h.isConnected)avis(mem.h,'La ville en 3D arrive…')}}else passe(Plateau2D);if(typeof apres3=='function')apres3()},moteur:()=>m3};return api})();
+
 /* décor de la rivière : ponton, balises, barques amarrées, nénuphars, lanternes */
 const RIVIERE=(()=>{const lys=(x,y,r=11,f=0)=>`<g transform="translate(${x} ${y})"><path d="M0 0 ${r}-${r*.35}A${r} ${r*.8} 0 1 0 ${r} ${r*.35}Z" fill="#2f7a4d" stroke="#123c26" stroke-width="1.500"/>${f?`<circle cx="-2" cy="-2" r="4" fill="#ff9fc4"/><circle cx="-2" cy="-2" r="1.700" fill="#ffe08a"/>`:''}</g>`,
 lan=(x,y)=>`<circle cx="${x}" cy="${y-16}" r="30" fill="url(#lueur)"/><path d="M${x} ${y}V${y-16}" stroke="#3a2a1a" stroke-width="3"/><circle cx="${x}" cy="${y-18}" r="4.500" fill="#ffe2a0"/>`,
