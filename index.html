@@ -208,7 +208,7 @@ body.tab{font-size:20px}.tab .tourD,.tab .tourG{min-width:0}.tab #app{max-width:
 <script src="cartes.js?v=6"></script>
 <script src="famille.js?v=5"></script>
 <script src="bots.js"></script>
-<script src="route.js?v=3"></script>
+<script src="route.js?v=4"></script>
 <script src="plateau.js?v=10"></script>
 <script src="decoupe.js"></script>
 <script>
@@ -226,12 +226,13 @@ const alc=()=>S.opt.alc==1,fam=()=>S.opt.alc==2,ft=t=>fam()&&typeof t=='string'?
 const EK='mydrinkquizz-edit';let ED={cells:{},listes:{},roues:{},shop:{}};try{ED={...ED,...JSON.parse(localStorage.getItem(EK)||'{}')}}catch(e){}
 const saveED=()=>{try{localStorage.setItem(EK,JSON.stringify(ED));return 1}catch(e){toast('Mémoire pleine : retire une photo');return 0}};
 const AL=/bière|gorgée|(^|[ «'’])ivre|ivresse|alcool|gueule de bois|cocktail|shot|vodka|rhum|whisky|cognac|bourr[ée]|sobre|barman|boire|bois |boit |bouteille|trinqu|tournée|champagne|(^|\|)vin|bouchon|pastis|apéro|sherry|tequila|chopes|bourbon|foie|verres? (?!d'eau)|(au|un|du) bar( |$)/i;
-const BASE={...Object.fromEntries(T.map(t=>[t.k,t.q.map(x=>x.join('|'))])),gages:GAGES,minis:MINIS,...SOFT},NL={gages:'Gages',minis:'Mini-gages',verite:'Vérités',malaise:'Malaises (et case Ton ex)',choix:'Tu préfères',tel:'Téléphone',duo:'En duo',groupe:'Le groupe'};T.forEach(t=>NL[t.k]=t.n);
+const BASE={...Object.fromEntries(T.map(t=>[t.k,t.q.map(x=>x.join('|'))])),gages:GAGES,minis:MINIS,...SOFT},NL={gages:'Gages',minis:'Mini-gages',verite:'Vérités',malaise:'Malaises',choix:'Tu préfères',tel:'Téléphone',duo:'En duo',groupe:'Le groupe'};T.forEach(t=>NL[t.k]=t.n);
 /* listes famille : à part, préfixe fam_ */
 Object.assign(FAM,{langue:BASE.langue.filter(x=>!AL.test(x)),chante:BASE.chante.filter(x=>!AL.test(x))});const SOIR=['redflag','proces'],CALME=['langue','chante'],visible=k=>!(alc()?CALME:SOIR).includes(k),jeux=()=>T.filter(t=>visible(t.k));Object.keys(BASE).filter(k=>!SOIR.includes(k)).forEach(k=>{BASE['fam_'+k]=FAM[k];NL['fam_'+k]={malaise:'Questions surprise',tel:'Talents',verite:'Questions'}[k]||FJEU[k]||NL[k]});const listesVues=()=>Object.keys(NL).filter(k=>k.startsWith('fam_')==fam()&&(fam()||visible(k)));
 const liste=k=>{const e=ED.listes[k]||{};return[...BASE[k].filter(x=>!(e.del||[]).includes(x)),...(e.add||[])]};
 const pool=k=>{if(fam()){const l=liste('fam_'+k);return l.length?l:BASE['fam_'+k]}const l=liste(k),f=alc()?l:l.filter(x=>!AL.test(x));return f.length?f:l.length?l:BASE[k]},tire=k=>pick(pool(k));
-const kind=i=>(ED.cells[i]||{}).k||CASES[i].k,infoC=i=>{const e=ED.cells[i]||{},k=kind(i),c=infoK(k);return[e.n||c[0],e.t||c[1]]};
+/* types retirés du plateau : une ancienne modification qui les utilise est ignorée */
+const FINI=['verite','ex'],kind=i=>{const k=(ED.cells[i]||{}).k;return k&&!FINI.includes(k)?k:CASES[i].k},infoC=i=>{const e=ED.cells[i]||{},k=kind(i),c=infoK(k);return[e.n||c[0],e.t||c[1]]};
 const infoK=k=>fam()&&FCASE[k]||(k=='bar'&&!alc()?['Bar à jus','Jus pressé et petites surprises.']:CASE[k]);
 const nomR=q=>fam()&&FRUE[q]?FRUE[q]:q=='B'&&!alc()?['La rue des Jus','Courte, animée et piégée']:NOMS[q];
 const dessin=k=>ART[k=='ex'&&fam()?'verite':k=='bar'&&!alc()?'jus':k];
@@ -695,7 +696,7 @@ const caseE=i=>{const e=ED.cells[i]||{};CE={i,k:kind(i),n:e.n||'',t:e.t||'',img:
 const lireCase=()=>{const g=q=>sh.querySelector(q);if(g('#cn'))CE.n=g('#cn').value.trim();if(g('#ct'))CE.t=g('#ct').value.trim();['st','mv'].forEach(k=>{if(g('#c'+k))CE[k]=+g('#c'+k).value})};
 function caseSheet(){const c=CE,fixe=c.i==END||c.i==0,num=(k,a,b,f)=>`<select id="c${k}">${[...Array(b-a+1)].map((_,j)=>j+a).reverse().map(n=>`<option value="${n}" ${n==c[k]?'selected':''}>${f(n)}</option>`).join('')}</select>`;
 open(`<div style="display:flex;gap:14px;align-items:center">${c.img?`<img src="${c.img}" alt="" style="height:96px;max-width:96px;object-fit:contain">`:`<svg viewBox="-34 -34 68 68" style="width:84px;flex:none" aria-hidden="true">${dessin(c.k)}</svg>`}<div><h2>${esc(c.n||infoK(c.k)[0])}</h2><p class="nt">${esc(infoK(c.k)[1])}</p></div></div>
-${fixe?'':`<label>Type de case<select id="ck">${Object.keys(CASE).filter(k=>k!='depart'&&k!='arrivee').map(k=>`<option value="${k}" ${k==c.k?'selected':''}>${k=='perso'?'Ma case (je choisis tout)':infoK(k)[0]}</option>`).join('')}</select></label>`}
+${fixe?'':`<label>Type de case<select id="ck">${Object.keys(CASE).filter(k=>k!='depart'&&k!='arrivee'&&!FINI.includes(k)).map(k=>`<option value="${k}" ${k==c.k?'selected':''}>${k=='perso'?'Ma case (je choisis tout)':infoK(k)[0]}</option>`).join('')}</select></label>`}
 <label>Nom sur le plateau<input type="text" id="cn" maxlength="12" autocomplete="off" value="${esc(c.n)}" placeholder="${esc(infoK(c.k)[0])}"></label>
 <label>${c.k=='perso'?'Ce qui se passe':'Texte à afficher (facultatif)'}<textarea id="ct" maxlength="200">${esc(c.t)}</textarea></label>
 ${c.k=='perso'?`<div class="g2"><label>Étoiles${num('st',-5,5,n=>n>0?'+'+n+' ★':n+' ★')}</label><label>Déplacement${num('mv',-6,6,n=>n>0?'+'+n+' cases':n+' cases')}</label></div>`:''}
