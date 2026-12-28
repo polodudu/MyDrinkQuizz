@@ -1,51 +1,66 @@
 /* LES CARTES. Une carte par ligne. Pour en ajouter, ajoute une ligne dans le bon thème.
    Mot interdit : « mot à faire deviner|interdit|interdit|interdit|interdit ». */
 const T=[
-{k:'mime',n:'Mime',c:'#a8421c',q:`Un videur qui refuse son ex
-Quelqu'un qui cherche ses clés à 4 h du matin
-Un DJ qui se prend trop au sérieux
-Un manchot qui commande au bar
-Un touriste avec un coup de soleil
-Quelqu'un qui marche sur un Lego
-Un serveur avec un plateau trop chargé
-Une mamie qui poste une story
-Un chat qui juge tout le monde
-Quelqu'un qui fait semblant d'être sobre
-Un karaoké qui tourne mal
-Un gardien de but qui prend un but ridicule
-Un dimanche avec la gueule de bois
-Quelqu'un qui a envie de faire pipi dans la file
-Un bébé qui goûte un citron
-Le tonton qui danse au mariage
-Un selfie raté
-Un cowboy au supermarché
-Quelqu'un qui monte un meuble en kit
-Une poule qui traverse la route
-Un robot amoureux
-Un prof d'aérobic des années 80
-Quelqu'un qui découvre une araignée dans la douche
-Un vampire chez le dentiste
-Un surfeur qui rate sa vague
-Quelqu'un qui mange une raclette trop chaude
-Un ninja maladroit
-Un pigeon qui drague
-Quelqu'un qui envoie un message à la mauvaise personne
-Un catcheur qui entre sur le ring
-Un magicien qui rate son tour
-Une star qui fuit les paparazzis
-Quelqu'un coincé dans un pull
-Un kangourou qui fait ses courses
-Un gars qui porte un canapé tout seul
-Un zombie à la salle de sport
-Quelqu'un qui débouche le champagne dans l'œil du voisin
-Un arbitre insulté par tout le stade
-Une plante qu'on oublie d'arroser
-Un homard dans une casserole
-Quelqu'un qui n'a plus que 1 % de batterie
-Un astronaute qui a le hoquet
-Le premier cours de ski
-Un chien qui voit passer un écureuil
-Un entretien d'embauche catastrophique`},
+{k:'mime',n:'Mime',c:'#a8421c',q:`Un chat
+Un kangourou
+Un gorille
+Une poule
+Un crabe
+Un manchot
+Un serpent
+Un surfeur
+Un boxeur
+Un karatéka
+Un gardien de but
+Un haltérophile
+Un DJ
+Un guitariste de rock
+Un chef d'orchestre
+Un cowboy
+Un vampire
+Un zombie
+Un robot
+Une momie
+Un bébé
+Une mamie
+Un mannequin qui défile
+Un policier
+Un coiffeur
+Un masseur
+Un dentiste
+Un pizzaiolo
+Un barman
+Un pilote d'avion
+Un strip-teaseur
+Une pole danseuse
+Une danseuse du ventre
+Un couple qui danse un slow
+Conduire une voiture
+Faire du ski
+Jouer au golf
+Jouer à la pétanque
+Pêcher un poisson
+Prendre une douche
+Se raser
+S'épiler
+Changer une couche
+Passer l'aspirateur
+Mettre un préservatif
+Draguer en boîte
+Embrasser quelqu'un
+Se faire recaler par un videur
+Vomir
+Être bourré
+Une gueule de bois
+Ouvrir une bouteille de champagne
+Chercher ses clés
+Prendre un selfie
+Avoir envie de faire pipi
+Marcher sur un Lego
+Un moustique
+Un accouchement
+Une demande en mariage
+Un combat de catch`},
 {k:'mouton',n:'Mouton Mouton',c:'#54585f',q:`Un animal de la ferme
 Une marque de bière
 Un truc qu'on perd en soirée
@@ -435,46 +450,61 @@ Avoir couru nu sur la plage devant une colonie de retraités`}];
 T.forEach(t=>t.q=t.q.split('\n').map(l=>l.replace(/« /g,'«\u00a0').replace(/ ([»?:!%])/g,'\u00a0$1').split('|')));
 /* GAGES (humour adulte) puis petits gages pour ceux qui ne boivent pas */
 const GAGES=[
-"Lis le menu d'un kebab avec ta voix la plus sensuelle",
-"Fais un striptease : une chaussette, pas plus, mais avec du talent",
-"Écris et lis ta bio Tinder 100 % honnête",
-"Drague une chaise comme si c'était l'amour de ta vie",
-"Simule une scène de ménage avec ton voisin de droite sur la vaisselle",
-"Laisse un message vocal de rupture très dramatique à ton frigo",
-"Raconte ton pire coup d'un soir ou ton pire râteau, version documentaire animalier",
-"Fais le commentaire sportif du premier baiser de quelqu'un ici",
-"Joue le conseiller conjugal d'un couple imaginaire formé par deux joueurs",
+"Parle avec l'accent belge jusqu'à ton prochain tour. Chaque oubli : une gorgée",
+"Parle avec l'accent russe jusqu'à ton prochain tour, même pour demander des chips",
+"Parle comme un vieux bourgeois jusqu'à ton prochain tour : « très cher », petit doigt levé",
+"Tu es le barman jusqu'à ton prochain tour : tu sers tout le monde, avec le sourire",
+"Tu es le barman pour un tour : invente un cocktail avec ce qu'il y a sur la table et fais-le goûter à un volontaire",
+"Vouvoie tout le monde jusqu'à ton prochain tour. Un « tu » t'échappe : une gorgée",
+"Interdit de dire « oui » et « non » jusqu'à ton prochain tour. Chaque erreur : une gorgée",
+"Bois de la main gauche jusqu'à ton prochain tour (droite si tu es gaucher). Pris en faute : une gorgée",
+"Tu es le maître du pouce : pose-le sur la table quand tu veux, le dernier à t'imiter boit une gorgée",
+"Invente une règle qui tient jusqu'à ton prochain tour. Celui qui l'oublie boit une gorgée",
+"Désigne ton compagnon de galère : jusqu'à ton prochain tour, quand tu bois une gorgée, il boit aussi",
+"Laisse le joueur de gauche écrire un message sur ton téléphone : tu choisis à qui l'envoyer, ou tu bois 3 gorgées",
+"Montre les 5 dernières photos de ta galerie, ou bois 3 gorgées",
+"Lis à voix haute ton dernier message envoyé à ton ex, à ton crush ou à ta mère. Sinon, 2 gorgées",
+"Note ta vie sexuelle sur 10 et justifie, ou bois 2 gorgées",
+"Raconte ton pire rencard en 30 secondes. Si personne ne rit, bois une gorgée",
+"Dis qui ici ferait le pire colocataire, et pourquoi. L'accusé te donne une gorgée",
+"Porte un toast sincère à la personne de droite, puis un toast vachard à celle de gauche",
+"Fais un lap dance à une chaise pendant 20 secondes. Le groupe choisit la musique",
+"Danse un slow avec ton verre, les yeux fermés, pendant tout un refrain",
+"Imite quelqu'un ici jusqu'à ce que le groupe devine. Raté au bout de 30 secondes : une gorgée",
+"Fais ton CV amoureux : expériences, compétences, motif de rupture",
+"Vends la personne à ta droite comme une voiture d'occasion : kilométrage, options, défauts cachés",
+"Fais une critique TripAdvisor de ta dernière nuit avec quelqu'un",
 "Présente ton ex comme une annonce Leboncoin, défauts compris",
-"Fais une démonstration de téléachat pour un préservatif goût raclette",
-"Demande une augmentation à ton voisin de gauche, avec des arguments honteux",
-"Danse collé-serré avec un manche à balai, un coussin ou une bouteille",
-"Lis ton dernier message envoyé comme une réplique de film érotique",
-"Improvise le discours du témoin bourré à un mariage",
-"Explique ce que tu fais dans la vie comme si c'était illégal",
-"Fais une déclaration d'amour à ton foie, avec des excuses",
-"Vends ta voiture, ton vélo ou tes chaussures comme un escroc",
-"Joue l'employé RH qui recadre un joueur pour sa tenue de ce soir",
-"Raconte ta dernière gueule de bois comme un reportage de guerre",
-"Fais ton entrée dans la pièce comme si tu avais couché avec tout le monde",
-"Donne un cours de séduction de 30 secondes au groupe",
-"Appelle le serveur imaginaire et plains-toi du niveau du groupe",
-"Fais le guide touristique de ta chambre, sans rien cacher",
-"Imite le bruit de la personne ici présente quand elle mange un truc trop bon",
-"Joue le patron de boîte louche qui recrute un joueur",
-"Écris le SMS de 3 h du matin que tu n'enverras pas, et lis-le",
-"Fais le politicien pris en flagrant délit : conférence de presse de 30 secondes",
-"Décris ton type de partenaire idéal comme une commande au restaurant",
-"Prends la pose « photo de calendrier des pompiers » pendant 15 secondes",
-"Fais ta demande en mariage au joueur de ton choix, avec un bouchon en guise de bague",
+"Lis la prochaine carte de quelqu'un avec ta voix la plus torride",
 "Raconte une histoire cochonne en remplaçant chaque mot gênant par « courgette »",
-"Fais la voix off de ce que pense vraiment ton voisin de gauche",
-"Joue l'huissier : saisis un objet à un joueur jusqu'à ton prochain tour",
-"Donne à chaque joueur son nom de star du X",
-"Négocie avec le groupe le prix pour embrasser ton propre bras avec passion",
+"Improvise le discours du témoin bourré au mariage de deux joueurs",
+"Appelle un ami absent et explique-lui avec sérieux que tu viens d'acheter une chèvre",
+"Commande une pizza imaginaire en gémissant de plaisir à chaque ingrédient",
+"Fais le tour de la table et donne à chacun son surnom de star du X",
+"Tu as 20 secondes pour convaincre le groupe de ne pas te faire boire. S'il vote contre : 2 gorgées",
+"Joue le patron qui vire un joueur pour ce qu'il a fait à la soirée de Noël",
+"Fais la conférence de presse d'un politicien pris à quatre pattes dans un buisson",
+"Lis ton relevé bancaire du mois : une dépense dont tu as honte, ou 2 gorgées",
+"Choisis deux joueurs : ils se regardent dans les yeux sans rire. Le premier qui craque boit une gorgée",
+"Bataille de regards avec la personne en face. Le perdant boit une gorgée",
+"Pierre-feuille-ciseaux contre le joueur de ton choix, en trois manches. Le perdant boit 2 gorgées",
+"Devine la couleur des sous-vêtements d'un volontaire. Raté : une gorgée",
+"Dis une chose que tu as faite et que personne ici n'a faite. Si quelqu'un l'a faite, bois une gorgée",
+"Sois le garde du corps de la personne à ta gauche jusqu'à ton prochain tour : lunettes, oreillette, regard méchant",
+"Échange ta place à table avec quelqu'un et prends sa personnalité jusqu'à ton prochain tour",
+"Tu fais la voix off de la soirée façon documentaire animalier jusqu'à ton prochain tour",
+"Donne un cours d'éducation sexuelle de 30 secondes comme si tu t'adressais à des retraités",
+"Fais un massage des épaules à un volontaire, avec les commentaires d'un kiné louche",
+"Négocie : combien pour embrasser la joue de la personne en face ? Elle peut refuser",
+"Trinque avec chaque joueur en lui disant une vérité, gentille ou pas",
+"Tu deviens DJ : passe la chanson la plus honteuse de ton téléphone et assume jusqu'au refrain",
+"Fais ta demande en mariage au joueur de ton choix, avec un bouchon en guise de bague",
+"Avoue le truc le plus bête que tu aies fait en étant bourré",
 "Fais ton testament : qui hérite de quoi dans ce groupe ?",
 "Joue le videur et refuse l'entrée à chaque joueur, avec une raison vexante",
-"Raconte ta soirée d'hier comme si tu parlais à la police",
-"Fais un massage d'épaules à un volontaire, avec commentaires de professionnel"
+"Explique ton métier comme si c'était illégal",
+"Drague le joueur de ton choix avec uniquement du vocabulaire de bricolage",
+"Fais une déclaration d'amour à ton foie, avec des excuses"
 ];
 const MINIS=[
 "Donne ton nom de star du X",
@@ -496,8 +526,8 @@ const MINIS=[
 const SOFT={
 verite:["Quelle est la chose la plus bête que tu aies faite pour plaire à quelqu'un ?","Quel est ton plus gros mensonge à quelqu'un présent ce soir ?","De qui as-tu été amoureux en secret ?","Quel est ton pire défaut en couple ?","Quelle est la dernière chose que tu as cherchée sur Internet ?","Qui ici t'a le plus énervé cette année ?","Quel est le secret que ta famille ne connaît pas ?","As-tu déjà fait semblant d'être malade ? Raconte la meilleure fois","Quelle est ta plus grosse dépense débile ?","Quelle est la dernière fois où tu as pleuré, et pourquoi ?","Qu'est-ce que tu as déjà volé, même minuscule ?","Quelle opinion n'oses-tu jamais dire en public ?","As-tu déjà lu les messages de quelqu'un en cachette ?","Quel message regrettes-tu le plus d'avoir envoyé ?","Quelle est ta plus grosse honte devant un crush ?","Qu'est-ce que les gens croient sur toi, alors que c'est faux ?","Quel cadeau as-tu fait semblant d'aimer ?","Quelle est ta pire habitude quand tu es seul ?","As-tu déjà balancé quelqu'un pour te sauver ?","Quelle est la dernière chose que tu as cachée à tes parents ?"],
 malaise:["Regarde {X} dans les yeux et dis ce que tu as pensé à votre première rencontre","Classe tout le monde ici du plus au moins fiable","Si tu devais échanger ta vie avec quelqu'un ici, ce serait qui, et pourquoi pas les autres ?","Qui ici ne devrait jamais avoir d'enfants ?","Tu dois virer une personne du groupe : qui, et avec quel motif officiel ?","Donne une note sur 10 à la tenue de chacun ce soir","Qui ici s'habille le moins bien ? Donne-lui un conseil","Avec qui ici ne partirais-tu jamais en vacances ?","Quelle habitude de {X} te rend fou ?","Qui ici ment le plus sur sa vie ?","Qui dans la pièce a le plus changé, en mal ?","Lis à {X} l'éloge funèbre que tu écrirais, en 30 secondes","Dis à {X} un truc que tu n'as jamais osé lui dire","Qui ici appellerais-tu en dernier en cas de galère ?","Quel couple ici ou ailleurs ne tiendra pas, selon toi ?","À qui ici prêterais-tu de l'argent sans jamais le revoir ?","Quelle est la pire idée que {X} ait jamais eue ?","Si {X} était un plat, ce serait lequel ? Justifie","Garde le silence en fixant {X} pendant 20 secondes, sans rire","Qui ici serait insupportable en étant célèbre ?"],
-choix:["Tu préfères : revivre ta pire honte chaque lundi, ou que {X} raconte ta vie à un inconnu chaque semaine ?","Tu préfères : ne plus jamais avoir de téléphone, ou ne plus jamais avoir de fromage ?","Tu préfères : que tes parents lisent tous tes messages, ou que ton patron les lise ?","Tu préfères : chanter tout ce que tu dis, ou danser dès que tu entends de la musique ?","Tu préfères : sentir la raclette à vie, ou avoir toujours les pieds mouillés ?","Tu préfères : savoir quand tu vas mourir, ou savoir comment ?","Tu préfères : vivre un an avec {X}, ou un an sans parler à personne ?","Tu préfères : rire à tous les enterrements, ou pleurer à tous les mariages ?","Tu préfères : être célèbre pour une vidéo gênante, ou rester inconnu à vie ?","Tu préfères : avoir la coupe de tes 14 ans, ou les vêtements de tes 14 ans ?","Tu préfères : dire toujours la vérité, ou ne plus jamais pouvoir répondre non ?","Tu préfères : oublier tous tes ex, ou qu'ils t'oublient tous ?"],
+choix:["Tu préfères : revoir ton ex tous les jours au bureau, ou le revoir une fois, au lit, avec ses parents à côté ?","Tu préfères : que tes parents lisent tous tes messages, ou que ton patron voie tes photos ?","Tu préfères : ne plus jamais boire d'alcool, ou ne plus jamais faire l'amour ?","Tu préfères : être mauvais au lit et que tout le monde croie le contraire, ou l'inverse ?","Tu préfères : te marier avec {X}, ou vivre dix ans avec ta belle-mère ?","Tu préfères : avoir une gueule de bois chaque lundi, ou ne plus jamais fêter un vendredi ?","Tu préfères : que {X} choisisse tes tenues pendant un an, ou qu'il choisisse tes rencards ?","Tu préfères : gagner 3 000 € par mois sans travailler, ou 10 000 € en détestant ton boulot ?","Tu préfères : savoir tout ce que tes ex disent de toi, ou qu'ils sachent tout ce que tu dis d'eux ?","Tu préfères : crier le mauvais prénom, ou entendre le mauvais prénom ?","Tu préfères : revivre tes 20 ans avec ton corps d'aujourd'hui, ou aujourd'hui avec ton cerveau de 20 ans ?","Tu préfères : coucher avec le ou la collègue que tu détestes, ou te faire virer ?","Tu préfères : être célèbre pour une vidéo gênante, ou rester inconnu à vie ?","Tu préfères : que ton historique Internet soit lu à ton mariage, ou à ton enterrement ?"],
 tel:["Montre la photo la plus moche de toi dans ton téléphone","Montre ton temps d'écran d'hier","Montre la dernière photo que tu as prise","Montre les 3 derniers emojis que tu as utilisés et invente une histoire avec","Appelle quelqu'un et chante-lui joyeux anniversaire","Envoie « j'ai pensé à toi aujourd'hui » à la personne de ton choix","Montre ton plus vieux selfie","Mets la chanson la plus honteuse de ta playlist","Laisse {X} choisir ta photo de profil pour ce soir","Fais lire à voix haute ta dernière recherche par {X}"],
-duo:["Fais une déclaration d'amour à {X}, un genou à terre","Danse un slow avec {X} pendant 30 secondes","Échange un vêtement ou un accessoire avec {X} jusqu'à la fin du jeu","Imite {X} jusqu'à ton prochain tour","Fais un bras de fer avec {X} : le perdant refait un gage","Fais un selfie très sérieux avec {X}","Sois le majordome de {X} pendant 10 minutes","Fais rire {X} en 20 secondes, sinon refais un gage","Laisse {X} te coiffer comme il veut","Rejoue ta première rencontre avec {X}, en version film romantique"],
+duo:["Danse un slow avec {X} pendant 30 secondes, sans parler","Échange un vêtement ou un accessoire avec {X} jusqu'à la fin de la partie","Sois le serveur personnel de {X} jusqu'à ton prochain tour","Imite {X} jusqu'à ton prochain tour","Fais un bras de fer avec {X} : le perdant refait un gage","Rejoue avec {X} une dispute de couple dans les rayons d'IKEA","Rejoue ta première rencontre avec {X}, en version film érotique du dimanche soir","Dis à {X} trois raisons de coucher avec toi, et une très bonne raison de ne pas le faire","Fais rire {X} en 20 secondes, sinon refais un gage","{X} te pose une question intime. Tu réponds, ou tu refais un gage","Fais un selfie de couple avec {X}, celui qu'on envoie aux parents","Donne à {X} un conseil amoureux qu'il ne t'a pas demandé"],
 groupe:["Le groupe te pose une question : tu réponds sans mentir","Le groupe choisit ton accent jusqu'à ton prochain tour","Le groupe te donne un surnom à garder toute la soirée","Le groupe choisit une personne à qui tu fais 3 compliments","Chacun te donne un mot : fais une phrase avec tous les mots","Le groupe choisit un mot : tu n'as plus le droit de le dire de la soirée","Le groupe choisit un personnage : présente-toi comme lui","Chacun dit ta plus grande qualité, et tu ne peux pas répondre","Le groupe te juge : plaide coupable ou innocent d'avoir plombé l'ambiance","Le groupe choisit une chanson : tu l'interprètes comme aux funérailles"]};
 Object.values(SOFT).forEach(l=>l.forEach((x,i)=>l[i]=x.replace(/« /g,'«\u00a0').replace(/ ([»?:!%])/g,'\u00a0$1')));

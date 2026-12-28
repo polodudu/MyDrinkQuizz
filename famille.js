@@ -1,43 +1,59 @@
 /* VERSION FAMILLE : cartes pour tous les âges. Une carte par ligne. */
 const FAM={
-mime:`Un chat qui a peur d'un concombre
-Une poule qui pond un œuf énorme
-Papa qui cherche ses lunettes sur sa tête
-Un pingouin sur une patinoire
-Un robot qui n'a plus de piles
-Une mamie qui joue aux jeux vidéo
-Un éléphant dans une toute petite voiture
-Un pirate qui trouve un trésor
-Quelqu'un qui marche sur un Lego
-Un bébé qui goûte un citron
-Un singe qui se brosse les dents
-Un chevalier qui a peur d'une souris
-Une sorcière qui rate sa potion
-Un escargot qui fait la course
-Un chien qui veut absolument sa balle
-Quelqu'un qui mange des spaghettis trop longs
-Un dinosaure à l'école
-Un magicien qui rate son tour
-Un kangourou qui fait ses courses
-Quelqu'un coincé dans son pull
-Un astronaute qui a le hoquet
-Un fantôme qui a peur du noir
-Une maîtresse qui éternue sans arrêt
-Un ours qui se réveille au printemps
-Quelqu'un qui porte dix sacs de courses
-Un gardien de but qui plonge du mauvais côté
-Un super-héros qui a oublié ses pouvoirs
-Un crocodile chez le dentiste
-Une grenouille qui apprend à voler
-Un cuisinier qui fait sauter une crêpe
-Le premier cours de ski
-Quelqu'un qui se bat avec un moustique
-Une girafe qui veut passer sous une porte
-Un footballeur qui fête son but
-Quelqu'un qui n'arrive pas à ouvrir un pot de cornichons
-Un lapin qui sort d'un chapeau
-Une momie qui se déroule
-Quelqu'un qui se lève en retard pour l'école`,
+mime:`Un chat
+Un chien
+Un lapin
+Un singe
+Un éléphant
+Une girafe
+Un kangourou
+Une grenouille
+Un serpent
+Un crocodile
+Une poule
+Un manchot
+Un papillon
+Un crabe
+Un escargot
+Un robot
+Un fantôme
+Un pirate
+Un chevalier
+Une sorcière
+Un clown
+Un magicien
+Un super-héros
+Une princesse
+Un cowboy
+Un pompier
+Un boulanger
+Un coiffeur
+Un dentiste
+Un footballeur
+Un boxeur
+Un danseur
+Un bébé
+Une mamie
+Faire du vélo
+Faire du ski
+Nager
+Jouer au tennis
+Jouer de la guitare
+Jouer du piano
+Se brosser les dents
+Prendre une douche
+Manger des spaghettis
+Manger une glace qui coule
+Faire sauter une crêpe
+Conduire une voiture
+Passer l'aspirateur
+Se moucher
+Prendre un selfie
+Marcher sur un Lego
+Avoir très froid
+Dormir et ronfler
+Pêcher un poisson
+Ouvrir un cadeau`,
 mouton:`Un animal de la ferme
 Un parfum de glace
 Une couleur
