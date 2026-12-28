@@ -446,7 +446,49 @@ Avoir ramené quelqu'un chez toi, puis demandé son prénom au petit-déjeuner
 Avoir oublié ton pote sur une aire d'autoroute
 Avoir trinqué avec un parfait inconnu en l'appelant « papa »
 Avoir balancé un secret énorme en disant « tu ne le répètes pas »
-Avoir couru nu sur la plage devant une colonie de retraités`}];
+Avoir couru nu sur la plage devant une colonie de retraités`},
+{k:'marques',n:'Les marques',c:'#7a5a12',q:`10 marques de bière
+10 marques de voitures
+10 marques de vêtements
+10 marques de chaussures
+8 marques de rhum, de vodka ou de whisky
+10 marques de sodas ou de jus
+10 enseignes de restauration rapide
+8 marques de cigarettes ou de tabac
+10 marques de téléphones ou d'ordinateurs
+10 marques de luxe
+8 marques de parfum
+10 enseignes de supermarché
+10 marques de gâteaux ou de biscuits
+8 marques de chips ou de gâteaux apéro
+8 marques de café
+8 marques d'eau en bouteille
+8 marques de shampoing ou de gel douche
+6 marques de préservatifs, de lubrifiant ou de sextoys
+10 marques de barres chocolatées ou de bonbons
+8 marques de motos
+8 marques d'électroménager
+8 marques de lessive ou de produits ménagers
+10 applis de ton téléphone
+6 sites ou applis de rencontre
+8 marques de yaourts ou de desserts
+8 marques de montres
+10 équipes de foot
+8 banques ou assurances
+8 compagnies aériennes
+8 marques de maquillage
+8 marques de glaces
+8 chaînes de télé
+6 magasins de meubles ou de bricolage
+8 marques de pâtes, de riz ou de sauces
+6 marques de pastis ou d'apéritif
+6 marques de champagne ou de vin
+8 radios
+8 marques de sport
+8 marques de charcuterie ou de fromage
+6 marques de dentifrice ou de déodorant
+8 consoles ou jeux vidéo
+8 plateformes de films, de séries ou de musique`}];
 T.forEach(t=>t.q=t.q.split('\n').map(l=>l.replace(/« /g,'«\u00a0').replace(/ ([»?:!%])/g,'\u00a0$1').split('|')));
 /* GAGES (humour adulte) puis petits gages pour ceux qui ne boivent pas */
 const GAGES=[

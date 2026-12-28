@@ -1,5 +1,35 @@
 /* VERSION FAMILLE : cartes pour tous les âges. Une carte par ligne. */
 const FAM={
+marques:`6 marques de céréales
+6 marques de voitures
+6 marques de bonbons
+6 marques de gâteaux ou de biscuits
+5 marques de jouets
+6 marques de chaussures
+6 marques de vêtements
+6 supermarchés
+5 marques de sodas ou de jus
+5 marques de chocolat
+5 marques de glaces
+5 marques de yaourts ou de desserts
+5 restaurants de burgers, de pizzas ou de poulet
+5 marques de téléphones ou d'ordinateurs
+6 jeux vidéo
+6 jeux de société
+6 chaînes de télé
+5 marques de stylos, de feutres ou de cahiers
+5 marques d'eau en bouteille
+5 marques de sport
+5 marques de pâtes, de riz ou de sauces
+5 marques de shampoing ou de dentifrice
+6 dessins animés
+6 équipes de foot
+5 magasins de jouets, de livres ou de sport
+5 marques de vélos, de trottinettes ou de motos
+5 plateformes de films ou de musique
+5 marques de fromage
+6 films pour enfants
+5 marques de chips ou de gâteaux apéritif`,
 mime:`Un chat
 Un chien
 Un lapin
