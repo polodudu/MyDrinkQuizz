@@ -99,13 +99,13 @@ case'arrivee':P(60,()=>`<rect x="-5" y="-3" width="${R(7,13)}" height="6" fill="
 default:P(12,()=>S(R(8,14),pic(['#fff','#9db4ff'])))}
 ou.innerHTML=h;setTimeout(()=>{ou.innerHTML='';fini()},dur)}
 /* AIGUILLAGE 2D / 3D. Le choix est gardé sur chaque appareil. Le 2D sert pendant le chargement, et de secours si la 3D ne passe pas. */
-const Plateau=(()=>{const CLE='mydrinkquizz-3d',mem={},lire=()=>{try{return localStorage[CLE]}catch(e){return'0'}};let mot=Plateau2D,m3=null,etat='',err=0;
+const Plateau=(()=>{const CLE='mydrinkquizz-3d',mem={},lire=()=>{try{return localStorage[CLE]}catch(e){return'0'}};const toast=t=>mem.dire&&mem.dire(t);let mot=Plateau2D,m3=null,etat='',err=0;
 const gl=(()=>{let r;return()=>r??(r=(()=>{try{const c=document.createElement('canvas').getContext('webgl2');if(!c)return false;const x=c.getExtension('WEBGL_lose_context');x&&x.loseContext();return true}catch(e){return false}})())})();
 const veut=()=>lire()!='0'&&gl()&&err<2,avis=(h,t)=>{let e=document.querySelector('.att3');if(!t)return e&&e.remove();if(!e){e=document.createElement('div');e.className='att3'}e.textContent=t;h.append(e)};
 /* rejoue le dernier état sur le nouveau plateau */
 const passe=n=>{const h=mem.h&&mem.h.isConnected?mem.h:null,c=mem.vu??(mem.o&&mem.o.centre);mot=n;if(mem.mg)n.marge(...mem.mg);if(!h)return;avis(h);n.monter(h,mem.o);if(mem.t)n.tetes(...mem.t);n.fleches(mem.f||[]);if(c!=null)n.voir(c,0,0)};
-const secours=t=>{err=2;m3=null;etat='';passe(Plateau2D);if(typeof toast=='function')toast(t||'La 3D ne passe pas sur cet appareil : plateau en 2D')};
-const charge=()=>{if(etat||m3)return;etat='charge';import('./plateau3d.js?v=3').then(async m=>{await new Promise(f=>setTimeout(f,60));m3=m.creer({anim:()=>api.anim(),info:mem.info,fam:mem.fam,bascule:()=>api.mode(0),lent:()=>{if(mem.dit)return;mem.dit=1;toast('Ça rame ? Appuie sur 2D en haut du plateau')},perdu:()=>secours('La 3D s\'est arrêtée : plateau en 2D')});etat='';if(veut())passe(m3)}).catch(e=>{console.warn('3D',e);etat='';if(err++<1&&navigator.onLine!==false)return charge();secours()})};
+const secours=t=>{err=2;m3=null;etat='';passe(Plateau2D);toast(t||'La 3D ne passe pas sur cet appareil : plateau en 2D')};
+const charge=()=>{if(etat||m3)return;etat='charge';import('./plateau3d.js?v=4').then(async m=>{await new Promise(f=>setTimeout(f,60));m3=m.creer({statue:()=>toast('Louis, le créateur du jeu'),anim:()=>api.anim(),info:mem.info,fam:mem.fam,bascule:()=>api.mode(0),lent:()=>{if(mem.dit)return;mem.dit=1;toast('Ça rame ? Appuie sur 2D en haut du plateau')},perdu:()=>secours('La 3D s\'est arrêtée : plateau en 2D')});etat='';if(veut())passe(m3)}).catch(e=>{console.warn('3D',e);etat='';if(err++<1&&navigator.onLine!==false)return charge();secours()})};
 /* un toucher = une seule action : on attend la fin du clic, sinon il appuie aussi sur la fenêtre qui vient de s'ouvrir */
 const unSeul=f=>i=>{let t;const fait=()=>{clearTimeout(t);removeEventListener('click',h,true);f(i)},h=e=>{e.stopPropagation();e.preventDefault();fait()};addEventListener('click',h,true);t=setTimeout(fait,350)};
 const api={monter(h,o){if(o.tap)o={...o,tap:unSeul(o.tap)};mem.h=h;mem.o=o;if(veut()&&!m3)charge();const n=veut()&&m3?m3:Plateau2D;if(n!=mot){mot=n;if(mem.mg)n.marge(...mem.mg)}mot.monter(h,o);if(etat=='charge')avis(h,'La ville en 3D arrive…');mem.f=[];mem.vu=null},
@@ -114,7 +114,7 @@ pas(id,i,v){if(mem.t)mem.t[0].forEach(p=>{if(p.id===id&&p.pos!==i)mem.t=[mem.t[0
 fleches(l){mem.f=l;mot.fleches(l)},voir(i,k,g){mem.vu=i;mot.voir(i,k,g)},gros(i){mem.vu=i;mot.gros(i)},anim(x){if(x==null){try{return localStorage['mydrinkquizz-anim']!='0'}catch(e){return true}}try{localStorage['mydrinkquizz-anim']=x?'1':'0'}catch(e){}},zoom:k=>mot.zoom(k),vue:()=>mot.vue(),marge(a,b){mem.mg=[a,b];mot.marge(a,b)},fx:(...a)=>mot.fx(...a),
 garni:()=>!!(mem.t&&mem.t[0].length&&mem.h&&mem.h.isConnected&&mem.h.firstChild),
 /* réglages donnés par le jeu : info(i) = {svg,n,img}, fam() = version famille */
-regle(info,fam){mem.info=info;mem.fam=fam},est3:()=>veut(),peut:()=>gl(),
+regle(info,fam,dire){mem.dire=dire;mem.info=info;mem.fam=fam},est3:()=>veut(),peut:()=>gl(),
 mode(x){try{localStorage[CLE]=x?'1':'0'}catch(e){}if(x){err=0;if(!gl())return secours();if(m3)passe(m3);else{charge();if(mem.h&&mem.h.isConnected)avis(mem.h,'La ville en 3D arrive…')}}else passe(Plateau2D);if(typeof apres3=='function')apres3()},moteur:()=>m3};return api})();
 
 /* décor de la rivière : ponton, balises, barques amarrées, nénuphars, lanternes */
@@ -126,6 +126,7 @@ pts=[[812,1440],...RUES.R.map(([x,y])=>[x*100,y*100]),[655,420]],fil=pts.reduce(
 planche=[...Array(7)].map((_,i)=>`<path d="M${776+i*9} 1430V1466" stroke="${i%2?'#7a5533':'#6a4829'}" stroke-width="8"/>`).join('');
 return`<defs><radialGradient id="lueur"><stop offset="0" stop-color="#ffc66a" stop-opacity=".75"/><stop offset="1" stop-color="#ffc66a" stop-opacity="0"/></radialGradient><clipPath id="eau"><path d="M590 0H900V262H590ZM590 420H900V868H590ZM590 975H900V1062H590ZM590 1245H980V1462H590Z"/></clipPath></defs>
 <g clip-path="url(#eau)"><path d="${fil}" fill="none" stroke="#7fc8f0" stroke-width="5" stroke-dasharray="3 17" stroke-linecap="round" opacity=".85"/></g>
+<image href="statue.webp?v=1" x="331" y="1130" width="108" height="162"/>
 ${planche}<path d="M772 1432H834M772 1464H834" stroke="#3a2614" stroke-width="3"/>${lan(774,1438)}${lan(836,1438)}
 ${bq(872,1424,-62,'#a8421c')}${bq(735,1238+26,62,'#2b5876')}${bq(622,768,80,'#6e5426')}${bq(700,640,-80,'#a8421c')}
 ${lys(786,1360,11,1)}${lys(864,1352,9)}${lys(738,1318,9)}${lys(826,1300,12,1)}${lys(660,1000,9)}${lys(742,1016,11,1)}${lys(640,900-70,8)}${lys(728,782,10)}${lys(604,640,10,1)}${lys(690,470,9)}${lys(620,455,11,1)}

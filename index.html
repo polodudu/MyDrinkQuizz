@@ -209,7 +209,7 @@ body.tab{font-size:20px}.tab .tourD,.tab .tourG{min-width:0}.tab #app{max-width:
 <script src="famille.js?v=5"></script>
 <script src="bots.js"></script>
 <script src="route.js?v=4"></script>
-<script src="plateau.js?v=10"></script>
+<script src="plateau.js?v=11"></script>
 <script src="decoupe.js"></script>
 <script>
 {
@@ -388,7 +388,7 @@ let O3=null;
 if(Plateau.peut())setTimeout(()=>import('./objets3d.js?v=2').then(async m=>{await document.fonts.ready;try{await document.fonts.load('20px Anton')}catch(e){}O3=m;voirTr()}).catch(e=>console.warn('3D',e)),600);
 const calme=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const tuile=i=>{const e=ED.cells[i]||{},c=CASES[i],k=kind(i),g=i==END?1.35:1.12;return`<g transform="translate(${c.x} ${c.y})"><ellipse cy="33" rx="36" ry="9" fill="#000" opacity=".45"/><g transform="scale(${g})">${dessin(k)}${e.img?`<rect x="-24" y="-24" width="48" height="48" rx="5" fill="#c9a44a"/><image href="${e.img}" x="-24" y="-30" width="48" height="54" preserveAspectRatio="xMidYMax meet"/>`:''}</g><text y="${i==END?62:51}" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="600" font-size="19" fill="#fff" stroke="#0d0e10" stroke-width="6" paint-order="stroke">${esc(infoC(i)[0])}</text></g>`};
-Plateau.regle(i=>{const e=ED.cells[i]||{};return{svg:e.img?`<rect x="-26" y="-26" width="52" height="52" rx="7" fill="#c9a44a" stroke="#0d0e10" stroke-width="3"/><g transform="scale(.72)">${dessin(kind(i))}</g>`:dessin(kind(i)),n:infoC(i)[0],img:e.img}},()=>fam());
+Plateau.regle(i=>{const e=ED.cells[i]||{};return{svg:e.img?`<rect x="-26" y="-26" width="52" height="52" rx="7" fill="#c9a44a" stroke="#0d0e10" stroke-width="3"/><g transform="scale(.72)">${dessin(kind(i))}</g>`:dessin(kind(i)),n:infoC(i)[0],img:e.img}},()=>fam(),t=>toast(t));
 /* tablette : place prise par la petite fenêtre, pour garder les têtes visibles */
 const marges=()=>{const e=$('.rkS');if(!document.body.classList.contains('plein')||!e)return Plateau.marge(0,0);const q=innerWidth>innerHeight;Plateau.marge(q?e.offsetWidth+28:0,q?0:Math.min(260,$('#dock').offsetHeight+80))};
 const poser=()=>{const d=S.duel,h=$('#bd');if(!h)return;marges();Plateau.monter(h,{tuile,tap:i=>{const l=choixDe();if(l&&l.includes(i))return choisir(i);const c=infoC(i);toast(c[0]+' : '+c[1])},centre:d?cur().pos:0});Plateau.tetes(P(),av,d?d.p:-1);if(choixDe())Plateau.fleches(choixDe())};
