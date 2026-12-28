@@ -542,17 +542,17 @@ const LK='mydrinkquizz-lien';let lien=null; /* {role:'ecran'|'manette', code, ra
 const litLien=()=>{try{const o=JSON.parse(localStorage.getItem(LK));return o&&Date.now()-o.d<432e5?o:null}catch(e){return null}},gardeLien=()=>{try{lien?localStorage.setItem(LK,JSON.stringify({role:lien.role,code:lien.code,jeton:lien.jeton,d:Date.now()})):localStorage.removeItem(LK)}catch(e){}};
 const ecran=()=>!!lien&&lien.role=='ecran',relie=()=>!!lien&&lien.role=='manette'&&lien.ok;
 const dire=m=>{if(relie()&&lien.c&&lien.c.open)lien.c.send(m)};
-const SERV=self.RELAIS_TEST||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'];
+const SERV=self.RELAIS_TEST||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://demo.tbmq.io:443/mqtt#demo','wss://test.mosquitto.org:8081/mqtt'];
 const enc=new TextEncoder,dec=new TextDecoder,b64=u=>btoa(String.fromCharCode(...u)),u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),hex=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>x.toString(16).padStart(2,'0')).join('');
 /* petit client MQTT 3.1.1 (QoS 0) sur WebSocket */
-function mqtt(url,sujets,h){let ws,buf=new Uint8Array(0),bat,mort=0,rep;const o={ok:false};
+function mqtt(url,sujets,h){let ws,buf=new Uint8Array(0),bat,mort=0,rep;const o={ok:false},nom=url.split('#')[1];
 const joint=l=>{const r=new Uint8Array(l.reduce((s,x)=>s+x.length,0));let p=0;l.forEach(x=>{r.set(x,p);p+=x.length});return r},ch=s=>{const b=enc.encode(s);return joint([[b.length>>8,b.length&255],b])};
 const paquet=(t,...l)=>{const c=joint(l),n=[];let x=c.length;do{let b=x%128;x=x>>7;n.push(x?b|128:b)}while(x);try{ws.readyState==1&&ws.send(joint([[t],n,c]))}catch(e){}};
 o.pub=(s,d)=>paquet(0x30,ch(s),d);o.close=()=>{mort=1;clearTimeout(rep);clearInterval(bat);o.ok=false;try{paquet(0xe0);ws.close()}catch(e){}};
 const lire=()=>{for(;;){if(buf.length<2)return;let n=0,m=1,i=1,b;do{if(i>=buf.length)return;b=buf[i++];n+=(b&127)*m;m*=128}while(b&128&&i<5);if(buf.length<i+n)return;const q=buf[0],t=q>>4,c=buf.slice(i,i+n);buf=buf.slice(i+n);
 if(t==2){if(c[1])return ws.close();paquet(0x82,[0,1],...sujets.flatMap(s=>[ch(s),[0]]))}else if(t==9){o.ok=true;h.pret&&h.pret(o)}else if(t==3){const l=c[0]<<8|c[1];h.recu(o,dec.decode(c.slice(2,2+l)),c.slice(2+l+((q>>1&3)?2:0)))}}};
-const va=()=>{if(mort)return;buf=new Uint8Array(0);try{ws=new WebSocket(url,'mqtt')}catch(e){return}ws.binaryType='arraybuffer';
-ws.onopen=()=>paquet(0x10,ch('MQTT'),[4,2,0,40],ch('mdq'+hex(8)));ws.onmessage=e=>{buf=joint([buf,new Uint8Array(e.data)]);lire()};
+const va=()=>{if(mort)return;buf=new Uint8Array(0);try{ws=new WebSocket(url.split('#')[0],'mqtt')}catch(e){return}ws.binaryType='arraybuffer';
+ws.onopen=()=>paquet(0x10,ch('MQTT'),[4,nom?130:2,0,40],ch('mdq'+hex(8)),nom?ch(nom):[]);ws.onmessage=e=>{buf=joint([buf,new Uint8Array(e.data)]);lire()};
 ws.onclose=()=>{const a=o.ok;o.ok=false;if(a&&h.perdu)h.perdu(o);if(!mort)rep=setTimeout(va,3000)}};
 bat=setInterval(()=>paquet(0xc0),15000);va();return o}
 const radio=(sujets,h)=>{const l=SERV.map(u=>mqtt(u,sujets,h));return{l,pret:()=>l.some(x=>x.ok),close:()=>l.forEach(x=>x.close())}};
