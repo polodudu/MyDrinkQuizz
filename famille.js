@@ -30,60 +30,70 @@ marques:`6 marques de céréales
 5 marques de fromage
 6 films pour enfants
 5 marques de chips ou de gâteaux apéritif`,
-mime:`Un chat
-Un chien
-Un lapin
-Un singe
-Un éléphant
-Une girafe
-Un kangourou
-Une grenouille
-Un serpent
-Un crocodile
-Une poule
-Un manchot
-Un papillon
-Un crabe
-Un escargot
-Un robot
-Un fantôme
-Un pirate
-Un chevalier
-Une sorcière
-Un clown
-Un magicien
-Un super-héros
-Une princesse
-Un cowboy
-Un pompier
-Un boulanger
-Un coiffeur
-Un dentiste
-Un footballeur
-Un boxeur
-Un danseur
-Un bébé
-Une mamie
-Faire du vélo
-Faire du ski
-Nager
-Jouer au tennis
-Jouer de la guitare
-Jouer du piano
-Se brosser les dents
-Prendre une douche
-Manger des spaghettis
+mime:`Un chat qui voit un concombre
+Un chien qui attend son maître
+Un singe qui vole une banane
+Un éléphant qui se douche
+Une girafe qui boit
+Un kangourou avec son bébé
+Une grenouille qui attrape une mouche
+Un crocodile chez le dentiste
+Une poule qui pond un œuf
+Un manchot sur la glace qui glisse
+Un escargot très pressé
+Un paresseux
+Une autruche
+Un pigeon qui vole une frite
+Un robot en panne
+Un fantôme qui a peur
+Un pirate qui cherche un trésor
+Un chevalier contre un dragon
+Une sorcière qui prépare une potion
+Un clown qui glisse
+Un magicien qui rate son tour
+Un super-héros coincé dans son costume
+Un cowboy sur un cheval nerveux
+Un pompier avec un tuyau trop fort
+Un boulanger qui étale sa pâte
+Un coiffeur qui rate la coupe
+Un gardien de but qui plonge
+Un arbitre qui sort un carton
+Un bébé qui apprend à marcher
+Un serveur avec trop d'assiettes
+Un chef d'orchestre
+Un astronaute dans l'espace
+Une statue qui se gratte
+Un épouvantail
+Faire du vélo dans une montée
+Descendre une piste de ski sans savoir skier
+Faire du patin à glace pour la première fois
+Jouer au tennis au ralenti
+Jouer de la batterie
+Jouer du violon
+Se brosser les dents en dormant debout
+Prendre une douche glacée
+Manger des spaghettis trop longs
 Manger une glace qui coule
-Faire sauter une crêpe
-Conduire une voiture
-Passer l'aspirateur
-Se moucher
-Prendre un selfie
+Manger un citron
+Faire sauter une crêpe qui reste au plafond
+Monter une tente dans le vent
+Plier un drap tout seul
 Marcher sur un Lego
-Avoir très froid
+Chercher ses lunettes posées sur sa tête
+Mettre des chaussettes mouillées
+Promener un chien trop fort
+Rester coincé dans un ascenseur
+Ouvrir un cadeau très bien emballé
+Ouvrir un cadeau qu'on n'aime pas
+Pêcher un énorme poisson
+Un parapluie qui se retourne
+Avoir un moustique dans la chambre
+Prendre une photo de groupe
+Marcher dans l'espace
+Faire un château de sable
+Traverser une rivière sur des pierres
 Dormir et ronfler
-Pêcher un poisson
-Ouvrir un cadeau`,
+Des montagnes russes`,
 mouton:`Un animal de la ferme
 Un parfum de glace
 Une couleur

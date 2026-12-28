@@ -1,66 +1,74 @@
 /* LES CARTES. Une carte par ligne. Pour en ajouter, ajoute une ligne dans le bon thème.
    Mot interdit : « mot à faire deviner|interdit|interdit|interdit|interdit ». */
 const T=[
-{k:'mime',n:'Mime',c:'#a8421c',q:`Un chat
-Un kangourou
-Un gorille
-Une poule
-Un crabe
-Un manchot
-Un serpent
-Un surfeur
-Un boxeur
-Un karatéka
-Un gardien de but
-Un haltérophile
-Un DJ
-Un guitariste de rock
-Un chef d'orchestre
-Un cowboy
-Un vampire
-Un zombie
-Un robot
-Une momie
-Un bébé
-Une mamie
-Un mannequin qui défile
-Un policier
-Un coiffeur
-Un masseur
-Un dentiste
-Un pizzaiolo
-Un barman
-Un pilote d'avion
-Un strip-teaseur
-Une pole danseuse
-Une danseuse du ventre
-Un couple qui danse un slow
-Conduire une voiture
-Faire du ski
-Jouer au golf
-Jouer à la pétanque
-Pêcher un poisson
-Prendre une douche
-Se raser
-S'épiler
-Changer une couche
-Passer l'aspirateur
-Mettre un préservatif
-Draguer en boîte
-Embrasser quelqu'un
+{k:'mime',n:'Mime',c:'#a8421c',q:`Un DJ qui se trompe de disque
+Un chef d'orchestre en colère
+Un karatéka qui rate sa planche
+Un gardien de but qui prend un but ridicule
+Un vampire chez le dentiste
+Un zombie à la salle de sport
+Un robot qui tombe amoureux
+Une momie qui se déroule
+Un mannequin qui casse son talon
+Un strip-teaseur débutant
+Une pole danseuse fatiguée
+Un couple qui danse un slow et se marche dessus
+Un serveur avec trop d'assiettes
+Un magicien qui rate son tour
+Un moniteur d'auto-école qui a peur
+Un touriste perdu avec une carte
+Un pickpocket dans le métro
+Un cambrioleur qui fait du bruit
+Un influenceur au restaurant
+Un toiletteur avec un chien qui bouge
+Un maître-nageur qui drague
+Un chirurgien qui a perdu ses ciseaux
+Un prof de yoga pas souple
+Un astronaute qui veut faire pipi
+Un pilote d'avion qui s'endort
+Un coach sportif épuisé
+Un homme invisible
+Un chat devant un concombre
+Un chien qui voit son maître rentrer
+Un pigeon qui vole une frite
+Une autruche
+Un paresseux
+Un moustique dans une chambre la nuit
+Conduire une manuelle pour la première fois
+Faire un créneau devant tout le monde
+Monter un meuble en kit
+Plier un drap-housse tout seul
+Changer une couche qui déborde
+Mettre une combinaison de plongée
+Mettre un préservatif dans le noir
+Dégrafer un soutien-gorge d'une main
+S'épiler le maillot
+Draguer quelqu'un en boîte sans l'entendre
 Se faire recaler par un videur
-Vomir
-Être bourré
-Une gueule de bois
-Ouvrir une bouteille de champagne
-Chercher ses clés
-Prendre un selfie
-Avoir envie de faire pipi
-Marcher sur un Lego
-Un moustique
-Un accouchement
-Une demande en mariage
-Un combat de catch`},
+Envoyer un message à la mauvaise personne
+Croiser son ex en couple
+Un premier rendez-vous gênant
+Se réveiller dans un lit inconnu
+Partir en douce après une nuit
+Rentrer bourré sans réveiller personne
+Une gueule de bois au bureau
+Ouvrir une bouteille de champagne qui explose
+Porter quelqu'un de bourré
+Chercher ses clés devant la porte à 4 h du matin
+Avoir envie de faire pipi dans un embouteillage
+Marcher sur un Lego sans crier
+Manger un piment en faisant semblant de rien
+Avoir un bout de salade entre les dents
+Rester coincé dans un ascenseur
+Un tapis de course trop rapide
+Faire la queue aux toilettes d'un festival
+Une dispute de couple en voiture
+Une demande en mariage refusée
+Un accouchement dans un taxi
+Un massage qui tourne mal
+Passer la douane avec un truc à cacher
+Faire semblant de travailler
+Une photo de famille ratée`},
 {k:'mouton',n:'Mouton Mouton',c:'#54585f',q:`Un animal de la ferme
 Une marque de bière
 Un truc qu'on perd en soirée
@@ -447,7 +455,7 @@ Avoir oublié ton pote sur une aire d'autoroute
 Avoir trinqué avec un parfait inconnu en l'appelant « papa »
 Avoir balancé un secret énorme en disant « tu ne le répètes pas »
 Avoir couru nu sur la plage devant une colonie de retraités`},
-{k:'marques',n:'Les marques',c:'#7a5a12',q:`10 marques de bière
+{k:'marques',n:'Liste',c:'#7a5a12',q:`10 marques de bière
 10 marques de voitures
 10 marques de vêtements
 10 marques de chaussures
