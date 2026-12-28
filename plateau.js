@@ -102,7 +102,9 @@ const veut=()=>lire()!='0'&&gl()&&err<2,avis=(h,t)=>{let e=document.querySelecto
 const passe=n=>{const h=mem.h&&mem.h.isConnected?mem.h:null,c=mem.vu??(mem.o&&mem.o.centre);mot=n;if(mem.mg)n.marge(...mem.mg);if(!h)return;avis(h);n.monter(h,mem.o);if(mem.t)n.tetes(...mem.t);n.fleches(mem.f||[]);if(c!=null)n.voir(c,0,0)};
 const secours=t=>{err=2;m3=null;etat='';passe(Plateau2D);if(typeof toast=='function')toast(t||'La 3D ne passe pas sur cet appareil : plateau en 2D')};
 const charge=()=>{if(etat||m3)return;etat='charge';import('./plateau3d.js?v=1').then(async m=>{await new Promise(f=>setTimeout(f,60));m3=m.creer({info:mem.info,fam:mem.fam,bascule:()=>api.mode(0),lent:()=>{if(mem.dit)return;mem.dit=1;toast('Ça rame ? Appuie sur 2D en haut du plateau')},perdu:()=>secours('La 3D s\'est arrêtée : plateau en 2D')});etat='';if(veut())passe(m3)}).catch(e=>{console.warn('3D',e);etat='';if(err++<1&&navigator.onLine!==false)return charge();secours()})};
-const api={monter(h,o){mem.h=h;mem.o=o;if(veut()&&!m3)charge();const n=veut()&&m3?m3:Plateau2D;if(n!=mot){mot=n;if(mem.mg)n.marge(...mem.mg)}mot.monter(h,o);if(etat=='charge')avis(h,'La ville en 3D arrive…');mem.f=[];mem.vu=null},
+/* un toucher = une seule action : on attend la fin du clic, sinon il appuie aussi sur la fenêtre qui vient de s'ouvrir */
+const unSeul=f=>i=>{let t;const fait=()=>{clearTimeout(t);removeEventListener('click',h,true);f(i)},h=e=>{e.stopPropagation();e.preventDefault();fait()};addEventListener('click',h,true);t=setTimeout(fait,350)};
+const api={monter(h,o){if(o.tap)o={...o,tap:unSeul(o.tap)};mem.h=h;mem.o=o;if(veut()&&!m3)charge();const n=veut()&&m3?m3:Plateau2D;if(n!=mot){mot=n;if(mem.mg)n.marge(...mem.mg)}mot.monter(h,o);if(etat=='charge')avis(h,'La ville en 3D arrive…');mem.f=[];mem.vu=null},
 tetes(...a){mem.t=a;mot.tetes(...a)},
 pas(id,i,v){if(mem.t)mem.t[0].forEach(p=>{if(p.id===id&&p.pos!==i)mem.t=[mem.t[0].map(q=>q.id===id?{...q,pos:i}:q),mem.t[1],mem.t[2]]});mot.pas(id,i,v)},
 fleches(l){mem.f=l;mot.fleches(l)},voir(i,k,g){mem.vu=i;mot.voir(i,k,g)},zoom:k=>mot.zoom(k),vue:()=>mot.vue(),marge(a,b){mem.mg=[a,b];mot.marge(a,b)},fx:(...a)=>mot.fx(...a),
