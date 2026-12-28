@@ -85,6 +85,18 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
 .turn{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px}.turn>div:first-child{flex:0 0 84px}
 .pact{border-left:0;background:#2b6480;border-radius:4px;padding:9px 12px;font-weight:600;font-size:15px;text-align:center}
 .nbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px}.nbs button{min-height:58px;border:1px solid var(--line);border-radius:4px;background:#131416;color:var(--txt);font:400 24px var(--t)}.tab .nbs button{min-height:76px;font-size:32px}
+/* deux écrans */
+.relie .vue{height:34vh;min-height:220px}.relie.tab .vue{height:46vh}
+.ecran #eK{position:fixed;z-index:3;right:16px;bottom:16px;width:310px;max-height:calc(100vh - 110px);overflow:hidden;background:#131416e6;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+.eP{display:grid;grid-template-columns:18px 34px minmax(0,1fr) auto 52px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:18px}.eP:first-child{border:0}.eP>span:first-child{font:400 17px var(--t);color:var(--mut)}.eP b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.eP small{font-size:15px;color:var(--mut);text-align:right}.eP.on b{color:var(--acc)}
+.ecran #eS{position:fixed;z-index:4;left:16px;bottom:16px;width:min(900px,calc(100vw - 360px));pointer-events:none}.ecran #eS p{font-size:22px}
+.eL{display:inline-flex;align-items:center;gap:20px;max-width:100%;background:#131416ee;border:1px solid var(--line);border-radius:8px;padding:16px 24px}.eL .eT,.eC .eT{flex:0 0 96px;width:96px}.eC>.eT{margin:auto}.ecran #eS .eB{font:600 32px/1.25 Barlow,sans-serif;margin:6px 0;overflow-wrap:anywhere}.ecran #eS .eH{font:400 40px/1.2 var(--t);color:var(--acc)}
+.eC{width:min(620px,100%);background:#131416f5;border:1px solid var(--line);border-radius:8px;padding:22px 26px;display:grid;gap:12px}.ecran #eS .card.hi p{font-size:30px}.ecran #eS .code{font:400 110px/1.1 var(--t);letter-spacing:.12em;color:var(--acc)}
+.eD,.eR{position:fixed;z-index:6;inset:0;display:none;align-items:center;justify-content:center;gap:28px;pointer-events:none}.eD.on,.eR.on{display:flex}.eD svg{width:min(22vw,170px);filter:drop-shadow(0 12px 18px #000)}.eR.on{background:#000a}.eR .wheel{width:min(78vh,78vw);margin:0}
+#eE{position:fixed;z-index:5;top:20px;left:50%;transform:translateX(-50%);display:flex;gap:8px}.eX{background:#ffc94a;color:#131416;font-weight:600;font-size:18px;border-radius:4px;padding:9px 16px;text-align:center}
+@media (orientation:landscape){.ecran.carte #eS{left:auto;right:16px;width:min(560px,48vw)}.ecran.carte #eK{visibility:hidden}}
+@media (orientation:portrait){.ecran #eS{width:calc(100vw - 32px);bottom:auto;top:90px}.ecran #eK{max-height:42vh}}
+@media (max-width:700px){.ecran #eK{width:240px}.ecran #eS .code{font-size:84px}.ecran #eS .eB{font-size:24px}.eL .eT,.eC .eT{flex-basis:64px;width:64px}}
 /* parcours et boutique */
 .lane{padding:12px 0;border-top:1px solid var(--line)}.lane:first-of-type{border:0}
 .lane .hd{display:flex;align-items:baseline;gap:9px}.lane .hd .r{font:400 19px var(--t);color:var(--mut);min-width:20px}.lane .hd b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lane .hd span:last-child{font:400 21px var(--t)}
@@ -182,7 +194,7 @@ body.tab{font-size:20px}.tab .tourD,.tab .tourG{min-width:0}.tab #app{max-width:
 <script src="cartes.js?v=2"></script>
 <script src="famille.js?v=2"></script>
 <script src="route.js"></script>
-<script src="plateau.js?v=4"></script>
+<script src="plateau.js?v=5"></script>
 <script src="decoupe.js"></script>
 <script>
 {
@@ -214,11 +226,11 @@ const pick=l=>l[rnd(l.length)];
 const P=()=>S.pl.slice(0,S.n),by=i=>S.pl[i];
 let full=false;
 let test=null;
-function save(){if(test)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!full){full=true;toast("La sauvegarde ne marche pas ici : garde la page ouverte")}}}
+function save(){pousser();if(test||ecran())return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!full){full=true;toast("La sauvegarde ne marche pas ici : garde la page ouverte")}}}
 function toast(m){$('#toast').innerHTML='<span class="pop">'+esc(m)+'</span>';clearTimeout(toast.t);toast.t=setTimeout(()=>$('#toast').innerHTML='',2800)}
 
 /* sons */
-let ac;function beep(f,d=.08,ty='square',v=.05,at=0){if(!S.opt.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+let ac;function beep(f,d=.08,ty='square',v=.05,at=0){if(!S.opt.snd)return;if(relie())return dire({t:'b',a:[f,d,ty,v,at]});try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
 const win=()=>[523,659,784,1047].forEach((f,i)=>beep(f,.18,'triangle',.12,i*.09)),lose=()=>[220,175].forEach((f,i)=>beep(f,.28,'sawtooth',.06,i*.18));
 
 /* têtes */
@@ -241,12 +253,12 @@ return`<div class="logo"><svg viewBox="0 0 400 110" preserveAspectRatio="none" a
 <div class="bl deux"><div class="bl"><div class="row" style="justify-content:space-between"><h2 style="font-size:24px">${S.n} joueurs</h2><p style="text-align:right;font-size:15px;color:var(--mut)">Touche une tête pour la photo</p></div>
 <div class="bar" style="--k:${k}">${l.map((p,i)=>`<button class="seat" data-a="edit" data-v="${p.id}">${av(p)}<span>${esc(p.name)}</span></button>`).join('')}${S.n<MAX?'<button class="seat add" data-a="add"><div class="plus" aria-hidden="true">+</div><span>Ajouter</span></button>':''}</div></div>
 <div class="bl"><div class="stack" style="margin-top:24px"><button class="btn" style="font-size:28px;min-height:66px" data-a="play">${over()?'Voir le podium':S.duel?'Reprendre la partie':'Jouer'}</button>
-<button class="btn w" data-a="rank">Voir le plateau</button><div class="row"><button class="btn w s" data-a="shop">Boutique</button><button class="btn w s" data-a="edition">Edit</button></div><button class="btn w s" data-a="tablette" aria-pressed="${tab()}">${tab()?'Revenir en mode téléphone':'Mode tablette'}</button>
+<button class="btn w" data-a="rank">Voir le plateau</button><div class="row"><button class="btn w s" data-a="shop">Boutique</button><button class="btn w s" data-a="edition">Edit</button></div><button class="btn w s" data-a="tablette" aria-pressed="${tab()}">${tab()?'Revenir en mode téléphone':'Mode tablette'}</button><button class="btn w s" data-a="liaison">${relie()?'Tablette reliée ✓':lien?'Reconnexion à la tablette…':tab()?'Écran plateau':'Relier une tablette'}</button>
 <div class="card opts"><div><p style="font-weight:600;margin-bottom:8px">Version</p>${seg('alc',S.opt.alc,[[1,'Alcool'],[0,'Sans alcool'],[2,'Famille']]).replace('class="seg"','class="seg" style="display:grid;grid-template-columns:repeat(3,1fr)"')}</div><div class="opt">Chrono ${seg('t',S.opt.t,[[0,'Non'],[1,'Normal'],[1.5,'Long']])}</div><div class="opt">Sons ${seg('snd',S.opt.snd,[[1,'Oui'],[0,'Non']])}</div></div>
 ${alc()?`<p class="c nt">L'alcool est dangereux pour la santé : de l'eau sur la table, et personne ne reprend le volant.</p>`:fam()?'<p class="c nt">Famille : ni alcool, ni gros mots, ni questions gênantes. Toutes les cartes sont pour petits et grands.</p>':'<p class="c nt">Sans alcool : les gorgées deviennent des gages, et les cartes qui parlent de boire sont retirées.</p>'}
 <button class="link" style="justify-self:center" data-a="reset">Nouvelle partie (scores à zéro)</button></div></div></div>`},
 
-theme(){const d=S.duel,p=cur(),t=T[d.th];if(p.jail)return jailV(p);return back()+strip()+`<div class="bl deux" style="direction:ltr"><div class="bl tourD"><div class="turn"><div class="bob">${av(p)}</div><div><h2>Au tour de ${esc(p.name)}</h2><p class="nt">${t?'':'Quel jeu va tomber ?'}</p></div></div>${pact(p)}</div><div class="bl tourG">${wheel(jeux().map(t=>({w:1,c:t.c,t:{...t,n:nomT(t)}})),'Lancer',t?jeux().indexOf(t):null)}</div>
+theme(){const d=S.duel,p=cur(),t=T[d.th];if(p.jail)return jailV(p);return back()+strip()+`<div class="bl deux" style="direction:ltr"><div class="bl tourD"><div class="turn"><div class="bob">${av(p)}</div><div><h2>Au tour de ${esc(p.name)}</h2><p class="nt">${t?'':'Quel jeu va tomber ?'}</p></div></div>${pact(p)}</div><div class="bl tourG">${wheel(listeJ(),'Lancer',t?jeux().indexOf(t):null)}</div>
 <div class="stack">${t?`<div class="card c"><h3 style="margin-bottom:6px">${esc(nomT(t))}</h3><p>${rule(t.k)}</p></div><button class="btn" data-a="begin">C'est parti</button>`:`<button class="link" data-a="skip">Passer le tour de ${esc(p.name)}</button>`}</div></div>`},
 
 quiz(){const d=S.duel,p=cur(),t=T[d.th],c=d.c.split('|').map(esc),done=d.ph=='done',w=d.res,m=d.mate!=null?by(d.mate):null,n=x=>esc(x.name),sp=(x)=>d.ph==x;
@@ -302,7 +314,7 @@ return(w>359?`<circle r="100" fill="${x.c}"/>`:`<path d="M0 0L${pt(s,100)}A100 1
 WH=list;let r0=0;if(fix!=null)r0=-(list[fix].a0+list[fix].aw/2);
 return`<div class="wheel"><svg viewBox="-108 -114 216 222"><circle r="106" fill="${I}"/><g id="rot" transform="rotate(${r0})">${sec}</g><circle r="103" fill="none" stroke="#8b8e93" stroke-width="3"/>${[...Array(16)].map((_,i)=>`<circle cx="${(103*Math.sin(i*Math.PI/8)).toFixed(1)}" cy="${(103*Math.cos(i*Math.PI/8)).toFixed(1)}" r="2" fill="#131416"/>`).join('')}<path d="M-11-113H11L0-88Z" fill="#ff5b22" stroke="${I}" stroke-width="3" stroke-linejoin="round"/><circle r="15" fill="#eeebe4" stroke="${I}" stroke-width="3"/></svg></div>${fix==null?`<button class="btn" id="spin" data-a="${act}" style="margin-bottom:14px">${label} la roue</button>`:''}`}
 function spin(done){if(busy)return;busy=true;const b=$('#spin');b.disabled=true;b.textContent='Ça tourne…';const l=WH,t=l.reduce((s,x)=>s+x.w,0);let r=Math.random()*t,i=0;while(i<l.length-1&&(r-=l[i].w)>0)i++;
-const x=l[i],to=360*6-(x.a0+x.aw*(.2+.6*Math.random())),D=matchMedia('(prefers-reduced-motion:reduce)').matches?200:4300,g=$('#rot'),t0=performance.now();let last=-1;
+const x=l[i],to=360*6-(x.a0+x.aw*(.2+.6*Math.random())),D=(dire({t:'roue',to,g:done===gland?(B.b?1:2):0}),matchMedia('(prefers-reduced-motion:reduce)').matches?200:4300),g=$('#rot'),t0=performance.now();let last=-1;
 const f=now=>{if(!g.isConnected){busy=false;return}const k=Math.min(1,Math.max(0,(now-t0)/D)),v=to*(1-(1-k)**3.4);g.setAttribute('transform',`rotate(${v})`);const at=((-v%360)+360)%360,c=l.findIndex(s=>at>=s.a0&&at<s.a0+s.aw);if(c!=last){last=c;beep(900,.03)}
 if(k<1)requestAnimationFrame(f);else{win();setTimeout(()=>{busy=false;if(g.isConnected)done(x,i)},650)}};requestAnimationFrame(f)}
 
@@ -328,11 +340,11 @@ function next(){const d=S.duel;if(!(d.ph=='fin'||d.ph=='done'&&!d.res)||busy)ret
 function skip(){if(busy)return;S.turn=after();fresh()}
 function clock(){clearInterval(timer);const d=S.duel,L=d&&S.scr=='quiz'&&d.ph=='go'&&S.opt.t?(LIM[T[d.th].k]||0)*S.opt.t:0;if(!L)return;
 const u=()=>{const e=$('#tm'),x=$('#tx');if(!e)return;e.style.width=left/L*100+'%';e.style.background=left<=5&&L>10?'#ff3020':'';x.textContent=late?'Temps écoulé !':Math.ceil(left)+' s'};
-if(!left&&!late)left=L;let sec=Math.ceil(left);u();if(late)return;
-timer=setInterval(()=>{if(document.hidden)return;left-=.1;const c=Math.ceil(left);if(c!=sec){sec=c;if(c<=5&&c>0)beep(660,.06)}if(left<=0){left=0;late=1;clearInterval(timer);[0,.18,.36].forEach(a=>beep(180,.16,'sawtooth',.12,a))}u()},100)}
+if(!left&&!late)left=L;let sec=Math.ceil(left);u();setTimeout(()=>dire({t:'temps',s:late?0:sec}),80);if(late)return;
+timer=setInterval(()=>{if(document.hidden)return;left-=.1;const c=Math.ceil(left);if(c!=sec){sec=c;dire({t:'temps',s:c});if(c<=5&&c>0)beep(660,.06)}if(left<=0){left=0;late=1;clearInterval(timer);[0,.18,.36].forEach(a=>beep(180,.16,'sawtooth',.12,a))}u()},100)}
 let clO=false;const tab=()=>S.opt.tab==null?Math.min(screen.width,screen.height)>=700&&matchMedia('(pointer:coarse)').matches:!!S.opt.tab;
-let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if($('#bd')){if(S.scr=='rank')marges();Plateau.zoom(1)}},150)});
-function draw(){document.body.classList.toggle('tab',tab());document.body.classList.toggle('plein',tab()&&S.scr=='rank');if(S.scr!='rank'||!busy)busy=false;let s=S.scr;if(['theme','quiz'].includes(s)&&!S.duel)s=S.scr='home';app.innerHTML=(test?'<div class="tst">Mode test, rien n\'est compté<button data-a="finTest">Quitter</button></div>':'')+V[s]();clock();if(s=='rank'){poser();const d=S.duel;if(d&&d.st=='quiz'&&!busy){if(d.ph=='ev')evOpen();else if(d.ph=='marche')marcher();else if(d.ph=='de')Plateau.voir(cur().pos)}}if(s=='edit'&&ET=='plateau')poserEdit()}
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if($('#bd')){if(S.scr=='rank'&&!ecran())marges();Plateau.zoom(1)}},150)});
+function draw(){document.body.classList.toggle('tab',tab());document.body.classList.toggle('plein',tab()&&S.scr=='rank'||ecran());document.body.classList.toggle('ecran',ecran());document.body.classList.toggle('relie',relie());if(!ecran())document.body.classList.remove('carte');if(ecran()){app.innerHTML=ecranV();return majEcran()}if(S.scr=='ecran')S.scr='home';pousser();if(S.scr!='rank'||!busy)busy=false;let s=S.scr;if(['theme','quiz'].includes(s)&&!S.duel)s=S.scr='home';app.innerHTML=(test?'<div class="tst">Mode test, rien n\'est compté<button data-a="finTest">Quitter</button></div>':'')+V[s]();clock();if(s=='rank'){poser();const d=S.duel;if(d&&d.st=='quiz'&&!busy){if(d.ph=='ev')evOpen();else if(d.ph=='marche')marcher();else if(d.ph=='de')Plateau.voir(cur().pos)}}if(s=='edit'&&ET=='plateau')poserEdit()}
 
 /* plateau : dés, chemins et déplacements */
 const ordre=()=>P().sort((a,b)=>{const x=S.fin.indexOf(a.id),y=S.fin.indexOf(b.id);return x>=0&&y>=0?x-y:x>=0?-1:y>=0?1:DIST[a.pos]-DIST[b.pos]||rich(b)-rich(a)||a.id-b.id});
@@ -353,7 +365,7 @@ if(ph=='fin')return test?'<button class="btn" data-a="finTest">Fin du test</butt
 return`<button class="btn" data-a="play">${d?'Reprendre la partie':'Jouer'}</button>`}
 const majDock=()=>{const e=$('#dock');if(e)e.innerHTML=dock()};
 /* un ou deux dés, puis done(total) */
-function lancer(done,nb=1){const l=[...Array(nb)].map(()=>1+rnd(6)),e=$('#die');busy=true;let k=calme()?0:11;const t=()=>{if(!e||!e.isConnected){busy=false;return}if(k--){e.innerHTML=l.map(()=>DE(1+rnd(6),`style="transform:rotate(${rnd(40)-20}deg)"`)).join('');beep(300+rnd(300),.03);setTimeout(t,75)}else{e.innerHTML=l.map(n=>DE(n)).join('');beep(880,.15,'triangle',.12);setTimeout(()=>{busy=false;if(e.isConnected)done(l.reduce((a,b)=>a+b,0))},calme()?20:700)}};t()}
+function lancer(done,nb=1){const l=[...Array(nb)].map(()=>1+rnd(6)),e=$('#die');busy=true;dire({t:'des',l});let k=calme()?0:11;const t=()=>{if(!e||!e.isConnected){busy=false;return}if(k--){e.innerHTML=l.map(()=>DE(1+rnd(6),`style="transform:rotate(${rnd(40)-20}deg)"`)).join('');beep(300+rnd(300),.03);setTimeout(t,75)}else{e.innerHTML=l.map(n=>DE(n)).join('');beep(880,.15,'triangle',.12);setTimeout(()=>{busy=false;if(e.isConnected)done(l.reduce((a,b)=>a+b,0))},calme()?20:700)}};t()}
 function roll(){const d=S.duel;if(busy||!d||d.ph!='de')return;$('#rb').disabled=true;lancer(r=>{if(d.ph!='de')return;const p=cur(),n=r*(p.x2?2:1);if(p.x2)toast(`${r} × 2 : ${n} cases !`);p.x2=0;
 d.w=[{id:p.id,n},...d.won.map(by).filter(q=>q!=p&&!q.jail&&q.pos<END).map(q=>({id:q.id,n}))];d.q=[];d.e=null;d.bq=0;d.aft='ev';d.ph='marche';save();marcher()},2)}
 const choisir=i=>{const d=S.duel,l=choixDe();if(!l||!l.includes(i))return;d.w[0].c=i;save();Plateau.fleches([]);marcher()};
@@ -428,7 +440,7 @@ if(B.k=='ally')open(`<h2>${n} cherche un équipier</h2><p>Pendant 2 jeux, vous a
 if(B.k=='roue')open(`<h2>Qui va tourner la roue ?</h2><p>${n} choisit un joueur.</p>${targets()}${x}`);
 if(B.k=='back')open(`<h2>${fam()?'Peau de banane':'Croche-pied'} de ${n}</h2><p>Qui recule de 4 cases ?</p>${targets()}${x}`);
 if(B.k=='taule')open(`<h2>${n} ${fam()?'siffle une faute':"balance quelqu'un"}</h2><p>Qui part en prison ?</p>${targets()}${x}`)}
-function result(t,m,big){open(`<div style="width:150px;margin:auto" class="hop">${av(t)}</div><h2 class="c">${m}</h2>${big?`<div class="card hi c"><p class="f" style="font-size:24px">${esc(big)}</p></div>`:''}<button class="btn" data-a="${B.left>0?'more':'close'}">${B.left>0?'Continuer':'C\'est fait'}</button>`);win();save()}
+function result(t,m,big){dire({t:'dit',id:t.id,m:brut(m),big:big||''});open(`<div style="width:150px;margin:auto" class="hop">${av(t)}</div><h2 class="c">${m}</h2>${big?`<div class="card hi c"><p class="f" style="font-size:24px">${esc(big)}</p></div>`:''}<button class="btn" data-a="${B.left>0?'more':'close'}">${B.left>0?'Continuer':'C\'est fait'}</button>`);win();save()}
 function tgt(t){if(!B.paid){B.paid=1;if(S.duel)S.duel.snap=null;pay(B.p,B.cost)}
 if(B.k=='ally'){S.ally.push({a:B.p.id,b:t.id,left:2});B.left=0;return result(t,`${esc(B.p.name)} et ${esc(t.name)} font équipe`,'Pour les 2 prochains jeux du duo.')}
 if(t.sh){t.sh=0;B.left=0;return result(t,`Bouclier ! Rien pour ${esc(t.name)}`,"L'attaque tombe à l'eau et le bouclier est usé.")}
@@ -442,10 +454,11 @@ t.sips++;B.got[t.id]=(B.got[t.id]||0)+1;B.left--;beep(500,.1,'triangle',.1);save
 /* roue des gages */
 const RB=()=>{const f=dr().p;return[{k:'g1',n:'1 gorgée',c:'#6e5426',s:1,m:`Bois ${gor(1)}`},{k:'tous',n:'Tout le monde',c:'#2b5876',m:`Tout le monde boit ${gor(1)}`,all:1},{k:'g1',n:'3 gorgées',c:'#a8421c',s:f?2:3,m:`Bois ${gor(f?2:3)}`},{k:'eau',n:"Verre d'eau",c:'#25605f',m:"Bois un grand verre d'eau"},{k:'cul',n:'Cul sec',c:'#872843',s:4,m:'Cul sec ! Finis ton verre. Si c\'est un alcool fort, juste un fond'},{k:'don',n:'Tu distribues',c:'#2f5e3c',m:`Retournement : c'est toi qui donnes ${gor(2)}`},{k:'g1',n:'2 gorgées',c:'#5b2f63',s:f?1:2,m:`Bois ${gor(f?1:2)}`},{k:'rien',n:'Rien du tout',c:'#43474d',m:"Tu t'en sors bien : rien à boire"}].map(x=>f&&x.s?{...x,n:x.k=='cul'?x.n:x.s+(x.s>1?' petites':' petite')}:x)};
 const RS=[{k:'gage',n:'Gage',c:'#a8421c'},{k:'verite',n:'Vérité',c:'#2b5876'},{k:'malaise',n:'Malaise',c:'#872843'},{k:'choix',n:'Tu préfères',c:'#6e5426'},{k:'tel',n:'Téléphone',c:'#25605f'},{k:'duo',n:'En duo',c:'#5b2f63'},{k:'tous',n:'Le groupe',c:'#2f5e3c'},{k:'malaise',n:'Gros malaise',c:'#7a2a20'}];
-function roue(v){B.b=+v;open(`<h2 class="c">${esc(B.t.name)} tourne la roue</h2>${wheel((B.b?RB():fam()?RS.map(x=>({...x,n:{verite:'Question',malaise:'Surprise',tel:'Talent'}[x.k]||x.n})):RS).map(t=>({w:1,c:t.c,t})),'Lancer',null,'gspin')}`)}
+const listeG=b=>(b?RB():fam()?RS.map(x=>({...x,n:{verite:'Question',malaise:'Surprise',tel:'Talent'}[x.k]||x.n})):RS).map(t=>({w:1,c:t.c,t})),listeJ=()=>jeux().map(t=>({w:1,c:t.c,t:{...t,n:nomT(t)}})),brut=h=>{const e=document.createElement('textarea');e.innerHTML=h;return e.value};
+function roue(v){B.b=+v;open(`<h2 class="c">${esc(B.t.name)} tourne la roue</h2>${wheel(listeG(B.b),'Lancer',null,'gspin')}`)}
 const carte=k=>{const o=P().filter(q=>q!=B.t),l=pool(k=='gage'?'gages':k=='tous'?'groupe':k);let x;do x=l[rnd(l.length)];while(x==B.c&&l.length>1);B.c=x;return x.replace(/\{X\}/g,o[rnd(o.length)].name)};
 function gland(x){const t=B.t,z=x.t;if(B.b){if(z.s)t.sips+=z.s;if(z.all)P().forEach(q=>{if(!q.sober)q.sips++});return result(t,z.n,z.m)}t.gages++;B.z=z;B.re=1;soft()}
-function soft(){save();open(`<div style="width:110px;margin:auto">${av(B.t)}</div><h2 class="c">${esc(B.t.name)} : ${B.z.n}</h2><div class="card hi c"><p class="f" style="font-size:23px">${esc(carte(B.z.k))}</p></div>${B.re?'<button class="btn w s" data-a="autre">Joker : une autre carte</button>':''}<button class="btn" data-a="close">C'est fait</button>`)}
+function soft(){save();const ct=carte(B.z.k);dire({t:'dit',id:B.t.id,m:B.t.name+' : '+B.z.n,big:ct});open(`<div style="width:110px;margin:auto">${av(B.t)}</div><h2 class="c">${esc(B.t.name)} : ${B.z.n}</h2><div class="card hi c"><p class="f" style="font-size:23px">${esc(ct)}</p></div>${B.re?'<button class="btn w s" data-a="autre">Joker : une autre carte</button>':''}<button class="btn" data-a="close">C'est fait</button>`)}
 
 /* éditeur : photo puis détourage de la tête (decoupe.js) */
 const W=300,H=380;let E=null;
@@ -522,9 +535,93 @@ carteE,carteOk,carteX(){retire(EC);if(saveED()){close();draw();toast('Carte supp
 caseOk,caseT(){const i=CE.i;if(caseOk())essaiCase(i)},caseImgX(){lireCase();CE.img='';caseSheet()},caseAnn(){CE=null;close()},caseRaz(){delete ED.cells[CE.i];CE=null;saveED();close();draw()},caseRazT(){open('<h2>Remettre le plateau d\'origine ?</h2><p>Les types, noms, textes et photos des cases seront perdus.</p><button class="btn" data-a="caseRazOk">Remettre comme au départ</button><button class="btn w" data-a="close">Annuler</button>')},caseRazOk(){ED.cells={};saveED();close();draw()},
 copie(){const e=$('#ex');const ok=()=>toast('Copié');const non=()=>{e.focus();e.select();try{document.execCommand('copy')?ok():toast('Sélectionne le texte et copie-le')}catch(x){toast('Sélectionne le texte et copie-le')}};navigator.clipboard?navigator.clipboard.writeText(e.value).then(ok,non):non()},importe};
 
+/* ---------- deux écrans : le téléphone joue, la tablette montre le plateau ----------
+   PeerJS met les deux appareils en contact, puis ils se parlent directement. */
+const LK='mydrinkquizz-lien';let lien=null; /* {role:'ecran'|'manette', code, peer, c, ok, vu} */
+const litLien=()=>{try{const o=JSON.parse(localStorage.getItem(LK));return o&&Date.now()-o.d<432e5?o:null}catch(e){return null}},gardeLien=()=>{try{lien?localStorage.setItem(LK,JSON.stringify({role:lien.role,code:lien.code,jeton:lien.jeton,d:Date.now()})):localStorage.removeItem(LK)}catch(e){}};
+const ecran=()=>!!lien&&lien.role=='ecran',relie=()=>!!lien&&lien.role=='manette'&&lien.ok;
+const dire=m=>{if(relie()&&lien.c&&lien.c.open)try{lien.c.send(m)}catch(e){}};
+const charge=()=>self.Peer?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='peerjs.min.js';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});
+const nomP=c=>'mydrinkquizz-plateau-'+c,optP=()=>({debug:0,...(self.PEER_TEST||{})});
+let veille=null;const eveil=async()=>{try{if(lien&&!document.hidden&&navigator.wakeLock)veille=await navigator.wakeLock.request('screen')}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&lien){eveil();if(lien.role=='manette'&&!lien.ok)joindre()}});
+/* ---- téléphone ---- */
+let envoye={},prochain=0;
+function etatPublic(){const s=JSON.parse(JSON.stringify(S,(k,v)=>k=='tr'||k=='used'?undefined:v));s.pl=s.pl.slice(0,S.n);s.pl.forEach(p=>{p.im=!!p.img;delete p.img});const d=s.duel;
+if(d){delete d.snap;if(d.ph!='done'){delete d.vrai;delete d.a1;delete d.a2;const k=d.th!=null&&T[d.th]?T[d.th].k:'';if(k!='jamais')delete d.bet;if(k=='mime'||k=='interdit'||k=='mytho'&&d.ph!='go'||d.ph=='intro'||k=='mouton'&&d.ph=='card')d.c=''}}
+s.test=!!test;const c={};Object.entries(ED.cells).forEach(([i,{img,...x}])=>c[i]={...x,im:!!img});return{t:'etat',s,c}}
+function pousse(){prochain=0;if(!relie())return;const l={};P().forEach(p=>l['p'+p.id]=p.img||'');Object.entries(ED.cells).forEach(([i,c])=>l['c'+i]=c.img||'');Object.keys(l).forEach(q=>{if((envoye[q]||'')!=l[q]){envoye[q]=l[q];dire({t:'img',q,i:l[q]})}});dire(etatPublic())}
+const pousser=()=>{if(relie()&&!prochain)prochain=setTimeout(pousse,30)};
+['pas','fx'].forEach(k=>{const f=Plateau[k];Plateau[k]=(...a)=>{dire(k=='pas'?{t:'pas',a}:{t:'fx',k:a[0],i:a[1],id:a[2].id});return f(...a)}});
+const perdu=()=>{if(!lien||lien.role!='manette')return;const o=lien.ok;lien.ok=false;lien.c=null;if(o)draw();clearTimeout(lien.r);lien.r=setTimeout(joindre,2500)};
+async function joindre(){const L=lien;if(!L||L.role!='manette'||L.ok||L.enCours)return;L.enCours=1;const fin=m=>{if(L!==lien)return;L.enCours=0;if(m&&L.neuf){couper();const e=$('#lm');if(e)e.textContent=m;else toast(m)}else perdu()};
+try{await charge()}catch(e){return fin("La liaison ne s'est pas chargée. Vérifie internet.")}if(L!==lien)return;
+if(L.peer)L.peer.destroy();const p=L.peer=new Peer(optP());let fait=0;const t=setTimeout(()=>{if(!fait){fait=1;p.destroy();fin('Pas de réponse. Vérifie le code et internet, puis réessaie.')}},15000);
+p.on('error',e=>{if(!fait){fait=1;clearTimeout(t);fin(e.type=='peer-unavailable'?"Aucune tablette n'affiche ce code.":'Liaison impossible pour le moment. Vérifie internet et réessaie.')}});
+p.on('open',()=>{const c=p.connect(nomP(L.code),{reliable:true,metadata:{jeton:L.jeton}});c.on('open',()=>{});
+c.on('data',m=>{if(L!==lien||!m)return;if(m.t=='ok'&&!fait){fait=1;clearTimeout(t);L.enCours=0;L.c=c;L.ok=true;L.vu=Date.now();const n=L.neuf;L.neuf=0;envoye={};gardeLien();eveil();if(n){close();toast('Tablette reliée')}draw();pousse()}else if(m.t=='pris'&&!fait){fait=1;clearTimeout(t);p.destroy();fin('Un autre téléphone est déjà relié à cette tablette.')}else if(m.t=='adieu'){couper();toast('La tablette a quitté la partie');draw()}else L.vu=Date.now()});
+c.on('close',()=>{if(L===lien&&L.c===c)perdu()})})}
+function relier(){const v=($('#lc').value.match(/\d/g)||[]).join('');if(v.length!=4)return toast('Tape les 4 chiffres affichés sur la tablette');couper();lien={role:'manette',code:v,jeton:Math.random().toString(36).slice(2),neuf:1};$('#lm').textContent='Connexion en cours…';joindre()}
+function couper(){const L=lien;if(!L)return;clearTimeout(L.r);if(L.c&&L.c.open)try{L.c.send({t:'adieu'})}catch(e){}lien=null;gardeLien();setTimeout(()=>L.peer&&L.peer.destroy(),300);if(veille){veille.release().catch(()=>{});veille=null}}
+setInterval(()=>{const L=lien;if(!L)return;if(L.role=='manette'&&L.ok){dire({t:'ping'});if(Date.now()-L.vu>11000){L.peer&&L.peer.destroy();perdu()}}if(L.role=='ecran'){if(L.c&&L.c.open)try{L.c.send({t:'pong'})}catch(e){}const v=!!L.c&&Date.now()-L.vu<9000;if(v!=L.vif){L.vif=v;majEcran()}}},3000);
+/* ---- tablette ---- */
+const IM={},okIm=x=>typeof x=='string'&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(x)&&x.length<4e5?x:'',num=(x,a=0,b=1e4)=>Math.max(a,Math.min(b,Math.round(+x)||0)),txt=(x,n=300)=>typeof x=='string'?x.slice(0,n):'';
+let garde=null,anim=0,annonce=null;
+async function devenirEcran(code){couper();garde=garde||[JSON.stringify(S),JSON.stringify(ED)];clearInterval(timer);busy=false;close();const L=lien={role:'ecran',code:code||'',vif:false,vu:0,essais:0};S.scr='ecran';draw();eveil();
+try{await charge()}catch(e){L.err="La liaison ne s'est pas chargée. Vérifie internet.";return majEcran()}ouvrir()}
+function ouvrir(){const L=lien;if(!ecran())return;if(!L.code)L.code=String(1000+rnd(9000));const p=L.peer=new Peer(nomP(L.code),optP());
+p.on('open',()=>{if(L!==lien)return;L.pret=1;L.err='';L.essais=0;gardeLien();majEcran()});
+p.on('error',e=>{if(L!==lien)return;if(['peer-unavailable','webrtc'].includes(e.type))return;p.destroy();if(e.type=='unavailable-id'&&(!L.repris||++L.essais>6)){L.code='';L.essais=0}else L.err="Pas de liaison pour le moment, je réessaie. Vérifie internet.";L.pret=L.c?1:0;majEcran();setTimeout(()=>L===lien&&ouvrir(),e.type=='unavailable-id'&&!L.repris?100:4000)});
+p.on('disconnected',()=>setTimeout(()=>{if(L===lien&&!p.destroyed&&p.disconnected)try{p.reconnect()}catch(e){}},3000));
+p.on('connection',c=>{const j=c.metadata&&c.metadata.jeton;c.on('open',()=>{if(L!==lien)return;if(L.c&&L.vif&&L.jeton!=j){c.send({t:'pris'});return setTimeout(()=>c.close(),500)}const a=L.c;L.c=c;L.jeton=j;L.vu=Date.now();L.vif=true;if(a&&a!==c)a.close();c.send({t:'ok'});gardeLien();majEcran()});c.on('data',m=>{if(L===lien&&L.c===c&&m&&typeof m=='object'){L.vu=Date.now();recoit(m)}});c.on('close',()=>{if(L===lien&&L.c===c){L.c=null;L.vif=false;majEcran()}})})}
+function quitterEcran(){couper();if(garde){S=JSON.parse(garde[0]);ED=JSON.parse(garde[1]);garde=null}annonce=null;anim=0;S.scr='home';draw()}
+function recoit(m){const vu=S.duel?S.duel.p+S.duel.ph:'';
+if(m.t=='img'&&/^[pc]\d{1,2}$/.test(m.q)){IM[m.q]=okIm(m.i);return}
+if(m.t=='etat'){const s=m.s||{},n=neu();n.n=num(s.n,2,MAX);n.scr='ecran';n.vue=txt(s.scr,10);n.test=!!s.test;n.opt={...n.opt,alc:num((s.opt||{}).alc,0,2),t:+(s.opt||{}).t||0,snd:(s.opt||{}).snd?1:0};n.stop=s.stop?1:0;
+(Array.isArray(s.pl)?s.pl:[]).slice(0,n.n).forEach((p,i)=>Object.assign(n.pl[i],{name:txt(p.name,14)||'Joueur '+(i+1),img:p.im?IM['p'+i]||'':'',sober:p.sober?1:0,sips:num(p.sips),gages:num(p.gages),st:num(p.st),bk:num(p.bk),sh:p.sh?1:0,x2:p.x2?1:0,pos:num(p.pos,0,END),jail:num(p.jail,0,9),ok:num(p.ok)}));
+n.fin=(Array.isArray(s.fin)?s.fin:[]).filter(i=>i>=0&&i<n.n);n.ally=(Array.isArray(s.ally)?s.ally:[]).map(x=>({a:num(x.a,0,n.n-1),b:num(x.b,0,n.n-1),left:num(x.left,0,9)}));
+const d=s.duel;if(d){const l=x=>(Array.isArray(x)?x:[]).filter(i=>i>=0&&i<n.n);n.duel={st:txt(d.st,8),p:num(d.p,0,n.n-1),th:T[d.th]?+d.th:null,c:txt(d.c),ph:txt(d.ph,8),res:d.res==null?null:d.res?1:0,won:l(d.won),lost:l(d.lost),stars:l(d.stars),mini:txt(d.mini),soft:num(d.soft,0,n.n-1),vrai:d.vrai?1:0,a1:txt(d.a1,40),a2:txt(d.a2,40),bet:d.bet==null?null:num(d.bet,0,99),vote:d.vote==null?null:num(d.vote,0,99),mate:d.mate==null?null:num(d.mate,0,n.n-1),w:(Array.isArray(d.w)?d.w:[]).slice(0,5).map(w=>({id:num(w.id,0,n.n-1),n:num(w.n,-60,60),c:w.c==null?null:num(w.c,0,END),ev:w.ev?1:0})),e:d.e&&CASE[d.e.k]?{k:d.e.k,m:txt(d.e.m),big:txt(d.e.big),i:d.e.i==null?null:num(d.e.i,0,END),b:Array.isArray(d.e.b)?d.e.b.slice(0,5).map(b=>[txt(b[0],60)]):null}:null}}
+S=n;ED={cells:{},listes:{}};Object.entries(m.c||{}).forEach(([i,c])=>{if(!CASES[i]||!c)return;const o={};if(CASE[c.k])o.k=c.k;if(c.n)o.n=txt(c.n,12);if(c.t)o.t=txt(c.t,200);if(c.im&&IM['c'+i])o.img=IM['c'+i];ED.cells[i]=o});
+majEcran();const e=S.duel;if(e&&e.p+e.ph!=vu&&e.ph!='marche')Plateau.voir(cur().pos);if(choixDe())Plateau.voir(by(e.w[0].id).pos);return}
+if(m.t=='pas'){const[id,i,v]=m.a||[];if(!by(num(id,0,S.n-1))||!CASES[i])return;Plateau.fleches([]);Plateau.pas(num(id,0,MAX),num(i,0,END),VEH[v]?v:null);return Plateau.voir(num(i,0,END))}
+if(m.t=='fx'&&CASES[m.i]&&(CASE[m.k]||m.k=='passage')){Plateau.voir(m.i,Math.max(1,Plateau.vue()));return setTimeout(()=>ecran()&&Plateau.fx(m.k,m.i,{alc:alc(),id:num(m.id,0,MAX),photo:(ED.cells[m.i]||{}).img},()=>{}),300)}
+if(m.t=='b'&&Array.isArray(m.a)){const[f,d,ty,v,at]=m.a;return beep(num(f,60,2000),Math.min(1,+d||.08),['square','triangle','sawtooth','sine'].includes(ty)?ty:'square',Math.min(.15,+v||.05),Math.min(1,+at||0))}
+if(m.t=='des'&&Array.isArray(m.l))return desEcran(m.l.slice(0,2).map(x=>num(x,1,6)));
+if(m.t=='roue')return roueEcran(m);
+if(m.t=='temps'){const e=$('#eT');if(e)e.textContent=m.s>0?num(m.s)+' s':'Temps écoulé !';return}
+if(m.t=='dit'){annonce={id:num(m.id,0,S.n-1),m:txt(m.m),big:txt(m.big)};clearTimeout(recoit.a);recoit.a=setTimeout(()=>{annonce=null;majEcran()},9000);return majEcran()}
+if(m.t=='adieu'){lien.c=null;lien.vif=false;majEcran()}}
+function desEcran(l){const e=$('#eD');if(!e)return;e.className='eD on';let k=calme()?0:11;clearTimeout(desEcran.t);const t=()=>{if(!e.isConnected)return;if(k--){e.innerHTML=l.map(()=>DE(1+rnd(6),`style="transform:rotate(${rnd(40)-20}deg)"`)).join('');desEcran.t=setTimeout(t,75)}else{e.innerHTML=l.map(n=>DE(n)).join('');desEcran.t=setTimeout(()=>{e.className='eD';e.innerHTML=''},1500)}};t()}
+function roueEcran(m){const e=$('#eR');if(!e)return;const l=m.g?listeG(m.g==1):listeJ();e.className='eR on';e.innerHTML=wheel(l,'',null).split('<button')[0].replace('id="rot"','id="rotE"');const g=e.querySelector('#rotE'),D=calme()?200:4300,t0=performance.now(),to=num(m.to,0,4000);clearTimeout(roueEcran.t);roueEcran.t=setTimeout(()=>{e.className='eR';e.innerHTML=''},D+1700);const f=n=>{if(!g.isConnected)return;const k=Math.min(1,Math.max(0,(n-t0)/D));g.setAttribute('transform',`rotate(${to*(1-(1-k)**3.4)})`);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+/* ce que la tablette raconte de la partie */
+function scene(){const L=lien;if(!L.jeton)return`<div class="eC c"><h2>Écran plateau</h2>${L.pret?`<p>Sur le téléphone : menu, <b>Relier une tablette</b>, puis tape ce code.</p><p class="code">${L.code}</p><p class="nt">Mets les deux appareils sur le même Wi-Fi, avec internet.</p>`:`<p>${esc(L.err||'Je prépare le code…')}</p>`}</div>`;
+if(annonce)return`<div class="eC c"><div class="eT hop">${av(by(annonce.id))}</div><h2>${esc(annonce.m)}</h2>${annonce.big?`<div class="card hi"><p class="f">${esc(annonce.big)}</p></div>`:''}</div>`;
+const d=S.duel;if(over()){const l=ordre();return`<div class="eC c"><h2>Partie terminée</h2><div class="pod">${[l[1],l[0],l[2]].filter(Boolean).map(q=>`<div>${av(q)}<div class="blk" style="padding-bottom:${[44,24,8][l.indexOf(q)]}px"><b>${l.indexOf(q)?l.indexOf(q)+1+'e':'1er'}</b>${esc(q.name)}</div></div>`).join('')}</div></div>`}
+if(!d)return`<div class="eL"><h2>${S.vue=='shop'?'Passage à la boutique':'En attente du téléphone'}</h2></div>`;
+const p=cur(),n=esc(p.name),t=T[d.th],q=(h,x='',big='')=>`<div class="eL"><div class="eT">${av(p)}</div><div><h2>${h}</h2>${big?`<p class="eB">${big}</p>`:''}${x?`<p>${x}</p>`:''}</div></div>`;
+if(d.ph=='ev'){if(!d.e)return'';const e=d.e,i=e.i??p.pos,c=ED.cells[i]||{},m=kind(i)==e.k;return`<div class="eC c"><div style="display:flex;justify-content:center;gap:18px;align-items:end">${m&&c.img?`<img src="${c.img}" alt="" style="height:150px">`:`<svg viewBox="-34 -34 68 68" style="width:120px" aria-hidden="true">${dessin(e.k)}</svg>`}<div class="eT">${av(p)}</div></div><h2>${esc(m?infoC(i)[0]:infoK(e.k)[0])}</h2><p>${esc(ft(e.m))}</p>${e.big?`<div class="card hi"><p class="f">${esc(ft(e.big))}</p></div>`:''}</div>`}
+if(d.ph=='de')return q(n+' lance les dés');if(d.ph=='marche'){const w=d.w[0];return w&&choixDe()?q(esc(by(w.id).name)+' choisit sa route',`Encore ${w.n} case${w.n>1?'s':''}`):''}
+if(d.ph=='fin')return q('Au tour de '+esc(by(after()).name),'Passez-lui le téléphone');
+if(S.vue=='shop')return q(n+' est à la boutique');
+if(d.st=='theme')return p.jail?q(n+' est en prison','Caution, évasion ou aveux ?'):t?q(n+' : '+esc(nomT(t)),rule(t.k)):q('Au tour de '+n,'La roue va choisir le jeu');
+if(!t)return'';const c=d.c.split('|').map(esc),k=t.k,go=d.ph=='go',tm=go&&S.opt.t&&LIM[k]?'<span id="eT" class="eH"></span>':'',N=esc(nomT(t));
+if(d.ph=='done'){const w=d.res,L2=(l)=>l.map(i=>esc(by(i).name)).join(' et ');return q(w?(d.won.length>1?L2(d.won)+' gagnent !':n+' gagne !'):n+' a perdu',w?d.stars.length?L2(d.stars)+' : une étoile de plus ★':'Place aux dés':d.lost.length?`${L2(d.lost)} : ${gor(1)}${d.lost.length>1?' chacun':''}`:d.mini?esc(by(d.soft).name)+' : '+esc(d.mini):'',k=='mouton'&&d.mate!=null?`${esc(d.a1||'…')} / ${esc(d.a2||'…')}`:k=='mytho'?(d.vrai?"C'était vrai !":"C'était inventé !"):k=='jamais'?`Pari : ${d.bet}, mains levées : ${d.vote}`:k=='balance'?`Le plus pointé : ${esc(by(num(d.vote,0,S.n-1)).name)}`:c[0])}
+if(d.ph=='intro')return q(n+' : '+N,rule(k));
+return({mime:()=>go?q(n+' mime',tm,'À vous de trouver !'):q(n+' lit sa carte en secret'),interdit:()=>go?q(n+' fait deviner un mot',tm,'Écoutez bien !'):q(n+' lit sa carte en secret'),cinq:()=>q(n+' : 5 secondes',tm,'Cite '+c[0]),mytho:()=>go?q(n+' raconte','Vrai ou inventé ? Le groupe vote.',c[0]):q(n+' lit sa carte en secret'),balance:()=>q(go?'À trois, pointez quelqu\'un du doigt':n+' parie en secret','',c[0]),jamais:()=>q(go?`Pari de ${n} : ${d.bet}`:n+' prépare son pari',go?'À trois, levez la main si vous l\'avez déjà fait':'',"Je n'ai jamais "+c[0]),drague:()=>q(n+' drague',tm,c[0]),langue:()=>q(n+', 3 fois sans te tromper','',c[0]),chante:()=>q(n+' chante une chanson avec',tm,c[0]),mouton:()=>d.ph=='card'?q(n+' choisit son binôme'):q(d.ph=='w1'?n+' écrit sa réponse':esc(by(d.mate??d.p).name)+' écrit sa réponse','Personne ne souffle !',c[0])}[k]||(()=>''))()}
+function majEcran(){if(!ecran())return;if(!$('#eS'))return draw();const L=lien,s=$('#eS'),h=scene();if(s._h!=h){const t=$('#eT'),v=t&&t.textContent;s.innerHTML=s._h=h;if(v&&$('#eT'))$('#eT').textContent=v}
+$('#eE').innerHTML=(L.jeton&&!L.vif?`<span class="eX">Téléphone en veille ou déconnecté. Code : ${L.code}</span>`:L.err&&L.jeton&&!L.vif?`<span class="eX">${esc(L.err)}</span>`:'')+(S.test?'<span class="eX">Mode test</span>':'');
+const l=L.jeton?ordre():[];$('#eK').innerHTML=l.map((p,i)=>`<div class="eP${S.duel&&S.duel.p==p.id?' on':''}"><span>${i+1}</span><div>${av(p)}</div><b>${esc(p.name)}</b><span class="st">★ ${p.st}${p.bk?'+'+p.bk:''}</span><small>${p.pos>=END?'Arrivé':DIST[p.pos]+' c.'}</small></div>`).join('');$('#eK').style.display=l.length?'':'none';
+const K=$('#eK'),pa=innerWidth>innerHeight;const g=!!s.querySelector('.eC');document.body.classList.toggle('carte',g);Plateau.marge(pa?(g?s.offsetWidth+28:l.length?K.offsetWidth+28:0):0,pa?(h&&!g?130:0):K.offsetHeight+24);const d=S.duel;if(!d||d.ph!='marche'||choixDe()||!$('#tk0')){const w=choixDe();Plateau.monter($('#bd'),{tuile,tap:i=>{const c=infoC(i);toast(c[0]+' : '+c[1])},centre:0,garde:1});Plateau.tetes(L.jeton?P():[],av,d?(w?d.w[0].id:d.p):-1);Plateau.fleches(w||[])}}
+const ecranV=()=>`<div class="top"><button class="link" data-a="quitterEcran">Quitter</button></div><div id="eE"></div><div id="bd"></div><div id="eK"></div><div id="eS"></div><div id="eD" class="eD"></div><div id="eR" class="eR"></div>`;
+addEventListener('resize',()=>{if(ecran()){clearTimeout(majEcran.t);majEcran.t=setTimeout(()=>{if(ecran()&&$('#eS')){majEcran();if(S.duel)Plateau.voir(cur().pos)}},250)}});
+/* ---- fenêtres ---- */
+function liaison(v){const ta=v?v=='ecran':tab();if(relie()||lien&&lien.role=='manette')return open(`<h2>${relie()?'Tablette reliée':'Reconnexion en cours…'}</h2><p>${relie()?'Le plateau suit la partie en direct. Joue sur ce téléphone.':'Garde la tablette allumée sur l\'écran plateau.'} Code : ${lien.code}</p><button class="btn w" data-a="delier">Couper la liaison</button><button class="link" data-a="close">Fermer</button>`);
+open(ta?`<h2>Écran plateau</h2><p>Cette tablette affichera le plateau en direct, pendant que vous jouez sur le téléphone.</p><p class="nt">Il faut internet, et de préférence le même Wi-Fi sur les deux appareils. La partie enregistrée sur cette tablette est gardée.</p><button class="btn" data-a="ecranOn">Afficher le code</button><button class="link" data-a="liaison" data-v="manette">Cet appareil est plutôt celui qui joue</button><button class="link" data-a="close">Annuler</button>`:`<h2>Relier une tablette</h2><p>Sur la tablette, ouvre le jeu et appuie sur <b>Écran plateau</b>. Tape ici le code affiché.</p><input type="text" id="lc" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Code à 4 chiffres" style="font-size:34px;text-align:center;letter-spacing:.3em"><p id="lm" class="c nt" role="status"></p><button class="btn" data-a="relier">Relier</button><button class="link" data-a="liaison" data-v="ecran">Cet appareil est plutôt l'écran du plateau</button><button class="link" data-a="close">Annuler</button>`)}
+const LA={liaison,relier,ecranOn:()=>devenirEcran(),quitterEcran,delier(){couper();close();draw();toast('Liaison coupée')}};
+
 /* actions */
 const A={home:()=>test?finTest():go('home'),...EA,rank:()=>go('rank'),add(){if(S.n>=MAX)return;S.n++;if(S.duel&&!inDuel())S.duel=null;save();draw();edit(S.n-1)},del,oval,
-play(){const d=S.duel;d&&d.p<S.n?go(d.st=='quiz'&&['de','ev','fin','marche'].includes(d.ph)?'rank':d.st):fresh()},stop(){S.stop=1;S.duel=null;win();go('rank')},de(){S.duel.ph='de';S.duel.snap=null;go('rank')},roll,evo:evOpen,evok,refus(){S.duel.e.mv=-3;evok()},paie(){pay(cur(),1);evok()},videur,mise,depot,caution(){const p=cur();if(rich(p)){pay(p,1);libre(1,'Caution payée')}},evade,aveux,libre:v=>libre(!!v),cl(){clO=!clO;draw()},tablette(){S.opt.tab=tab()?0:1;save();draw();scrollTo(0,0)},alc(v){S.opt.alc=+v;const d=S.duel;if(d&&d.st=='quiz'){if(['de','marche','fin'].includes(d.ph)||d.ph=='ev'&&!d.e);else if(d.ph=='ev'){d.e=null;d.ph='fin'}else S.duel={st:'theme',p:d.p,th:null}}else if(d)d.th=null;save();draw()},choix(v){choisir(+v)},skip,roue,gspin:()=>spin(gland),autre(){B.re=0;soft()},
+...LA,play(){const d=S.duel;d&&d.p<S.n?go(d.st=='quiz'&&['de','ev','fin','marche'].includes(d.ph)?'rank':d.st):fresh()},stop(){S.stop=1;S.duel=null;win();go('rank')},de(){S.duel.ph='de';S.duel.snap=null;go('rank')},roll,evo:evOpen,evok,refus(){S.duel.e.mv=-3;evok()},paie(){pay(cur(),1);evok()},videur,mise,depot,caution(){const p=cur();if(rich(p)){pay(p,1);libre(1,'Caution payée')}},evade,aveux,libre:v=>libre(!!v),cl(){clO=!clO;draw()},tablette(){S.opt.tab=tab()?0:1;save();draw();scrollTo(0,0)},alc(v){S.opt.alc=+v;const d=S.duel;if(d&&d.st=='quiz'){if(['de','marche','fin'].includes(d.ph)||d.ph=='ev'&&!d.e);else if(d.ph=='ev'){d.e=null;d.ph='fin'}else S.duel={st:'theme',p:d.p,th:null}}else if(d)d.th=null;save();draw()},choix(v){choisir(+v)},skip,roue,gspin:()=>spin(gland),autre(){B.re=0;soft()},
 t(v){S.opt.t=+v;left=0;save();draw()},snd(v){S.opt.snd=+v;save();draw();beep(700)},
 spin:()=>spin(landed),begin,next:()=>test?finTest():next(),shop(v){if(v!=null)S.who=+v;S.scr=='shop'?(save(),draw()):go('shop')},buy,ph:phase,res:v=>settle(+v),fix(){settle(!S.duel.res)},word,
 mv(v){settle(+v!=S.duel.vrai)},bet(v){S.duel.bet=+v;phase('go')},betN(v){S.duel.bet=+v;phase('go')},voteN(v){const d=S.duel;d.vote=+v;settle(Math.abs(d.bet-v)<=(S.n>5?1:0))},vote(v){S.duel.vote=+v;settle(S.duel.bet==v)},mate(v){S.duel.mate=+v;phase('w1')},
@@ -535,7 +632,7 @@ reset(){open('<h2>Remettre les scores à zéro ?</h2><p>Les joueurs et leurs vis
 doreset(){S.pl.forEach(p=>Object.assign(p,{ok:0,played:0,sips:0,gages:0,st:0,bk:0,sh:0,x2:0,pos:0,jail:0,tr:[]}));S.remi=0;S.duel=null;S.turn=0;S.ally=[];S.fin=[];S.stop=0;close();go('home')}};
 const press=el=>[...el.parentNode.children].forEach(b=>b.setAttribute('aria-pressed',b==el));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&A[b.dataset.a])A[b.dataset.a](b.dataset.v,b)});
-document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='mm')word()});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='mm')word();if(e.key=='Enter'&&e.target.id=='lc')relier()});
 document.addEventListener('change',e=>{if(e.target.type=='file'&&CE){photoCase(e.target.files[0]);e.target.value='';return}if(e.target.id=='lk'){EL=e.target.value;draw()}if(e.target.id=='ck'){CE.k=e.target.value;lireCase();caseSheet()}if(e.target.type=='file'&&E){load(e.target.files[0]);e.target.value=''}});
 document.addEventListener('input',e=>{if(e.target.id=='zm'){zoom(+e.target.value);paint()}if(e.target.id=='nm'&&E&&e.target.value.trim()){E.p.name=e.target.value.trim();save()}});
 
@@ -549,6 +646,8 @@ if(s.v==5){s.opt={alc:1,t:s.opt.t,snd:s.opt.snd};s.pl.forEach(p=>{p.pos=0;p.jail
 if(s.v==6){while(s.pl.length<MAX)s.pl.push(blank(s.pl.length));s.pl.length=MAX;s.pl.forEach((p,i)=>p.col=COL[i]);S={...neu(),...s}}}draw()};
 if(hot&&hot.snapshot)hot.snapshot(()=>S);
 hot&&hot.ready?hot.ready(start):start(hot&&hot.data);
+/* reprise d'une liaison après fermeture ou rechargement */
+{const o=litLien();if(o&&o.role=='ecran'){devenirEcran(o.code);lien.repris=1}else if(o&&o.role=='manette'){lien={role:'manette',code:o.code,jeton:o.jeton};draw();joindre()}}
 }
 </script>
 </body>
