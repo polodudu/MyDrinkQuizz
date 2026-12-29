@@ -24,3 +24,6 @@ const CASES=[],DEBUT={};Object.entries(RUES).forEach(([r,l])=>{DEBUT[r]=CASES.le
 Object.entries(RUES).forEach(([r,l])=>l.forEach((_,i)=>{const c=CASES[DEBUT[r]+i];c.nx=i<l.length-1?[DEBUT[r]+i+1]:[...SUITE[r]].map(q=>DEBUT[q])}));
 /* la rivière rejoint la rue N sous le dernier pont, et on y entre par PORT */
 const PORT=DEBUT.C+1,RIV=DEBUT.R;CASES[RIV+RUES.R.length-1].nx=[DEBUT.N+4];
+
+/* LE VOLCAN et ses coulées : c = les 2 cases coupées, p = chemin de la lave depuis le cratère */
+const VOLCAN=[560,1240],COULEES=[{c:[6,7],p:[[560,1240],[525,1310],[512,1362],[530,1400],[430,1370]]},{c:[5,14],p:[[560,1240],[598,1330],[622,1425],[600,1480],[700,1490]]},{c:[27,28],p:[[560,1240],[592,1160],[618,1128],[650,1110],[550,1070]]},{c:[29,13],p:[[560,1240],[492,1160],[452,1105],[440,1060],[330,1060]]}];
