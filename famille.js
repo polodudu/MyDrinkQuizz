@@ -1,35 +1,35 @@
 /* VERSION FAMILLE : cartes pour tous les âges. Une carte par ligne. */
 const FAM={
-marques:`6 marques de céréales
-6 marques de voitures
-6 marques de bonbons
-6 marques de gâteaux ou de biscuits
-5 marques de jouets
-6 marques de chaussures
-6 marques de vêtements
-6 supermarchés
-5 marques de sodas ou de jus
-5 marques de chocolat
-5 marques de glaces
-5 marques de yaourts ou de desserts
-5 restaurants de burgers, de pizzas ou de poulet
-5 marques de téléphones ou d'ordinateurs
-6 jeux vidéo
-6 jeux de société
-6 chaînes de télé
-5 marques de stylos, de feutres ou de cahiers
-5 marques d'eau en bouteille
-5 marques de sport
-5 marques de pâtes, de riz ou de sauces
-5 marques de shampoing ou de dentifrice
-6 dessins animés
-6 équipes de foot
-5 magasins de jouets, de livres ou de sport
-5 marques de vélos, de trottinettes ou de motos
-5 plateformes de films ou de musique
-5 marques de fromage
-6 films pour enfants
-5 marques de chips ou de gâteaux apéritif`,
+marques:`5 marques de céréales
+5 marques de voitures
+5 marques de bonbons
+5 marques de gâteaux ou de biscuits
+4 marques de jouets
+5 marques de chaussures
+5 marques de vêtements
+5 supermarchés
+4 marques de sodas ou de jus
+4 marques de chocolat
+4 marques de glaces
+4 marques de yaourts ou de desserts
+4 restaurants de burgers, de pizzas ou de poulet
+4 marques de téléphones ou d'ordinateurs
+5 jeux vidéo
+5 jeux de société
+5 chaînes de télé
+4 marques de stylos, de feutres ou de cahiers
+4 marques d'eau en bouteille
+4 marques de sport
+4 marques de pâtes, de riz ou de sauces
+4 marques de shampoing ou de dentifrice
+5 dessins animés
+5 équipes de foot
+4 magasins de jouets, de livres ou de sport
+4 marques de vélos, de trottinettes ou de motos
+4 plateformes de films ou de musique
+4 marques de fromage
+5 films pour enfants
+4 marques de chips ou de gâteaux apéritif`,
 mime:`Un chat qui voit un concombre
 Un chien qui attend son maître
 Un singe qui vole une banane
@@ -308,6 +308,33 @@ Fais le bruit d'un train
 Dis merci dans trois langues
 Fais semblant d'éternuer comme un géant
 Compte à l'envers de 10 à 0 avec une voix de robot`,
+accent:`Raconte ta journée avec l'accent québécois pendant 20 secondes
+Parle avec l'accent belge jusqu'à ton prochain tour
+Commande une choucroute avec l'accent allemand
+Fais visiter la pièce avec l'accent anglais, façon guide de château
+Demande ton chemin à {X} avec l'accent italien, avec les mains
+Présente {X} avec l'accent russe, comme dans un film d'espionnage
+Dispute-toi avec {X} pour une place de parking, avec l'accent du Midi
+Explique les règles de la pétanque avec l'accent ch'ti
+Fais une pub pour du fromage avec l'accent suisse, sans te presser
+Dis « où est la bibliothèque ? » avec quatre accents différents
+Parle avec l'accent espagnol jusqu'à ton prochain tour
+Le groupe choisit ton accent : tu racontes tes dernières vacances avec
+Fais le commentaire d'une course de chevaux avec l'accent de ton choix`,
+sport:`Fais 5 pompes. Sur les genoux, ça compte aussi
+Fais 10 flexions
+Fais 10 flexions en chantant
+Tiens la chaise contre un mur pendant 20 secondes
+Tiens la planche pendant 20 secondes
+Fais 10 montées de genoux sur place
+Tiens en équilibre sur un pied pendant 30 secondes
+Fais 5 pompes, et {X} compte dans la langue de son choix
+Fais 8 flexions en regardant {X} dans les yeux, sans rire
+Fais 5 sauts de grenouille
+Fais 10 pas de moonwalk, ou ce qui s'en approche
+Donne un cours de sport de 20 secondes : tout le monde suit
+Fais 5 flexions au ralenti, avec la musique d'un film de boxe
+Touche tes pieds 8 fois sans plier les genoux, ou presque`,
 verite:`Quel super-pouvoir voudrais-tu avoir ?
 Quel est ton meilleur souvenir de vacances ?
 Quel animal voudrais-tu être pendant une journée ?

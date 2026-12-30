@@ -10,8 +10,8 @@ Un zombie à la salle de sport
 Un robot qui tombe amoureux
 Une momie qui se déroule
 Un mannequin qui casse son talon
-Un strip-teaseur débutant
-Une pole danseuse fatiguée
+Un catcheur qui a le trac
+Une danseuse étoile avec un caillou dans le chausson
 Un couple qui danse un slow et se marche dessus
 Un serveur avec trop d'assiettes
 Un magicien qui rate son tour
@@ -40,16 +40,16 @@ Monter un meuble en kit
 Plier un drap-housse tout seul
 Changer une couche qui déborde
 Mettre une combinaison de plongée
-Mettre un préservatif dans le noir
-Dégrafer un soutien-gorge d'une main
-S'épiler le maillot
+Enfiler un jean deux tailles trop petit
+Ouvrir un sachet de chips qui résiste
+Arracher un pansement tout doucement
 Draguer quelqu'un en boîte sans l'entendre
 Se faire recaler par un videur
 Envoyer un message à la mauvaise personne
 Croiser son ex en couple
 Un premier rendez-vous gênant
-Se réveiller dans un lit inconnu
-Partir en douce après une nuit
+Se réveiller avec 40 minutes de retard
+Partir d'une soirée sans dire au revoir
 Rentrer bourré sans réveiller personne
 Une gueule de bois au bureau
 Ouvrir une bouteille de champagne qui explose
@@ -65,7 +65,7 @@ Faire la queue aux toilettes d'un festival
 Une dispute de couple en voiture
 Une demande en mariage refusée
 Un accouchement dans un taxi
-Un massage qui tourne mal
+Un coiffeur qui a raté la coupe
 Passer la douane avec un truc à cacher
 Faire semblant de travailler
 Une photo de famille ratée`},
@@ -366,21 +366,21 @@ Lune
 Liberté`},
 /* ces deux-là : version avec alcool seulement (à la place de langue et chante) */
 {k:'redflag',n:'Red flag',c:'#6e5426',q:`Physique de rêve, mais appelle sa mère pendant l'amour
-Riche et généreux, mais tu dois l'appeler « Maître » en public
+Riche et généreux, mais tu dois l'appeler « Votre Altesse » en public
 Hilarant, mais uniquement à tes dépens, devant tes amis
 Cuisine comme un chef étoilé, mais mange avec les doigts, même la soupe
-Le meilleur coup de ta vie, mais applaudit à la fin
+Un amour de personne, mais applaudit à la fin de chaque film, même chez soi
 Une gentillesse infinie, mais vit encore avec son ex
 Une villa avec piscine, mais dort avec ses trois chiens au milieu du lit
 Un charme fou, mais parle de soi à la troisième personne
 Te masse tous les soirs, mais sent le reblochon des pieds
-Un corps parfait, mais garde ses chaussettes au lit, toujours
+Un style parfait, mais porte des chaussettes dans ses claquettes, toujours
 T'offre un voyage par mois, mais filme tout pour sa story
 Écoute tous tes problèmes, mais les raconte dans un podcast
 Embrasse divinement bien, mais les yeux grands ouverts
 Paie toujours l'addition, mais claque des doigts pour appeler le serveur
 Une intelligence brillante, mais croit que la Terre est plate
-Te fait rire tous les jours, mais rit comme une otarie, même au lit
+Te fait rire tous les jours, mais rit comme une otarie, même au cinéma
 Fidèle à 100 %, mais a ton prénom tatoué dès le premier rendez-vous
 Une famille adorable, mais ses parents entrent sans frapper
 Un regard à tomber, mais n'a jamais lavé ses draps
@@ -388,24 +388,24 @@ Une star internationale, mais personne ne doit savoir pour vous deux
 Fait le ménage à fond, mais jette tes affaires sans prévenir
 Doit hériter d'un château, mais tu dois plaire à sa grand-mère, qui te déteste
 T'écrit des poèmes, mais les déclame dans le métro
-Très bon au lit, mais commente comme un match de foot
+Cuisine divinement bien, mais commente tes repas comme un match de foot
 Ton type exact, mais ressemble énormément à ton cousin ou ta cousine
 Te laisse choisir le film, mais raconte la fin à chaque fois
 Une voix de velours, mais uniquement pour parler de cryptomonnaies
-Ultra romantique, mais pleure après chaque câlin
+Ultra romantique, mais pleure devant les pubs de lessive
 Gagne 15 000 € par mois, mais te demande 2,30 € par virement pour le café
 Danse comme un dieu, mais te lâche dès qu'il y a quelqu'un de mieux sur la piste
 Vous avez tout en commun, y compris ton ex
 Ne se fâche jamais, mais note tout dans un carnet
 Te porte le petit-déjeuner au lit, mais à 5 h du matin
 Un style incroyable, mais porte le parfum de ton père
-Adore ta famille, mais a déjà embrassé ton frère ou ta sœur
+Adore ta famille, au point de partir en vacances avec elle sans toi
 Dit oui à tout, mais demande d'abord l'avis de sa voyante
 Le corps d'un athlète, mais parle à ses muscles devant le miroir
 Zéro jalousie, mais a installé un traceur « au cas où »
-T'envoie des photos très sexy, mais avec sa grand-mère en fond
+T'envoie des messages adorables, mais uniquement en vocaux de sept minutes
 A sauvé des vies, mais le rappelle toutes les dix minutes
-Une alchimie folle, mais lance une playlist de l'armée avant de passer à l'action
+Une alchimie folle, mais se réveille chaque matin avec une fanfare militaire
 Un humour génial, mais 412 selfies avec son ex sur son profil
 Un sourire parfait, mais se coupe les ongles de pieds à table
 Prêt à tout quitter pour toi, y compris son mariage de samedi
@@ -414,170 +414,177 @@ Te trouve magnifique, mais t'appelle par le prénom de son ex une fois sur trois
 Avoir liké une photo de 2014 à 3 h du matin, puis nié
 Avoir fini la bouteille des autres et accusé le chat
 Avoir pété dans l'ascenseur et regardé ton voisin avec dégoût
-Avoir envoyé une photo sexy sur le groupe de la famille
+Avoir envoyé un vocal de ronchonnement sur le groupe de la famille
 Avoir quitté le restaurant par la fenêtre des toilettes en plein date
-Avoir simulé, et reçu des compliments pour ta performance
+Avoir fait semblant de connaître un vin, et reçu des compliments
 Avoir dragué la mère de ton meilleur pote
 Avoir recraqué avec ton ex, puis juré que c'était « pour récupérer un pull »
 Avoir fait pipi dans la piscine en souriant à tout le monde
-Avoir utilisé la brosse à dents de ton hôte, et pas pour tes dents
+Avoir utilisé la brosse à dents de ton hôte pour nettoyer tes baskets
 Avoir vendu le cadeau de ta belle-mère le soir même
 Avoir inventé un enterrement pour rester au lit
 Avoir vomi dans un sac à main et rendu le sac
-Avoir commandé un kebab pendant un moment intime
+Avoir commandé un kebab pendant un mariage
 Avoir volé un cône de chantier et lui avoir donné un prénom
-Avoir dragué au funérarium
+Avoir négocié le prix du pain à la boulangerie
 Avoir un faux compte pour surveiller l'ex de ton ex
 Avoir lu les messages de quelqu'un ici, puis donné ton avis dessus
-Avoir porté le même caleçon ou la même culotte tout un festival
+Avoir porté les mêmes chaussettes tout un festival
 Avoir dit « je t'aime » pour récupérer un code de streaming
-Avoir crié le mauvais prénom au pire moment
-Avoir embrassé deux personnes de la même famille le même soir
-Avoir mis tes ébats sur le compte des voisins
+Avoir appelé ta prof « maman », à 25 ans
+Avoir chanté à tue-tête dans la rue avec les mauvaises paroles
+Avoir mis ton karaoké de 2 h du matin sur le compte des voisins
 Avoir dansé si mal que la boîte a rallumé les lumières
 Avoir mangé le dernier morceau de raclette sans prévenir
 Avoir emprunté 20 € en 2019 en espérant que tout le monde oublie
 Avoir noté tes ex dans un tableur, avec des graphiques
 Avoir fait semblant de parler italien pour séduire
 Avoir gardé le pull de ton ex, et le mettre encore pour dormir
-Avoir fait un strip-tease à un anniversaire de mariage
+Avoir lancé une chenille à un anniversaire de mariage, sans être invité
 Avoir envoyé « t'es où bébé » à ton patron
 Avoir quitté quelqu'un par message vocal, avec de la musique derrière
 Avoir remplacé la vodka par de l'eau après avoir tout bu
-Avoir couché dans le lit de tes hôtes et refait le lit à l'envers
+Avoir fait la sieste dans le lit de tes hôtes pendant leur dîner
 Avoir fait une scène de jalousie à un inconnu, par erreur
 Avoir passé la soirée enfermé aux toilettes pour éviter ton ex
 Avoir menti sur ta taille, ton âge et ton métier le même soir
 Avoir stalké un crush jusqu'aux photos de mariage de sa tante
 Avoir pris le micro à un mariage alors que personne ne te l'avait demandé
-Avoir ramené quelqu'un chez toi, puis demandé son prénom au petit-déjeuner
+Avoir parlé trois heures avec quelqu'un sans oser redemander son prénom
 Avoir oublié ton pote sur une aire d'autoroute
 Avoir trinqué avec un parfait inconnu en l'appelant « papa »
 Avoir balancé un secret énorme en disant « tu ne le répètes pas »
-Avoir couru nu sur la plage devant une colonie de retraités`},
-{k:'marques',n:'Liste',c:'#7a5a12',q:`10 marques de bière
-10 marques de voitures
-10 marques de vêtements
-10 marques de chaussures
-8 marques de rhum, de vodka ou de whisky
-10 marques de sodas ou de jus
-10 enseignes de restauration rapide
-8 marques de cigarettes ou de tabac
-10 marques de téléphones ou d'ordinateurs
-10 marques de luxe
-8 marques de parfum
-10 enseignes de supermarché
-10 marques de gâteaux ou de biscuits
-8 marques de chips ou de gâteaux apéro
-8 marques de café
-8 marques d'eau en bouteille
-8 marques de shampoing ou de gel douche
-6 marques de préservatifs, de lubrifiant ou de sextoys
-10 marques de barres chocolatées ou de bonbons
-8 marques de motos
-8 marques d'électroménager
-8 marques de lessive ou de produits ménagers
-10 applis de ton téléphone
-6 sites ou applis de rencontre
-8 marques de yaourts ou de desserts
-8 marques de montres
-10 équipes de foot
-8 banques ou assurances
-8 compagnies aériennes
-8 marques de maquillage
-8 marques de glaces
-8 chaînes de télé
-6 magasins de meubles ou de bricolage
-8 marques de pâtes, de riz ou de sauces
-6 marques de pastis ou d'apéritif
-6 marques de champagne ou de vin
-8 radios
-8 marques de sport
-8 marques de charcuterie ou de fromage
-6 marques de dentifrice ou de déodorant
-8 consoles ou jeux vidéo
-8 plateformes de films, de séries ou de musique`}];
+Avoir couru sur la plage au ralenti, comme à la télé, devant des retraités`},
+{k:'marques',n:'Liste',c:'#7a5a12',q:`6 marques de bière
+6 marques de voitures
+6 marques de vêtements
+6 marques de chaussures
+5 marques de rhum, de vodka ou de whisky
+6 marques de sodas ou de jus
+6 enseignes de restauration rapide
+5 marques de cigarettes ou de tabac
+6 marques de téléphones ou d'ordinateurs
+6 marques de luxe
+5 marques de parfum
+6 enseignes de supermarché
+6 marques de gâteaux ou de biscuits
+5 marques de chips ou de gâteaux apéro
+5 marques de café
+5 marques d'eau en bouteille
+5 marques de shampoing ou de gel douche
+4 marques de moutarde, de ketchup ou de mayonnaise
+6 marques de barres chocolatées ou de bonbons
+5 marques de motos
+5 marques d'électroménager
+5 marques de lessive ou de produits ménagers
+6 applis de ton téléphone
+4 sites ou applis de rencontre
+5 marques de yaourts ou de desserts
+5 marques de montres
+6 équipes de foot
+5 banques ou assurances
+5 compagnies aériennes
+5 marques de maquillage
+5 marques de glaces
+5 chaînes de télé
+4 magasins de meubles ou de bricolage
+5 marques de pâtes, de riz ou de sauces
+4 marques de pastis ou d'apéritif
+4 marques de champagne ou de vin
+5 radios
+5 marques de sport
+5 marques de charcuterie ou de fromage
+4 marques de dentifrice ou de déodorant
+5 consoles ou jeux vidéo
+5 plateformes de films, de séries ou de musique`}];
 T.forEach(t=>t.q=t.q.split('\n').map(l=>l.replace(/« /g,'«\u00a0').replace(/ ([»?:!%])/g,'\u00a0$1').split('|')));
-/* GAGES (humour adulte) puis petits gages pour ceux qui ne boivent pas */
+/* GAGES : pour rire, sans mettre mal à l'aise (accents, petits exercices, bêtises) puis petits gages pour ceux qui ne boivent pas */
 const GAGES=[
 "Parle avec l'accent belge jusqu'à ton prochain tour. Chaque oubli : une gorgée",
-"Parle avec l'accent russe jusqu'à ton prochain tour, même pour demander des chips",
+"Parle avec l'accent québécois jusqu'à ton prochain tour",
+"Parle avec l'accent marseillais jusqu'à ton prochain tour, même pour demander des chips",
+"Parle avec l'accent russe jusqu'à ton prochain tour, façon espion de film",
+"Parle avec l'accent anglais jusqu'à ton prochain tour, comme si tu prenais le thé avec le roi",
+"Parle avec l'accent ch'ti jusqu'à ton prochain tour. Chaque oubli : une gorgée",
+"Parle avec l'accent italien et les mains qui vont avec, jusqu'à ton prochain tour",
+"Parle avec l'accent du Sud-Ouest et explique ta recette du cassoulet pendant 30 secondes",
+"Présente la météo de demain avec trois accents différents",
 "Parle comme un vieux bourgeois jusqu'à ton prochain tour : « très cher », petit doigt levé",
+"Parle comme un GPS jusqu'à ton prochain tour",
+"Parle comme un commentateur de foot jusqu'à ton prochain tour",
+"Parle comme un robot en panne de batterie jusqu'à ton prochain tour",
+"Fais 5 pompes. Sur les genoux, ça compte aussi",
+"Fais 10 flexions en comptant à voix haute dans la langue de ton choix",
+"Fais 5 pompes en citant un prénom de vieux à chaque pompe",
+"Fais 10 flexions avec un coussin sur la tête. S'il tombe, tu recommences une fois",
+"Fais la chaise contre un mur pendant 20 secondes, en racontant ta journée",
+"Fais la planche pendant 20 secondes, pendant que le groupe essaie de te faire rire",
+"Fais 10 montées de genoux en chantant une chanson pour enfants",
+"Tiens sur un pied pendant 20 secondes, les yeux fermés",
+"Fais 5 sauts de grenouille, avec le bruit",
+"Donne un cours d'aérobic de 30 secondes : tout le monde doit suivre",
+"Fais 8 flexions pendant que le groupe commente comme aux Jeux olympiques",
+"Marche comme un crabe jusqu'à la porte, et reviens",
+"Fais un tour de la pièce en marchant comme un mannequin qui a mal aux pieds",
 "Tu es le barman jusqu'à ton prochain tour : tu sers tout le monde, avec le sourire",
-"Tu es le barman pour un tour : invente un cocktail avec ce qu'il y a sur la table et fais-le goûter à un volontaire",
 "Vouvoie tout le monde jusqu'à ton prochain tour. Un « tu » t'échappe : une gorgée",
 "Interdit de dire « oui » et « non » jusqu'à ton prochain tour. Chaque erreur : une gorgée",
 "Bois de la main gauche jusqu'à ton prochain tour (droite si tu es gaucher). Pris en faute : une gorgée",
 "Tu es le maître du pouce : pose-le sur la table quand tu veux, le dernier à t'imiter boit une gorgée",
 "Invente une règle qui tient jusqu'à ton prochain tour. Celui qui l'oublie boit une gorgée",
-"Désigne ton compagnon de galère : jusqu'à ton prochain tour, quand tu bois une gorgée, il boit aussi",
-"Laisse le joueur de gauche écrire un message sur ton téléphone : tu choisis à qui l'envoyer, ou tu bois 3 gorgées",
-"Montre les 5 dernières photos de ta galerie, ou bois 3 gorgées",
-"Lis à voix haute ton dernier message envoyé à ton ex, à ton crush ou à ta mère. Sinon, 2 gorgées",
-"Note ta vie sexuelle sur 10 et justifie, ou bois 2 gorgées",
-"Raconte ton pire rencard en 30 secondes. Si personne ne rit, bois une gorgée",
-"Dis qui ici ferait le pire colocataire, et pourquoi. L'accusé te donne une gorgée",
-"Porte un toast sincère à la personne de droite, puis un toast vachard à celle de gauche",
-"Fais un lap dance à une chaise pendant 20 secondes. Le groupe choisit la musique",
-"Danse un slow avec ton verre, les yeux fermés, pendant tout un refrain",
-"Imite quelqu'un ici jusqu'à ce que le groupe devine. Raté au bout de 30 secondes : une gorgée",
-"Fais ton CV amoureux : expériences, compétences, motif de rupture",
-"Vends la personne à ta droite comme une voiture d'occasion : kilométrage, options, défauts cachés",
-"Fais une critique TripAdvisor de ta dernière nuit avec quelqu'un",
-"Présente ton ex comme une annonce Leboncoin, défauts compris",
-"Lis la prochaine carte de quelqu'un avec ta voix la plus torride",
-"Raconte une histoire cochonne en remplaçant chaque mot gênant par « courgette »",
-"Improvise le discours du témoin bourré au mariage de deux joueurs",
-"Appelle un ami absent et explique-lui avec sérieux que tu viens d'acheter une chèvre",
-"Commande une pizza imaginaire en gémissant de plaisir à chaque ingrédient",
-"Fais le tour de la table et donne à chacun son surnom de star du X",
-"Tu as 20 secondes pour convaincre le groupe de ne pas te faire boire. S'il vote contre : 2 gorgées",
-"Joue le patron qui vire un joueur pour ce qu'il a fait à la soirée de Noël",
-"Fais la conférence de presse d'un politicien pris à quatre pattes dans un buisson",
-"Lis ton relevé bancaire du mois : une dépense dont tu as honte, ou 2 gorgées",
+"Porte un toast très sérieux à un objet de la pièce",
+"Danse un slow avec un coussin pendant tout un refrain",
+"Imite quelqu'un ici, gentiment, jusqu'à ce que le groupe devine",
+"Vends la personne à ta droite comme une voiture d'occasion : options, kilométrage, garantie",
+"Improvise le discours du témoin au mariage de deux chaises",
+"Explique avec sérieux que tu viens d'acheter une chèvre, et pourquoi c'était nécessaire",
+"Commande une pizza imaginaire en alexandrins, ou en essayant",
+"Donne à chaque joueur son nom de catcheur",
+"Joue le patron qui vire quelqu'un pour vol de trombones",
+"Fais la conférence de presse d'un politicien surpris en train de manger la raclette des autres",
 "Choisis deux joueurs : ils se regardent dans les yeux sans rire. Le premier qui craque boit une gorgée",
 "Bataille de regards avec la personne en face. Le perdant boit une gorgée",
-"Pierre-feuille-ciseaux contre le joueur de ton choix, en trois manches. Le perdant boit 2 gorgées",
-"Devine la couleur des sous-vêtements d'un volontaire. Raté : une gorgée",
-"Dis une chose que tu as faite et que personne ici n'a faite. Si quelqu'un l'a faite, bois une gorgée",
+"Pierre-feuille-ciseaux contre le joueur de ton choix, en trois manches. Le perdant boit une gorgée",
 "Sois le garde du corps de la personne à ta gauche jusqu'à ton prochain tour : lunettes, oreillette, regard méchant",
-"Échange ta place à table avec quelqu'un et prends sa personnalité jusqu'à ton prochain tour",
 "Tu fais la voix off de la soirée façon documentaire animalier jusqu'à ton prochain tour",
-"Donne un cours d'éducation sexuelle de 30 secondes comme si tu t'adressais à des retraités",
-"Fais un massage des épaules à un volontaire, avec les commentaires d'un kiné louche",
-"Négocie : combien pour embrasser la joue de la personne en face ? Elle peut refuser",
-"Trinque avec chaque joueur en lui disant une vérité, gentille ou pas",
+"Fais 30 secondes de visite guidée de la pièce, comme si c'était Versailles",
 "Tu deviens DJ : passe la chanson la plus honteuse de ton téléphone et assume jusqu'au refrain",
-"Fais ta demande en mariage au joueur de ton choix, avec un bouchon en guise de bague",
-"Avoue le truc le plus bête que tu aies fait en étant bourré",
-"Fais ton testament : qui hérite de quoi dans ce groupe ?",
-"Joue le videur et refuse l'entrée à chaque joueur, avec une raison vexante",
-"Explique ton métier comme si c'était illégal",
-"Drague le joueur de ton choix avec uniquement du vocabulaire de bricolage",
-"Fais une déclaration d'amour à ton foie, avec des excuses"
+"Joue le videur et refuse l'entrée à chaque joueur, avec une raison absurde",
+"Explique ton métier, ou celui de tes rêves, comme si c'était un secret d'État",
+"Drague une plante, une lampe ou une chaise avec du vocabulaire de bricolage",
+"Chante une chanson en remplaçant tous les mots par « miaou »",
+"Mime ta matinée en accéléré, en 20 secondes",
+"Fais ton entrée comme un catcheur : nom, musique, cri de guerre",
+"Raconte ta journée comme la bande-annonce d'un film catastrophe"
 ];
 const MINIS=[
-"Donne ton nom de star du X",
-"Avoue la dernière dépense que tu caches",
-"Fais ta meilleure phrase de drague lourde à ton voisin",
-"Dis le prénom de ton premier crush",
-"Décris ta dernière nuit en trois mots",
-"Fais un compliment douteux à un joueur",
-"Donne le titre de ton autobiographie non autorisée",
-"Dis ce que tu portes de plus vieux sur toi",
+"Fais 5 flexions",
+"Fais 3 pompes, même sur les genoux",
+"Dis une phrase avec l'accent belge",
+"Dis une phrase avec l'accent marseillais",
+"Commande un café avec l'accent anglais",
+"Imite un klaxon de camion",
+"Donne ton nom de catcheur",
 "Avoue ta chanson honteuse sous la douche",
-"Trinque à l'eau en portant un toast à ton pire ex",
+"Imite un pigeon pendant 10 secondes",
 "Vends-toi en une phrase, comme au marché",
-"Dis la pire excuse que tu as donnée à ton patron"
+"Fais un compliment à ton voisin avec une voix de robot",
+"Dis la pire excuse que tu as donnée pour un retard",
+"Fais 10 secondes de danse des canards",
+"Tape dans la main de tout le monde",
+"Dis ton prénom à l'envers",
+"Tiens sur un pied jusqu'à ce que le joueur suivant commence"
 ];
 [GAGES,MINIS].forEach(l=>l.forEach((x,i)=>l[i]=x.replace(/« /g,'«\u00a0').replace(/ ([»?:!%])/g,'\u00a0$1')));
 
 /* ROUE DES GAGES (boutique, 4 étoiles), version sans boire : une case de la roue = une liste. {X} = un autre joueur au hasard. */
 const SOFT={
-verite:["Quelle est la chose la plus bête que tu aies faite pour plaire à quelqu'un ?","Quel est ton plus gros mensonge à quelqu'un présent ce soir ?","De qui as-tu été amoureux en secret ?","Quel est ton pire défaut en couple ?","Quelle est la dernière chose que tu as cherchée sur Internet ?","Qui ici t'a le plus énervé cette année ?","Quel est le secret que ta famille ne connaît pas ?","As-tu déjà fait semblant d'être malade ? Raconte la meilleure fois","Quelle est ta plus grosse dépense débile ?","Quelle est la dernière fois où tu as pleuré, et pourquoi ?","Qu'est-ce que tu as déjà volé, même minuscule ?","Quelle opinion n'oses-tu jamais dire en public ?","As-tu déjà lu les messages de quelqu'un en cachette ?","Quel message regrettes-tu le plus d'avoir envoyé ?","Quelle est ta plus grosse honte devant un crush ?","Qu'est-ce que les gens croient sur toi, alors que c'est faux ?","Quel cadeau as-tu fait semblant d'aimer ?","Quelle est ta pire habitude quand tu es seul ?","As-tu déjà balancé quelqu'un pour te sauver ?","Quelle est la dernière chose que tu as cachée à tes parents ?"],
-malaise:["Regarde {X} dans les yeux et dis ce que tu as pensé à votre première rencontre","Classe tout le monde ici du plus au moins fiable","Si tu devais échanger ta vie avec quelqu'un ici, ce serait qui, et pourquoi pas les autres ?","Qui ici ne devrait jamais avoir d'enfants ?","Tu dois virer une personne du groupe : qui, et avec quel motif officiel ?","Donne une note sur 10 à la tenue de chacun ce soir","Qui ici s'habille le moins bien ? Donne-lui un conseil","Avec qui ici ne partirais-tu jamais en vacances ?","Quelle habitude de {X} te rend fou ?","Qui ici ment le plus sur sa vie ?","Qui dans la pièce a le plus changé, en mal ?","Lis à {X} l'éloge funèbre que tu écrirais, en 30 secondes","Dis à {X} un truc que tu n'as jamais osé lui dire","Qui ici appellerais-tu en dernier en cas de galère ?","Quel couple ici ou ailleurs ne tiendra pas, selon toi ?","À qui ici prêterais-tu de l'argent sans jamais le revoir ?","Quelle est la pire idée que {X} ait jamais eue ?","Si {X} était un plat, ce serait lequel ? Justifie","Garde le silence en fixant {X} pendant 20 secondes, sans rire","Qui ici serait insupportable en étant célèbre ?"],
-choix:["Tu préfères : revoir ton ex tous les jours au bureau, ou le revoir une fois, au lit, avec ses parents à côté ?","Tu préfères : que tes parents lisent tous tes messages, ou que ton patron voie tes photos ?","Tu préfères : ne plus jamais boire d'alcool, ou ne plus jamais faire l'amour ?","Tu préfères : être mauvais au lit et que tout le monde croie le contraire, ou l'inverse ?","Tu préfères : te marier avec {X}, ou vivre dix ans avec ta belle-mère ?","Tu préfères : avoir une gueule de bois chaque lundi, ou ne plus jamais fêter un vendredi ?","Tu préfères : que {X} choisisse tes tenues pendant un an, ou qu'il choisisse tes rencards ?","Tu préfères : gagner 3 000 € par mois sans travailler, ou 10 000 € en détestant ton boulot ?","Tu préfères : savoir tout ce que tes ex disent de toi, ou qu'ils sachent tout ce que tu dis d'eux ?","Tu préfères : crier le mauvais prénom, ou entendre le mauvais prénom ?","Tu préfères : revivre tes 20 ans avec ton corps d'aujourd'hui, ou aujourd'hui avec ton cerveau de 20 ans ?","Tu préfères : coucher avec le ou la collègue que tu détestes, ou te faire virer ?","Tu préfères : être célèbre pour une vidéo gênante, ou rester inconnu à vie ?","Tu préfères : que ton historique Internet soit lu à ton mariage, ou à ton enterrement ?"],
-tel:["Montre la photo la plus moche de toi dans ton téléphone","Montre ton temps d'écran d'hier","Montre la dernière photo que tu as prise","Montre les 3 derniers emojis que tu as utilisés et invente une histoire avec","Appelle quelqu'un et chante-lui joyeux anniversaire","Envoie « j'ai pensé à toi aujourd'hui » à la personne de ton choix","Montre ton plus vieux selfie","Mets la chanson la plus honteuse de ta playlist","Laisse {X} choisir ta photo de profil pour ce soir","Fais lire à voix haute ta dernière recherche par {X}"],
-duo:["Danse un slow avec {X} pendant 30 secondes, sans parler","Échange un vêtement ou un accessoire avec {X} jusqu'à la fin de la partie","Sois le serveur personnel de {X} jusqu'à ton prochain tour","Imite {X} jusqu'à ton prochain tour","Fais un bras de fer avec {X} : le perdant refait un gage","Rejoue avec {X} une dispute de couple dans les rayons d'IKEA","Rejoue ta première rencontre avec {X}, en version film érotique du dimanche soir","Dis à {X} trois raisons de coucher avec toi, et une très bonne raison de ne pas le faire","Fais rire {X} en 20 secondes, sinon refais un gage","{X} te pose une question intime. Tu réponds, ou tu refais un gage","Fais un selfie de couple avec {X}, celui qu'on envoie aux parents","Donne à {X} un conseil amoureux qu'il ne t'a pas demandé"],
-groupe:["Le groupe te pose une question : tu réponds sans mentir","Le groupe choisit ton accent jusqu'à ton prochain tour","Le groupe te donne un surnom à garder toute la soirée","Le groupe choisit une personne à qui tu fais 3 compliments","Chacun te donne un mot : fais une phrase avec tous les mots","Le groupe choisit un mot : tu n'as plus le droit de le dire de la soirée","Le groupe choisit un personnage : présente-toi comme lui","Chacun dit ta plus grande qualité, et tu ne peux pas répondre","Le groupe te juge : plaide coupable ou innocent d'avoir plombé l'ambiance","Le groupe choisit une chanson : tu l'interprètes comme aux funérailles"]};
+accent:["Lis la dernière notification de ton téléphone, ou une phrase inventée, avec l'accent marseillais","Raconte ta journée avec l'accent québécois pendant 20 secondes","Parle avec l'accent belge jusqu'à ton prochain tour","Commande une choucroute avec l'accent allemand","Fais visiter la pièce avec l'accent anglais, façon guide de château","Demande ton chemin à {X} avec l'accent italien, avec les mains","Présente {X} avec l'accent russe, comme dans un film d'espionnage","Dispute-toi avec {X} pour une place de parking, avec l'accent du Midi","Explique les règles de la pétanque avec l'accent ch'ti","Fais une pub pour du fromage avec l'accent suisse, sans te presser","Dis « où est la bibliothèque ? » avec quatre accents différents","Parle avec l'accent espagnol jusqu'à ton prochain tour","Le groupe choisit ton accent : tu racontes tes dernières vacances avec","Fais le commentaire d'une course de chevaux avec l'accent de ton choix"],
+sport:["Fais 5 pompes. Sur les genoux, ça compte aussi","Fais 10 flexions","Fais 10 flexions en chantant","Tiens la chaise contre un mur pendant 20 secondes","Tiens la planche pendant 20 secondes","Fais 10 montées de genoux sur place","Tiens en équilibre sur un pied pendant 30 secondes","Fais 5 pompes, et {X} compte dans la langue de son choix","Fais 8 flexions en regardant {X} dans les yeux, sans rire","Fais 5 sauts de grenouille","Fais 10 pas de moonwalk, ou ce qui s'en approche","Donne un cours de sport de 20 secondes : tout le monde suit","Fais 5 flexions au ralenti, avec la musique d'un film de boxe","Touche tes pieds 8 fois sans plier les genoux, ou presque"],
+verite:["Quelle est la chose la plus bête que tu aies faite pour impressionner quelqu'un ?","Quel est ton plus vieux mensonge encore jamais découvert ?","Quelle est la dernière chose que tu as cherchée sur Internet ?","As-tu déjà fait semblant d'être malade ? Raconte la meilleure fois","Quelle est ta plus grosse dépense débile ?","Quel film t'a fait pleurer alors que tu dis le contraire ?","Quel cadeau as-tu fait semblant d'aimer ?","Quelle est ta pire habitude quand tu es seul ?","Quel est ton talent le plus inutile ?","Quelle était ta pire coupe de cheveux ?","Quel message as-tu envoyé à la mauvaise personne ?","Quelle chanson connais-tu par cœur et tu n'en es pas fier ?","Quelle est ta plus grosse catastrophe en cuisine ?","De quoi avais-tu peur quand tu étais petit ?","Quel mot as-tu mal prononcé pendant des années ?","Quel sport détestes-tu en faisant semblant du contraire ?","Quelle est la chose la plus bizarre que tu manges en cachette ?","Quel est ton pire souvenir de vacances, celui qui fait rire maintenant ?","Quel métier ferais-tu très mal ?","Quel est le surnom que tu détestais le plus ?"],
+malaise:["Si {X} était un plat, ce serait lequel ? Justifie","Quelle habitude de {X} te fait rire ?","Si tu devais échanger ta vie avec quelqu'un ici pendant une semaine, ce serait qui ?","Avec qui ici partirais-tu braquer une boulangerie, et qui conduirait ?","Qui ici survivrait le moins longtemps sur une île déserte ?","Imite la façon dont {X} répond au téléphone","Quelle est l'idée la plus folle que {X} ait jamais eue ?","Qui ici serait insupportable en étant célèbre, et pour quelle raison ?","Donne à {X} un métier absurde qui lui irait à merveille","Regarde {X} dans les yeux pendant 20 secondes, sans rire","Invente la devise de {X}","Qui ici appellerais-tu pour cacher une girafe ?","Donne le slogan de campagne de {X} à la mairie","Dis ce que tu as pensé à ta première rencontre avec {X}, en version polie"],
+choix:["Tu préfères : que tes parents lisent tous tes messages, ou que ton patron entende tes vocaux ?","Tu préfères : vivre un an avec {X}, ou dix ans avec ta belle-mère ?","Tu préfères : que {X} choisisse tes tenues pendant un an, ou tes coupes de cheveux ?","Tu préfères : gagner 3 000 € par mois sans travailler, ou 10 000 € en détestant ton boulot ?","Tu préfères : être célèbre pour une vidéo gênante, ou rester inconnu à vie ?","Tu préfères : avoir une gueule de bois chaque lundi, ou ne plus jamais fêter un vendredi ?","Tu préfères : parler en rimes toute ta vie, ou chanter tous tes messages ?","Tu préfères : avoir des palmes à la place des pieds, ou des moufles à la place des mains ?","Tu préfères : ne plus jamais manger de fromage, ou ne plus jamais manger de chocolat ?","Tu préfères : être coincé dans un ascenseur avec ton patron, ou avec un mime ?","Tu préfères : rire comme une otarie, ou éternuer comme un canon ?","Tu préfères : savoir voler à 1 mètre du sol, ou être invisible seulement quand personne ne regarde ?","Tu préfères : toujours arriver une heure trop tôt, ou vingt minutes en retard ?","Tu préfères : te battre contre un canard géant, ou contre cent mini-chevaux ?"],
+tel:["Montre la photo la plus ratée de toi dans ton téléphone","Montre ton temps d'écran d'hier","Montre les 3 derniers emojis que tu as utilisés et invente une histoire avec","Appelle quelqu'un et chante-lui joyeux anniversaire","Envoie « j'ai pensé à toi aujourd'hui » à la personne de ton choix","Montre ton plus vieux selfie","Mets la chanson la plus honteuse de ta playlist","Fais une photo de groupe où tout le monde fait la grimace","Laisse {X} choisir ton fond d'écran pour ce soir","Demande à ton assistant vocal une question posée par {X}, avec l'accent de ton choix"],
+duo:["Danse un slow avec {X} pendant 20 secondes, avec un coussin entre vous","Échange un accessoire avec {X} jusqu'à la fin de la partie","Sois le majordome de {X} jusqu'à ton prochain tour","Imite {X}, gentiment, jusqu'à ton prochain tour","Fais un bras de fer avec {X}","Rejoue avec {X} une dispute de couple dans les rayons d'un magasin de meubles","Rejoue ta première rencontre avec {X}, en version film d'action","Fais 5 flexions avec {X}, parfaitement en rythme","Fais rire {X} en 20 secondes","Fais un selfie avec {X}, façon pochette de disque des années 80","Invente une poignée de main secrète avec {X}","Donne à {X} un conseil de vie totalement inutile"],
+groupe:["Le groupe te pose une question : tu réponds avec l'accent de ton choix","Le groupe choisit ton accent jusqu'à ton prochain tour","Le groupe te donne un surnom rigolo à garder toute la soirée","Le groupe choisit une personne à qui tu fais 3 compliments","Chacun te donne un mot : fais une phrase avec tous les mots","Le groupe choisit un mot : tu n'as plus le droit de le dire de la soirée","Le groupe choisit un personnage : présente-toi comme lui","Chacun dit une de tes qualités, et tu dois remercier comme aux César","Le groupe choisit un exercice : tu en fais 5","Le groupe choisit une chanson : tu l'interprètes comme à l'opéra"]};
 Object.values(SOFT).forEach(l=>l.forEach((x,i)=>l[i]=x.replace(/« /g,'«\u00a0').replace(/ ([»?:!%])/g,'\u00a0$1')));
